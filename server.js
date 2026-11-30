@@ -1,5 +1,5 @@
 const { vipPercent, vipPrice } = require('./marketplace-utils');
-const { MAX_PACK_CARDS } = require('./public/pack-limits');
+const { MAX_PACK_CARDS, PACK_CARD_LIMIT_MESSAGE } = require('./public/pack-limits');
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -12,7 +12,7 @@ const dailyPack = require('./ben-bal-rewards');
 const app = express();
 const brawlAuth = require('./brawl-auth')(db);
 const { getAscendTierInfo, getAscendTierFromCardName, formatTierLabel, normalizeAscendString, canonicalizeCardKey } = require('./ascend-utils');
-const { effects: amuletEffects, discounted, round: roundFooty } = require('./amulet-utils');
+const { effects: amuletEffects, wheelBonus, discounted, round: roundFooty } = require('./amulet-utils');
 const battleTimeouts = require('./battle-timeout').createTimeoutService(db, amuletEffects, roundFooty);
 setInterval(() => battleTimeouts.recover().catch(error => console.error('Battle timer recovery:', error)), 15000).unref();
 battleTimeouts.recover().catch(error => console.error('Battle timer recovery:', error));
@@ -1119,9 +1119,8 @@ app.post('/spin-wheel', async (req, res) => {
 
       vipMultiplier = vipUntil && vipUntil.getTime() > now.getTime() ? 2 : 1;
       spinReward = rewardAmount;
-      rewardAmount += amuletEffects(user).wheel || 0;
       const wheelSpinCount=(Number(user.wheelSpinCount)||0)+1;
-      if(wheelSpinCount%3===0)rewardAmount+=amuletEffects(user).wheelstreak||0;
+      rewardAmount += wheelBonus(amuletEffects(user), wheelSpinCount);
       rewardAmount = roundFooty(rewardAmount);
       bonusFooty = roundFooty(rewardAmount - spinReward);
       newBalance = roundFooty(Number(user.balance || 0) + rewardAmount);
@@ -1582,7 +1581,8 @@ app.get('/pack-design/:packId', async (req, res) => {
       return res.status(404).send('Pack not found');
     }
     const pack = doc.data();
-    return res.json({ name: daily ? 'Daily Pack' : pack.name, color: pack.color || '#667eea', appearance: pack.appearance || null });
+    const imageUrl = require('./ben-bal-leagues').packInfo(doc)?.imageUrl;
+    return res.json({ name: daily ? 'Daily Pack' : pack.name, color: pack.color || '#667eea', appearance: pack.appearance || null, ...(imageUrl && { imageUrl }) });
   } catch {
     return res.status(400).send('Could not load pack design');
   }
@@ -1617,7 +1617,7 @@ app.post('/packs', async (req, res) => {
     return res.status(400).send('Enter a pack name up to 80 characters');
   }
   if (!Array.isArray(cardIds) || cardIds.length > MAX_PACK_CARDS) {
-    return res.status(400).send(`Choose up to ${MAX_PACK_CARDS} cards`);
+    return res.status(400).send(PACK_CARD_LIMIT_MESSAGE);
   }
   if (color !== undefined && !isValidPackColor(color)) return res.status(400).send('Invalid pack color');
 
@@ -1632,15 +1632,18 @@ app.post('/packs', async (req, res) => {
   }
 
   try {
-    const extras=require('./pack-builder').validate(req.body,await require('./free-pack-routes').catalog(db));
-    const pack = await db.collection('packs').add({
+    const builder = require('./pack-builder');
+    const extras=builder.validate(req.body,await require('./free-pack-routes').catalog(db));
+    const config = {
       name: name.trim(),
       cardIds: cards,
       color: color || '#667eea',
       ...extras,
       createdBy: requesterId,
       createdAt: new Date()
-    });
+    };
+    if (!builder.fitsDocument(config)) return res.status(400).send('This pack is too large to save. Remove some cards or extra reward options.');
+    const pack = await db.collection('packs').add(config);
     res.status(201).json({ success: true, id: pack.id });
   } catch (error) {
     console.error('Error creating pack:', error);
@@ -1660,7 +1663,7 @@ app.put('/packs/:packId', async (req, res) => {
     return res.status(400).send('Enter a pack name up to 80 characters');
   }
   if (!Array.isArray(cardIds) || cardIds.length > MAX_PACK_CARDS) {
-    return res.status(400).send(`Choose up to ${MAX_PACK_CARDS} cards`);
+    return res.status(400).send(PACK_CARD_LIMIT_MESSAGE);
   }
   if (color !== undefined && !isValidPackColor(color)) return res.status(400).send('Invalid pack color');
 
@@ -1684,8 +1687,11 @@ app.put('/packs/:packId', async (req, res) => {
       catch { return res.status(401).send('Please log in to configure protected pack rewards.'); }
     }
 
-    const extras=require('./pack-builder').validate(req.body,await require('./free-pack-routes').catalog(db));
-    await packRef.update({ name: name.trim(), cardIds: cards, color: color || '#667eea', ...extras, updatedAt: new Date() });
+    const builder = require('./pack-builder');
+    const extras=builder.validate(req.body,await require('./free-pack-routes').catalog(db));
+    const config = { name: name.trim(), cardIds: cards, color: color || '#667eea', ...extras, updatedAt: new Date() };
+    if (!builder.fitsDocument({ ...packDoc.data(), ...config })) return res.status(400).send('This pack is too large to save. Remove some cards or extra reward options.');
+    await packRef.update(config);
     res.json({ success: true });
   } catch (error) {
     console.error('Error updating pack:', error);
@@ -1827,9 +1833,13 @@ app.post('/open-pack', async (req, res) => {
       for(const reward of extraRewards)if(['card','pack'].includes(reward.kind))for(let i=0;i<reward.amount;i++){const meta=extraPacks.get(reward.id);const item=db.collection('items').doc();const proof=upgrades.markPack(transaction,db,item,requesterId,reward.id,meta);transaction.set(item,{...proof,name:meta?.name||('Card '+reward.id),itemType:reward.kind,packId:meta?reward.id:null,packColor:meta?.color||null,imageUrl:reward.kind==='card'?'/images/'+reward.id:null,price:0,sellerId:requesterId,buyerId:requesterId,sold:true,listedForSale:false,purchasedAt:new Date(),createdAt:new Date(),source:'pack-reward'});}
       if(extraRewards.length)transaction.update(openerRef,rewardUpdate);
       const hallXP=require('./town-hall-progress').gameplay(opener.data(),'pack');if(Object.keys(hallXP).length)transaction.update(openerRef,hallXP);
-      const packBonus = amuletEffects(opener.data() || {}).pack || 0;
-      const rubyBonus=packGemRoll<(amuletEffects(opener.data()||{}).packgem||0)?1:0;
-      if(packBonus||rubyBonus)transaction.update(openerRef,{balance:roundFooty(Number(rewardUpdate.balance||0)+packBonus),gems:{...rewardUpdate.gems,bronze:require('./gem-wallet').whole(rewardUpdate.gems?.bronze)+rubyBonus}});
+      // Eligibility follows the inventory item's purchase source, since the same
+      // pack definition can also be awarded by a match or an event.
+      const openingBonuses = packItem.source === 'pack-shop' ? amuletEffects(opener.data()) : {};
+      const packBonus = openingBonuses.pack || 0;
+      const rubyBonus = packGemRoll < (openingBonuses.packgem || 0) ? 1 : 0;
+      if (packBonus) transaction.update(openerRef, { balance: roundFooty(rewardUpdate.balance + packBonus) });
+      if (rubyBonus) transaction.update(openerRef, { gems: { ...rewardUpdate.gems, bronze: require('./gem-wallet').whole(rewardUpdate.gems.bronze) + rubyBonus } });
       if(cardId)transaction.set(cardRef, {
         name: `Card ${cardId}`,
         itemType: 'card',
@@ -1851,7 +1861,8 @@ app.post('/open-pack', async (req, res) => {
       return { cardId, packBonus, rubyBonus, packName, extraRewards, appearance:pack.appearance, packColor: packItem.packColor || pack.color || '#667eea' };
     });
     if(result.choices)return res.json(result);
-    res.json({ success: true, extraRewards:result.extraRewards, appearance:result.appearance||null, packBonus: result.packBonus, rubyBonus: result.rubyBonus, packName: result.packName, cardId: result.cardId, imageUrl: result.cardId?`/images/${result.cardId}`:null, packColor: result.packColor });
+    const receipt = { success: true, extraRewards:result.extraRewards, appearance:result.appearance||null, packBonus: result.packBonus, rubyBonus: result.rubyBonus, packName: result.packName, cardId: result.cardId, imageUrl: result.cardId?`/images/${result.cardId}`:null, packColor: result.packColor };
+    res.json(await app.locals?.glows?.decorate(receipt) ?? receipt);
   } catch (error) {
     if (error.code === 'PACK_SESSION_REQUIRED' || error.message === 'Please log in again to open a Daily Pack.') return res.status(401).send(error.message);
     const expectedErrors = [dailyPack.unconfigured, 'Pack not found', 'You cannot open this pack', 'Pack has no available cards', 'This pack has no collection cards for a compass', 'This compass cannot open that pack tier', 'You do not own this item', 'This older or unverified pack cannot grant protected rewards.'];
@@ -2555,8 +2566,9 @@ app.get('/history', async (req, res) => {
 
 /* ------------------ INVENTORY ------------------ */
 app.post('/ascend', async (req, res) => {
-  const requesterId = req.header('X-User-Id');
-  const { cardKey } = req.body;
+  const requesterId = req.authenticatedUserId;
+  const { cardKey, itemIds } = req.body;
+  const upgrades = require('./card-upgrades');
 
   if (!requesterId || typeof requesterId !== 'string') {
     return res.status(401).send('Missing X-User-Id header');
@@ -2564,6 +2576,10 @@ app.post('/ascend', async (req, res) => {
 
   if (!cardKey || typeof cardKey !== 'string' || !cardKey.trim()) {
     return res.status(400).send('Select a card to ascend');
+  }
+  if (!Array.isArray(itemIds) || itemIds.length !== 3 || new Set(itemIds).size !== 3 ||
+      itemIds.some(id => !upgrades.inventoryKey(id))) {
+    return res.status(400).send('Choose exactly three different copies to spend');
   }
 
   try {
@@ -2585,21 +2601,7 @@ app.post('/ascend', async (req, res) => {
     }
 
     const itemsRef = db.collection('items');
-    const snapshot = await itemsRef
-      .where('buyerId', '==', requesterId)
-      .where('sold', '==', true)
-      .get();
-
-    const matchingCards = snapshot.docs
-      .map(doc => ({ id: doc.id, ...doc.data() }))
-      .filter(item => item.itemType !== 'pack' && item.itemType !== 'battle-card' && item.listedForSale !== true && !item.upgrade)
-      .filter(item => item.imageUrl && path.basename(item.imageUrl) === cleanedCardKey);
-
-    if (matchingCards.length < 3) {
-      return res.status(400).send('You need 3 copies of this card to ascend');
-    }
-
-    const selectedCards = matchingCards.slice(0, 3);
+    const selectedCards = itemIds.map(id => itemsRef.doc(id));
     const chosenPackId = rewardPackIds[Math.floor(Math.random() * rewardPackIds.length)];
     const packDoc = await db.collection('packs').doc(chosenPackId).get();
     if (!packDoc.exists) {
@@ -2607,28 +2609,33 @@ app.post('/ascend', async (req, res) => {
     }
 
     const pack = packDoc.data();
-    const packName = pack.name || 'Pack';
-    if (require('./card-upgrades').requiresPackProof(pack)) {
+    const name = pack.name || 'Pack';
+    const packName = /\bpack$/i.test(name) ? name : `${name} Pack`;
+    if (upgrades.requiresPackProof(pack)) {
       return res.status(400).send('Choose an Ascend reward pack without protected rewards.');
     }
 
     await db.runTransaction(async transaction => {
       const ascendUserRef = db.collection('users').doc(requesterId);
       const ascendUser = await transaction.get(ascendUserRef);
-      const latestCards = await transaction.getAll(...selectedCards.map(card => itemsRef.doc(card.id)));
-      if (latestCards.some(doc => !doc.exists || doc.data().buyerId !== requesterId || doc.data().listedForSale === true || doc.data().upgrade)) throw new Error('Selected cards are no longer available');
-      const variantRefs = selectedCards.map(card => require('./card-upgrades').variant(db, card.id));
-      if ((await transaction.getAll(...variantRefs)).some(doc => doc.exists)) throw Error('Select Normal cards to ascend.');
+      const latestCards = await transaction.getAll(...selectedCards);
+      if (!ascendUser.exists || latestCards.some(doc => upgrades.ownedCardFilename(doc.data(), requesterId) !== cleanedCardKey || doc.data()?.upgrade)) {
+        throw Object.assign(Error('Select three available Normal copies of the same card'), { status: 400 });
+      }
+      const variantRefs = itemIds.map(id => upgrades.variant(db, id));
+      if ((await transaction.getAll(...variantRefs)).some(doc => doc.exists)) {
+        throw Object.assign(Error('Select Normal cards to ascend.'), { status: 400 });
+      }
       const ascendBonus = amuletEffects(ascendUser.data() || {}).ascend || 0;
       const ascendXP=require('./town-hall-progress').gameplay(ascendUser.data(),'ascension');if(Object.keys(ascendXP).length)transaction.update(ascendUserRef,ascendXP);
       if (ascendBonus) transaction.update(ascendUserRef, { balance: roundFooty(Number(ascendUser.data().balance || 0) + ascendBonus) });
       selectedCards.forEach(card => {
-        transaction.delete(itemsRef.doc(card.id));
-        transaction.delete(require('./card-upgrades').progress(db, card.id));
+        transaction.delete(card);
+        transaction.delete(upgrades.progress(db, card.id));
       });
 
       transaction.set(itemsRef.doc(), {
-        name: `${packName} Pack`,
+        name: packName,
         itemType: 'pack',
         packId: chosenPackId,
         packColor: pack.color || '#667eea',
@@ -2643,8 +2650,10 @@ app.post('/ascend', async (req, res) => {
       });
     });
 
-    res.json({ success: true, packName: `${packName} Pack`, nextTier: nextTier.name });
+    res.json({ success: true, packName, nextTier: nextTier.name,
+      appearance: pack.appearance || null, packColor: pack.color || '#667eea' });
   } catch (error) {
+    if (error.status === 400) return res.status(400).send(error.message);
     console.error('Error ascending card:', error);
     res.status(500).send(error.message || 'Could not ascend card');
   }
@@ -2858,7 +2867,8 @@ app.get('/inventory', async (req, res) => {
       .get();
 
     const inventoryItems = [];
-    const records = await require('./card-upgrades').variants(db, userId).get();
+    const upgrades = require('./card-upgrades');
+    const records = await upgrades.variants(db, userId).get();
     const variants = new Map(records.docs.map(doc => {
       const { ownerId, ...upgrade } = doc.data();
       return [doc.id, upgrade];
@@ -2875,7 +2885,28 @@ app.get('/inventory', async (req, res) => {
       }
     });
 
-    sortCardsByTier(inventoryItems, await getAscendTierConfig());
+    const tiers = await getAscendTierConfig();
+    if (req.query.ascension === '1' && userId === requesterId) {
+      const eligibleKeys = new Set(tiers.slice(0, -1).flatMap((tier, index) =>
+        tiers[index + 1].packs?.length ? (tier.cards || []).map(card => path.basename(String(card))) : []));
+      const groups = new Map();
+      for (const item of inventoryItems) {
+        if (item.upgrade || !upgrades.inventoryKey(item.id)) continue;
+        const key = upgrades.ownedCardFilename(item, userId);
+        if (!eligibleKeys.has(key)) continue;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(item);
+      }
+      const copies = [...groups.values()].filter(group => group.length >= 3).flat();
+      for (let start = 0; start < copies.length; start += 200) {
+        const batch = copies.slice(start, start + 200);
+        const docs = await db.getAll(...batch.map(item => upgrades.progress(db, item.id)));
+        docs.forEach((doc, index) => {
+          batch[index].effectiveness = upgrades.effectiveness(doc.data(), userId);
+        });
+      }
+    }
+    sortCardsByTier(inventoryItems, tiers);
 
     res.json(inventoryItems);
   } catch (error) {
@@ -2893,6 +2924,7 @@ require('./trophy-routes')(app, db, getBattleCardsForUser, brawlAuth.authenticat
 require('./gem-workshop-routes')(app, db, getAscendTierConfig);
 require('./ruby-shop-routes')(app, db, brawlAuth.authenticate);
 require('./creature-book-routes')(app, db, brawlAuth.authenticate);
+app.locals.glows = require('./opening-glows').register(app, db, brawlAuth.authenticate, __dirname, getAscendTierConfig);
 require('./free-pack-routes')(app, db, brawlAuth.authenticate);
 require('./pack-shop-routes')(app, db, brawlAuth.authenticate);
 require('./pack-reward-presets')(app, db, brawlAuth.authenticate);

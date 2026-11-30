@@ -140,6 +140,8 @@ async function main() {
     assert.equal(settled.status, 200, await settled.clone().text());
     assert.equal((await settled.json()).reward.awarded, true);
     assert.equal((await post('/ben-bal/matches/' + match.id + '/round', last, headers)).status, 200);
+    const matchDifficulty = require('../ben-bal-difficulty').ref(db, account.id, 'Bronze');
+    assert.deepEqual((await matchDifficulty.get()).data(), { power: 50, recent: ['player'] });
     const eventInventory = () => db.collection('items').where('buyerId', '==', account.id).where('source', '==', 'event').get();
     async function waitFor(check) {
       for (let i = 0; i < 80; i++) {
@@ -152,13 +154,67 @@ async function main() {
     const bonus = await waitFor(async () => (await eventInventory()).docs[0]);
     await waitFor(async () => (await db.collection('users').doc(account.id).get()).data().balance === 27);
     assert.equal((await eventInventory()).size, 1);
+    const packBuyer = db.collection('users').doc(account.id);
+    await packBuyer.update({ amuletSlots: [{ bonuses: { pack: 12, packgem: 100 } }], gems: { bronze: 3 } });
+    const glowUrl = origin + '/admin/opening-glows';
+    const putGlow = (body, token) => fetch(glowUrl, { method: 'PUT',
+      headers: { 'Content-Type': 'application/json', ...token }, body: JSON.stringify(body) });
+    const operatorHeaders = authenticated(operator);
+    const glowData = await (await fetch(glowUrl, { headers: operatorHeaders })).json();
+    assert.equal(glowData.config.templates.ultra.priority, 60);
+    const glowDefinition = { action: 'save', name: 'Emulator Footy Glow', primary: '#ee88ff',
+      secondary: '#442299', priority: 90, intensity: 80 };
+    assert.equal((await putGlow(glowDefinition, headers)).status, 403);
+    const savedGlow = await putGlow(glowDefinition, operatorHeaders);
+    assert.equal(savedGlow.status, 200, await savedGlow.clone().text());
+    const glowId = Object.values((await savedGlow.json()).config.templates).find(glow => glow.priority === 90).id;
+    assert.equal((await putGlow({ action: 'reward', kind: 'footy', key: '', id: glowId }, operatorHeaders)).status, 200);
     await eventPack.delete();
     const opened = await post('/open-pack', { itemId: bonus.id }, headers);
     assert.equal(opened.status, 200, await opened.clone().text());
-    assert.equal((await opened.json()).cardId, 'Bronze_emma.png');
+    const eventReward = await opened.json();
+    assert.equal(eventReward.cardId, 'Bronze_emma.png');
+    assert.equal(eventReward.openingGlow.id, 'bronze');
+    assert.equal(eventReward.packBonus, 0);
+    assert.equal(eventReward.rubyBonus, 0);
     await waitFor(async () => (await db.collection('upgradeWallets').doc(account.id).get()).data()?.counts['shard:bronze'] === 2);
     const notifications = await (await fetch(origin + '/events/receipts', { headers })).json();
     assert.equal(notifications.receipts.length, 3);
+    const packAppearance = { base: '#294755', accent: '#74baca', trim: '#edecfa' };
+    await eventPack.set({ name: 'Emulator Victory Pack', cardIds: ['Bronze_emma.png'], appearance: packAppearance,
+      shop: { enabled: true, price: 2, currency: 'footy' } });
+    const matchPacks = await db.collection('items').where('benBalMatchId', '==', match.id).get();
+    assert.equal(matchPacks.size, 1);
+    const matchOpening = await post('/open-pack', { itemId: matchPacks.docs[0].id, source: 'pack-shop' }, headers);
+    assert.equal(matchOpening.status, 200, await matchOpening.clone().text());
+    const matchReward = await matchOpening.json();
+    assert.equal(matchReward.cardId, 'Bronze_emma.png');
+    assert.equal(matchReward.packBonus, 0);
+    assert.equal(matchReward.rubyBonus, 0);
+    const purchase = await post('/pack-shop/buy', { packId: eventPack.id, price: 2,
+      currency: 'footy', requestId: randomUUID() }, headers);
+    assert.equal(purchase.status, 200, await purchase.clone().text());
+    const shopOpening = await post('/open-pack', { itemId: (await purchase.json()).itemId }, headers);
+    assert.equal(shopOpening.status, 200, await shopOpening.clone().text());
+    const shopReward = await shopOpening.json();
+    assert.equal(shopReward.packBonus, 12);
+    assert.equal(shopReward.rubyBonus, 1);
+    assert.equal(shopReward.openingGlow.id, glowId);
+    const packWallet = (await packBuyer.get()).data();
+    assert.equal(packWallet.balance, 37);
+    assert.equal(packWallet.gems.bronze, 4);
+    const dailyConfig = require('../free-pack').defaults();
+    dailyConfig.cards[4].options = [{ kind: 'footy', id: '', min: 2, max: 2, chance: 100 }];
+    await db.collection('gameSettings').doc('freePack').set(dailyConfig);
+    const dailyClaim = { requestId: randomUUID() };
+    const claim = await post('/free-pack/claim', dailyClaim, headers);
+    assert.equal(claim.status, 200, await claim.clone().text());
+    const dailyReward = await claim.json();
+    assert.equal(dailyReward.openingGlow.id, glowId);
+    assert.ok(dailyReward.rewards.every(reward => reward.kind !== 'card'));
+    assert.equal((await packBuyer.get()).data().freePackReceipt.openingGlow, undefined);
+    const repeatClaim = await post('/free-pack/claim', dailyClaim, headers);
+    assert.deepEqual((await repeatClaim.json()).rewards, dailyReward.rewards);
     const capped = await post('/admin/events', { ...definition('SELL_ITEM', [{ kind: 'footy', amount: 3 }]),
       limits: { global: 1 } }, authenticated(operator));
     assert.equal(capped.status, 200);
@@ -172,6 +228,32 @@ async function main() {
       return snapshot.data()?.actions === 2 && snapshot.data();
     });
     assert.equal(counts.rewarded, 1);
+    const tiers = (await db.collection('ascendTiers').orderBy('order').limit(2).get()).docs;
+    await tiers[0].ref.update({ cards: ['Bronze_emma.png'] });
+    await tiers[1].ref.update({ packs: [eventPack.id] });
+    const copies = await Promise.all([5, 15, 25, 80].map(async value => {
+      const copy = db.collection('items').doc();
+      await copy.set({ buyerId: account.id, sold: true, itemType: 'card', imageUrl: '/images/Bronze_emma.png' });
+      await db.collection('cardEffectiveness').doc(copy.id).set({ ownerId: account.id, value });
+      return copy;
+    }));
+    const other = db.collection('items').doc();
+    await other.set({ buyerId: recipient.id, sold: true, itemType: 'card', imageUrl: '/images/Bronze_emma.png' });
+    const ascendInventory = await (await fetch(origin + '/inventory?ascension=1', { headers })).json();
+    assert.deepEqual(copies.map(copy => ascendInventory.find(item => item.id === copy.id).effectiveness), [5, 15, 25, 80]);
+    const ascend = ids => post('/ascend', { cardKey: 'Bronze_emma.png', itemIds: ids }, headers);
+    const selected = copies.slice(0, 3).map(copy => copy.id);
+    assert.equal((await ascend([selected[0], selected[0], selected[2]])).status, 400);
+    assert.equal((await ascend([selected[0], selected[1], other.id])).status, 400);
+    const ascended = await Promise.all([ascend(selected), ascend(selected)]);
+    assert.deepEqual(ascended.map(response => response.status).sort(), [200, 400]);
+    const ascensionReceipt = await ascended.find(response => response.ok).json();
+    assert.equal(ascensionReceipt.packName, 'Emulator Victory Pack');
+    assert.deepEqual(ascensionReceipt.appearance, packAppearance);
+    assert.deepEqual((await db.getAll(...copies)).map(snapshot => snapshot.exists), [false, false, false, true]);
+    assert.equal((await db.collection('cardEffectiveness').doc(copies[3].id).get()).data().value, 80);
+    assert.equal((await other.get()).exists, true);
+    console.log('Ascension spent only the three selected instances and preserved the unselected copy and its effectiveness.');
     console.log('Event emulator passed simultaneous verified match rewards, retry safety, ordinary daily rewards, pack snapshots, notifications, and concurrent global caps.');
     console.log('Emulator passed startup, login, transfers, admin grants, inventory, Favourite Cards, and direct-access denial.');
   } finally {

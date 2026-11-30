@@ -48,9 +48,9 @@ test('five-day removal boundary, permanent equip until removed, admin bypass and
   assert.equal(again.amuletSlots[0].removableAt, 200 + LOCK_MS * 2);
   assert.equal(changeAmulets({ ...equipped, isAdmin: true }, 'remove', { slot: 0 }, entries, 101).amulets[entry.id], 1);
 });
-test('equipped bonuses add; unequipped amulets and locked slots give no effects', () => {
+test('the strongest equipped bonus wins; unequipped amulets and locked slots give no effects', () => {
   assert.deepEqual(effects({ amulets: { [entry.id]: 5 } }), {});
-  assert.equal(effects({ amuletSlotCount: 3, amuletSlots: [{ power: 'wheel', value: 2 }, { power: 'wheel', value: 5 }, { power: 'wheel', value: 3 }] }).wheel, 10);
+  assert.equal(effects({ amuletSlotCount: 3, amuletSlots: [{ power: 'wheel', value: 2 }, { power: 'wheel', value: 5 }, { power: 'wheel', value: 3 }] }).wheel, 5);
   assert.equal(effects({ amuletSlots: [null, { power: 'wheel', value: 10 }] }).wheel, undefined);
 });
 
@@ -77,11 +77,30 @@ test('situational bonuses turn on and off with current account and loadout',()=>
  const royal=find('patronage');assert.equal(effects({vipUntil:new Date(Date.now()+60000),amuletSlots:[royal]}).pack,74);
  assert.equal(effects({amuletSlots:[royal]}).pack,undefined);
 });
-test('compound effects add shared bonuses across active amulets',()=>{
+test('compound effects choose the strongest bonus independently',()=>{
  const crown=entries.find(e=>e.id.endsWith(':crown'));
  const unsealer=entries.find(e=>e.id.endsWith(':unsealer'));
  const buffs=effects({amuletSlotCount:2,amuletSlots:[crown,unsealer]});
- assert.equal(buffs.pack,crown.bonuses.pack+unsealer.bonuses.pack);assert.equal(buffs.packgem,50);
+ assert.equal(buffs.pack,Math.max(crown.bonuses.pack,unsealer.bonuses.pack));assert.equal(buffs.packgem,50);
+});
+
+test('removing the strongest equipped copy reveals the next bonus in the effective summary',()=>{
+ const weaker=entries.find(e=>e.id.endsWith(':fortune'));
+ const stronger=entries.find(e=>e.id.endsWith(':lifeline'));
+ const user={balance:99,isAdmin:true,amuletSlotCount:2,amuletSlots:[weaker,stronger]};
+ const {effectDescriptions,wheelBonus}=require('./amulet-utils');
+ const expected=Math.max(weaker.bonuses.wheel,stronger.bonuses.wheel);
+ assert.equal(effects(user).wheel,expected);
+ assert.ok(effectDescriptions(effects(user)).includes(expected+' extra Footy per wheel spin'));
+ const index=weaker.bonuses.wheel>stronger.bonuses.wheel?0:1;
+ const update=changeAmulets(user,'remove',{slot:index},entries);
+ assert.equal(effects({...user,...update}).wheel,Math.min(weaker.bonuses.wheel,stronger.bonuses.wheel));
+ assert.equal(wheelBonus({wheel:5,wheelstreak:9},2),5);
+ assert.equal(wheelBonus({wheel:5,wheelstreak:9},3),9);
+ assert.equal(wheelBonus({wheel:12,wheelstreak:9},3),12);
+ assert.deepEqual(effectDescriptions({wheel:5,wheelstreak:9}),[
+  '5 extra Footy per wheel spin','9 extra Footy total on every third wheel spin'
+ ]);
 });
 
 test('trophy-exclusive amulets can be equipped but never purchased with gems',()=>{
@@ -114,30 +133,30 @@ test('former solo and pair designs retain IDs and work in full five-slot loadout
 test('all regular and special gem tiers cost 22-42 and Ruby bonuses remain unchanged',()=>{const all=catalog([...tiers,{id:'fighter',name:'Fighter'},{id:'mirror',name:'Mirror'}]);for(const tier of [...tiers,{id:'fighter'},{id:'mirror'}])assert.deepEqual(all.filter(e=>e.tierId===tier.id).map(e=>e.price),[22,27,32,37,42,42,42,42,42]);assert.deepEqual(all.filter(e=>e.tierRank===0).slice(0,5).map(e=>e.bonuses),require('./amulet-designs').SETS[0].map(d=>d[2]));});
 test('existing equipped Diamond amulets use rebalanced bonuses without resetting their lock',()=>{const diamond=entries.find(e=>e.id.endsWith(':atelier')),old={...diamond,bonuses:{fullbatch:1,pigment:2,converter:10},equippedAt:10,removableAt:999};const u={amuletSlots:[old]};assert.deepEqual(effects(u),{fullbatch:3,pigment:5,converter:25});const upgraded=require('./amulet-utils').rebalanceAmulet(old);assert.equal(upgraded.removableAt,999);assert.equal(upgraded.price,42);assert.match(upgraded.description,/25 % off/);});
 
-test('all percentage price discounts use the highest value while percentage bonuses add',()=>{
+test('flat bonuses and percentages each use the maximum for their own effect',()=>{
  const discounts={converter:20,vip:10,market:12,gemshop:15,packshop:18};
  const buffs=effects({amuletSlotCount:3,amuletSlots:[{bonuses:discounts},{bonuses:Object.fromEntries(Object.entries(discounts).map(([k,v])=>[k,v/2]))},{bonuses:{salvage:20,battle:30,boostpower:10}}]});
  for(const [power,value] of Object.entries(discounts))assert.equal(buffs[power],value);
- const additive=effects({amuletSlotCount:2,amuletSlots:[{bonuses:{salvage:20,battle:30,boostpower:40,packtokens:5}},{bonuses:{salvage:25,battle:40,boostpower:30,packtokens:4}}]});
- assert.deepEqual(additive,{salvage:45,battle:70,boostpower:70,packtokens:9});
+ const strongest=effects({amuletSlotCount:2,amuletSlots:[{bonuses:{salvage:20,battle:30,boostpower:40,packtokens:5}},{bonuses:{salvage:25,battle:40,boostpower:30,packtokens:4}}]});
+ assert.deepEqual(strongest,{salvage:25,battle:40,boostpower:40,packtokens:5});
 });
-test('multiple real owned copies stack after equipping without resetting removal locks',()=>{
+test('identical owned copies can be equipped without stacking or resetting removal locks',()=>{
  const item=entries.find(e=>e.id.endsWith(':token-cache'));let user={amuletSlotCount:2,amulets:{[item.id]:2}};
  user={...user,...changeAmulets(user,'equip',{slot:0,amuletId:item.id},entries,100)};
  user={...user,...changeAmulets(user,'equip',{slot:1,amuletId:item.id},entries,200)};
- const buffs=effects(user);assert.equal(buffs.packtokens,item.bonuses.packtokens*2);assert.equal(buffs.pigment,item.bonuses.pigment*2);assert.equal(user.amulets[item.id],0);assert.equal(user.amuletSlots[0].removableAt,100+LOCK_MS);assert.equal(user.amuletSlots[1].removableAt,200+LOCK_MS);
+ const buffs=effects(user);assert.equal(buffs.packtokens,item.bonuses.packtokens);assert.equal(buffs.pigment,item.bonuses.pigment);assert.equal(user.amulets[item.id],0);assert.equal(user.amuletSlots[0].removableAt,100+LOCK_MS);assert.equal(user.amuletSlots[1].removableAt,200+LOCK_MS);
 });
-test('stacked chances and cooldown reductions stop at 100 percent and never reverse timers',()=>{
+test('duplicate chances and cooldown reductions preserve individual limits',()=>{
  const user={amuletSlotCount:5,amuletSlots:Array.from({length:5},()=>({bonuses:{packgem:80,dailycooldown:40,shopcooldown:40}}))};
- assert.deepEqual(effects(user),{packgem:100,dailycooldown:100,shopcooldown:100});
- const timing=require('./pack-timing');assert.equal(timing.dailyDuration(user,{cooldownHours:7}),0);assert.equal(timing.shopDuration(user,90),0);
- const partial={amuletSlotCount:2,amuletSlots:[{bonuses:{dailycooldown:8,shopcooldown:8}},{bonuses:{dailycooldown:8,shopcooldown:8}}]};assert.equal(timing.dailyDuration(partial,{cooldownHours:5}),4.2*3600000);assert.equal(timing.shopDuration(partial,100),84*60000);
+ assert.deepEqual(effects(user),{packgem:80,dailycooldown:40,shopcooldown:40});
+ const timing=require('./pack-timing');assert.equal(timing.dailyDuration(user,{cooldownHours:7}),4.2*3600000);assert.equal(timing.shopDuration(user,90),54*60000);
+ const partial={amuletSlotCount:2,amuletSlots:[{bonuses:{dailycooldown:8,shopcooldown:8}},{bonuses:{dailycooldown:8,shopcooldown:8}}]};assert.equal(timing.dailyDuration(partial,{cooldownHours:5}),276*60000);assert.equal(timing.shopDuration(partial,100),92*60000);
 });
-test('stacking excludes inactive conditional amulets and preserves trophy-exclusive values',()=>{
+test('the strongest effect excludes inactive conditional amulets and preserves trophy-exclusive values',()=>{
  const lifeline=entries.find(e=>e.id.endsWith(':lifeline')),forge=entries.find(e=>e.id==='road:forge');
- assert.equal(effects({balance:99,amuletSlotCount:2,amuletSlots:[lifeline,lifeline]}).wheel,12);
+ assert.equal(effects({balance:99,amuletSlotCount:2,amuletSlots:[lifeline,lifeline]}).wheel,6);
  assert.equal(effects({balance:100,amuletSlotCount:2,amuletSlots:[lifeline,lifeline]}).wheel,undefined);
- assert.equal(effects({amuletSlotCount:2,amuletSlots:[forge,forge]}).fullbatch,4);
+ assert.equal(effects({amuletSlotCount:2,amuletSlots:[forge,forge]}).fullbatch,2);
 });
 
 test('each standard tier retains one familiar new amulet and replaces three with varied identities',()=>{

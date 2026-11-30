@@ -87,7 +87,9 @@
     id.onchange=previewPool;
     kind.onchange=()=>{search.value='';items();};
     chance.oninput=sum;
-    const entry={row,kind,id,min,max,chance};entries.push(entry);const remove=button('Remove',()=>{entries.splice(entries.indexOf(entry),1);row.remove();sum();});row.append(field('Reward type',kind),field('Search items',search),field('Item',id),field('Minimum',min),field('Maximum',max),field('Chance %',chance),remove,preview);rows.append(row);sum();
+    const entry={row,kind,id,min,max,chance};entries.push(entry);const remove=button('Remove',()=>{entries.splice(entries.indexOf(entry),1);row.remove();sum();});row.append(field('Reward type',kind),field('Search items',search),field('Item',id),field('Minimum',min),field('Maximum',max),field('Chance %',chance),remove,preview);
+    if (window.OpeningGlows) row.append(button('Opening Glow', () => window.OpeningGlows.assignReward(kind.value, id.value)));
+    rows.append(row);sum();
    }
    const read=()=>({title:title.value,options:entries.map(r=>({kind:r.kind.value,id:r.id.value,min:Number(r.min.value),max:Number(r.max.value),chance:Number(r.chance.value)}))});
    const order=el('div','free-pack-card-order');

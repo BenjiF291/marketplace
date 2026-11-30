@@ -51,6 +51,10 @@ function renderAmulets() {
   const slots = document.getElementById('amuletSlots');
   const owned = document.getElementById('amuletOwned');
   const shop = document.getElementById('amuletShop');
+  const bonuses = document.getElementById('amuletEffectiveBonuses');
+  const descriptions = amuletState.effectDescriptions || [];
+  bonuses?.replaceChildren(...(descriptions.length ? descriptions : ['No active amulet bonuses.'])
+    .map(description => amuletNode('li', description)));
   slots.replaceChildren(); owned.replaceChildren(); shop.replaceChildren();
   for (let index = 0; index < amuletState.slotCount; index++) {
     const slot = amuletState.slots[index];

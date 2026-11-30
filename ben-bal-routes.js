@@ -1,7 +1,8 @@
 const { cardId, createCardReader, imageFilenames } = require('./card-data');
 const { createBenBalReader } = require('./ben-bal-allocations');
-const { formation } = require('./public/ben-bal-card');
+const { formation, roles, actionStatKeys } = require('./public/ben-bal-card');
 const rewards = require('./ben-bal-rewards');
+const difficulty = require('./ben-bal-difficulty');
 const leagueRules = require('./ben-bal-leagues');
 const upgrades = require('./card-upgrades');
 const { prepareTeam, playable, roundCount } = require('./public/ben-bal-match-engine');
@@ -64,6 +65,19 @@ function registerBenBal(app, db, authenticate, project) {
     return upgrades.applyVariant(await read(item.base), item.upgrade ? upgrade : null);
   };
   let catalogue;
+  function loadCatalogue() {
+    catalogue ??= imageFilenames(project).then(async ids => {
+      const pool = [];
+      for (let offset = 0; offset < ids.length; offset += 12) {
+        pool.push(...(await Promise.all(ids.slice(offset, offset + 12).map(id => read(id, ids)))).filter(playable));
+      }
+      return pool;
+    }).catch(error => {
+      catalogue = undefined;
+      throw error;
+    });
+    return catalogue;
+  }
   const knownLeague = league => leagueRules.leagues.includes(league);
   const invalidLeague = res => res.status(400).json({ error: 'Choose one of the six Ben-Bal leagues.' });
   const leagueTeam = (team, league) => league ? team.collection('leagues').doc(league) : team;
@@ -101,6 +115,18 @@ function registerBenBal(app, db, authenticate, project) {
     }));
     res.json({ leagues });
   }));
+
+  app.get('/ben-bal/admin/catalogue', route(async (req, res, team, inventory, userId) => {
+    if ((await db.collection('users').doc(userId).get()).data()?.isAdmin !== true) {
+      return res.status(403).json({ error: 'Administrator access is required.' });
+    }
+    const cards = [...await loadCatalogue()];
+    const position = card => card.benBal.naturalPosition;
+    const primary = card => card.stats[actionStatKeys(card, position(card)).primary];
+    cards.sort((a, b) => roles.indexOf(position(a)) - roles.indexOf(position(b)) ||
+      primary(b) - primary(a) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    res.json({ cards });
+  }, 'The Ben-Bal catalogue is temporarily unavailable.'));
 
   for (const method of ['get', 'put']) app[method]('/ben-bal/admin/leagues', route(async (req, res, team, inventory, userId) => {
     if ((await db.collection('users').doc(userId).get()).data()?.isAdmin !== true) {
@@ -196,17 +222,7 @@ function registerBenBal(app, db, authenticate, project) {
       const error = leagueRules.lineupError(cards, league, config);
       if (error) return res.status(409).json({ error });
     }
-    catalogue ??= imageFilenames(project).then(async ids => {
-      const pool = [];
-      for (let offset = 0; offset < ids.length; offset += 12) {
-        pool.push(...(await Promise.all(ids.slice(offset, offset + 12).map(id => read(id, ids)))).filter(playable));
-      }
-      return pool;
-    }).catch(error => {
-      catalogue = undefined;
-      throw error;
-    });
-    const all = await catalogue;
+    const all = await loadCatalogue();
     const pool = legacy ? all : all.filter(card => !leagueRules.eligibility(card, league, config));
     const regular = pool.filter(card => !leagueRules.isSpecial(card)).length;
     if ((legacy ? pool.length : regular + Number(pool.length > regular)) < roundCount) {
@@ -214,7 +230,8 @@ function registerBenBal(app, db, authenticate, project) {
     }
     if (req.path === '/ben-bal/robot-setup') return res.json({ cards, pool });
     const player = prepareTeam(lineup, new Map(cards.map(card => [card.id, card])));
-    const state = rewards.start(player, pool, new Date(), league);
+    const performance = await difficulty.ref(db, userId, league).get();
+    const state = rewards.start(player, pool, new Date(), league, difficulty.powerFor(performance.data()));
     const ref = db.collection('benBalMatches').doc();
     await db.runTransaction(async tx => {
       const favourites = await tx.get(upgrades.favourites(db, userId));
@@ -243,8 +260,11 @@ function registerBenBal(app, db, authenticate, project) {
       let reward = next.phase === 'complete' ? state.reward : null;
       if (!previous) {
         if (next.phase === 'complete') {
+          const difficultyRef = difficulty.ref(db, userId, state.league);
+          const performance = (await tx.get(difficultyRef)).data();
           const progress = await upgrades.favouriteProgress(tx, db, userId, state.favourites, next.winner);
           reward = await rewards.settle(tx, db, userId, ref, next.winner, now, state.league);
+          tx.set(difficultyRef, difficulty.recordResult(performance, next.winner));
           const types = next.winner === 'player' ? ['COMPLETE_BEN_BAL_MATCH', 'WIN_BEN_BAL_MATCH'] : ['COMPLETE_BEN_BAL_MATCH'];
           app.locals?.events?.record(tx, userId, 'ben-bal:' + ref.id, types, { league: state.league }, now.getTime());
           for (const { ref: preparation, value } of progress) tx.set(preparation, { ownerId: userId, value });

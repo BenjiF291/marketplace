@@ -8,7 +8,7 @@
     entry.total ** 2, Number(entry.role !== 'keeper' && entry.card.benBal.naturalPosition !== entry.role)];
   const add = (a, b) => a.map((value, i) => value + b[i]);
 
-  function generateTeam(catalogue, player, random = Math.random, special = null) {
+  function generateTeam(catalogue, player, random = Math.random, special = null, teamStrength = 1) {
     const pool = [...new Map(catalogue.filter(playable).map(card => [card.id, card])).values()];
     if (pool.length < slots.length) throw Error('The robot needs at least 11 playable catalogue cards.');
     const limited = pool.map(card => Boolean(special?.(card)));
@@ -19,15 +19,15 @@
     const powers = pool.map(card => Object.fromEntries(availableRoles.map(role => [role, profile(prepareCard(card, '', role))])));
     const at = (slotIndex, cardIndex) => powers[cardIndex][slots[slotIndex].role];
     const targetProfile = Array.isArray(player) ? player.map(profile).reduce(add) : null;
-    const target = targetProfile ? targetProfile[0] : player;
+    const target = targetProfile ? targetProfile[0] * teamStrength : player;
     const tolerance = target * .05;
-    const pacing = .972 + random() * .016;
+    const pacing = (.972 + random() * .016) * teamStrength;
     let best, bestCost = Infinity;
 
     function cost(values) {
       const distance = Math.abs(values[0] - target);
       if (distance > tolerance) return 10 + distance;
-      const desired = targetProfile ? target * pacing : target;
+      const desired = targetProfile ? targetProfile[0] * pacing : target;
       let loss = Math.abs(values[0] - desired) / Math.max(1, target) + values[5] * .009;
       if (targetProfile) {
         for (let i = 1; i <= 3; i++) loss += .23 * Math.abs(values[i] - targetProfile[i] * pacing) / Math.max(1, targetProfile[i]);

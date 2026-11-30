@@ -1,4 +1,17 @@
 const rules=require('./free-pack');
+
+function firestoreSize(value) {
+ if (value == null || typeof value === 'boolean') return 1;
+ if (typeof value === 'string') return Buffer.byteLength(value) + 1;
+ if (typeof value === 'number' || value instanceof Date) return 8;
+ if (Array.isArray(value)) return value.reduce((size, entry) => size + firestoreSize(entry), 0);
+ return Object.entries(value).reduce((size, [key, entry]) => size + firestoreSize(key) + firestoreSize(entry), 32);
+}
+
+function fitsDocument(pack) {
+ // Reserve space for the Firestore document path and timestamp metadata.
+ return firestoreSize(pack) + 1024 <= 1024 * 1024;
+}
 function validate(body,catalog){
  const appearance={base:body.color||'#667eea',accent:body.color||'#667eea',trim:'#ffe1a0',...body.appearance};
  const cards=body.rewardCards||[];
@@ -16,4 +29,4 @@ function validate(body,catalog){
 }
 function draw(pack,catalog,user={}){return pack.rewardCards?.length?rules.draw({cards:pack.rewardCards,allowEmpty:!!pack.cardIds?.length},undefined,catalog,user).map(r=>{const item=catalog[r.kind]?.find(i=>i.id===r.id);return {...r,label:rules.label(r,catalog),...(item?.rarity?{rarity:item.rarity}:{}),...(item?.gemKey?{gemKey:item.gemKey}:{}),...(r.kind==='pack'?{packName:item?.name||r.id,packColor:item?.color||'#667eea',appearance:item?.appearance||null}:{})};}):[];}
 const hasRewards=pack=>!!(pack&&(pack.cardIds?.length||pack.rewardCards?.length));
-module.exports={validate,draw,hasRewards};
+module.exports={validate,draw,hasRewards,fitsDocument};

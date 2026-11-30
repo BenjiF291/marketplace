@@ -10,7 +10,7 @@ const { cards } = require('./data/card-statistics.json');
 const { createCardReader, registerCardData } = require('./card-data');
 const { allocationFile, readAllocations, createBenBalReader } = require('./ben-bal-allocations');
 const { packageCardData } = require('./package-card-data.cjs');
-const { backgrounds, cardValues, formation, naturalPosition, roles, statKeys } = require('./public/ben-bal-card');
+const { backgrounds, actionStatKeys, cardValues, formation, naturalPosition, roles, statKeys } = require('./public/ben-bal-card');
 const registerBenBal = require('./ben-bal-routes');
 const createSessionAuth = require('./brawl-auth');
 const { slots, playable } = require('./public/ben-bal-match-engine');
@@ -135,6 +135,7 @@ test('team routes bind sessions to users and validate current ownership, slot id
   const db = {
     collection(name) {
       if (name === 'benBalTeams') return { doc: id => ({ id }) };
+      if (name === 'users') return { doc: id => ({ get: async () => ({ data: () => ({ isAdmin: id === 'alice' }) }) }) };
       if (name === 'loginSessions') return { doc: id => ({
         get: async () => ({ exists: sessions.has(id), data: () => sessions.get(id) })
       }) };
@@ -221,6 +222,22 @@ test('team routes bind sessions to users and validate current ownership, slot id
   assert.ok(playerCards.every(playable));
   assert.ok(pool.every(playable));
   assert.ok(pool.length > playerCards.length);
+  const catalogue = headers => fetch(base + '/ben-bal/admin/catalogue', { headers });
+  assert.equal((await catalogue({})).status, 401);
+  assert.equal((await catalogue({ 'X-User-Id': 'bob', Authorization: 'Bearer ' + tokens.bob })).status, 403);
+  const adminResponse = await catalogue({ 'X-User-Id': 'alice', Authorization: 'Bearer ' + tokens.nextAlice });
+  assert.equal(adminResponse.status, 200);
+  const { cards: adminCards } = await adminResponse.json();
+  assert.deepEqual(adminCards.map(card => card.id).sort(), pool.map(card => card.id).sort());
+  const positions = ['attack', 'dribble', 'defence'];
+  for (let i = 1; i < adminCards.length; i++) {
+    const [previous, current] = adminCards.slice(i - 1, i + 1);
+    const role = current.benBal.naturalPosition;
+    assert.ok(positions.indexOf(previous.benBal.naturalPosition) <= positions.indexOf(role));
+    if (previous.benBal.naturalPosition === role) {
+      assert.ok(previous.stats[actionStatKeys(previous, role).primary] >= current.stats[actionStatKeys(current, role).primary]);
+    }
+  }
   assert.deepEqual(playerCards[0].stats, eligible[0].stats);
   assert.deepEqual(teams.get('alice').lineup, {});
   assert.deepEqual(inventory, inventoryBeforeSetup);

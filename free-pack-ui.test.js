@@ -4,12 +4,14 @@ function harness(){
  const ids=new Map(),nodes=[];
  class Node{constructor(tag){this.tag=tag;this.children=[];this.attributes={};this.dataset={};this.hidden=false;this.disabled=false;this.value='';this.textContent='';this.listeners={};this.className='';this.style={setProperty:(k,v)=>{this.style[k]=v;}};this.isConnected=true;this.classList={add:name=>this.className+=' '+name};nodes.push(this);}
  focus(){}getContext(){return null;}getBoundingClientRect(){return {width:100,height:140};}getAttribute(key){return this.attributes[key]??this[key]??null;}add(option){this.append(option);}set innerHTML(value){this._html=value;this.children=[];for(const cls of ['reward-wrapper-name','reward-wrapper-face','reward-wrapper-brand','reward-wrapper-caption'])if(value.includes('class="'+cls+'"')){const node=new Node('span');node.className=cls;(cls==='reward-wrapper-face'?this:this.querySelector('.reward-wrapper-face')||this).append(node);}}get innerHTML(){return this._html;}
- set id(value){this._id=value;ids.set(value,this);}get id(){return this._id;}setAttribute(k,v){this.attributes[k]=v;}append(...children){for(const c of children){if(c.parentNode)c.parentNode.children=c.parentNode.children.filter(n=>n!==c);c.parentNode=this;this.children.push(c);}}replaceChildren(...children){this.children=[];this.append(...children);}remove(){if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(n=>n!==this);this.isConnected=false;}addEventListener(name,fn){(this.listeners[name]??=[]).push(fn);}showModal(){this.open=true;}close(){this.open=false;for(const fn of this.listeners.close||[])fn();}click(){if(!this.disabled)return this.onclick?.({target:this,stopPropagation(){}});}
+ set id(value){this._id=value;ids.set(value,this);}get id(){return this._id;}setAttribute(k,v){this.attributes[k]=v;}removeAttribute(k){delete this.attributes[k];}append(...children){for(const c of children){if(c.parentNode)c.parentNode.children=c.parentNode.children.filter(n=>n!==c);c.parentNode=this;this.children.push(c);}}replaceChildren(...children){this.children=[];this.append(...children);}remove(){if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(n=>n!==this);this.isConnected=false;}addEventListener(name,fn){(this.listeners[name]??=[]).push(fn);}removeEventListener(name,fn){this.listeners[name]=(this.listeners[name]||[]).filter(callback=>callback!==fn);}showModal(){this.open=true;}close(){this.open=false;for(const fn of this.listeners.close||[])fn();}click(){if(!this.disabled)return this.onclick?.({target:this,stopPropagation(){}});}
  matches(selector){return selector.split(',').some(part=>part.startsWith('.')?this.className.split(' ').includes(part.slice(1)):part==='button:not(:disabled)'?this.tag==='button'&&!this.disabled:this.tag===part);}
  querySelector(selector){return this.querySelectorAll(selector)[0]||null;}querySelectorAll(selector){return this.children.flatMap(c=>[...(c.matches(selector)?[c]:[]),...c.querySelectorAll(selector)]);}}
+ Node.prototype.getAnimations=()=>[];
  const body=new Node('body'),storage=new Map(),config=rules.defaults(),catalog={animal:require('./public/stable-animals').animals,gem:[{id:'bronze',name:'Ruby'},{id:'rare-bronze',name:'Garnet'}],boost:[{id:'skip',name:'Skip'},{id:'leap',name:'Leap'}],card:[{id:'Bronze_jan.png',name:'Jan'},{id:'Gold_lotte.png',name:'Lotje'}]};let saved,claims=0;
  const timers=new Map();let timerId=0;
- const context={CurrencyFormat:require('./public/currency-format'),console,structuredClone,setTimeout:(fn)=>{const id=++timerId;timers.set(id,fn);return id;},clearTimeout:id=>timers.delete(id),matchMedia:()=>({matches:false}),Date,Math,Number,Object,Array,JSON,crypto:{randomUUID:()=> 'preview-claim'},currentUserId:'u',API_URL:'',resourceHeaders:()=>({}),loadUsers(){},loadInventory(){},setInterval:()=>1,clearInterval(){},
+ // These tests cover reward handling; the browser suite runs the visual timeline.
+ const context={CurrencyFormat:require('./public/currency-format'),console,structuredClone,setTimeout:(fn)=>{const id=++timerId;timers.set(id,fn);return id;},clearTimeout:id=>timers.delete(id),matchMedia:()=>({matches:true}),Date,Math,Number,Object,Array,JSON,crypto:{randomUUID:()=> 'preview-claim'},currentUserId:'u',API_URL:'',resourceHeaders:()=>({}),loadUsers(){},loadInventory(){},setInterval:()=>1,clearInterval(){},
  localStorage:{getItem:key=>storage.get(key),setItem:(key,v)=>storage.set(key,v),removeItem:key=>storage.delete(key)},Event:class{},window:{addEventListener(){},dispatchEvent(){}},
  document:{body,hidden:false,createElement:tag=>new Node(tag),createElementNS:(ns,tag)=>new Node(tag),getElementById:id=>ids.get(id),querySelector:selector=>selector==='#villageMap[open]'?{}:body.querySelector(selector)},
  Option:function(text,value){const n=new Node('option');n.textContent=text;n.value=value;return n;},
@@ -55,6 +57,64 @@ test('opening retries failed requests, supports reduced motion, and keeps collec
  await opening.querySelector('.reward-opening-pack').click();assert.equal(opening.dataset.phase,'ready');assert.ok(opening.querySelector('.reward-opening-status').textContent.includes('Offline'));
  await opening.querySelector('.reward-opening-pack').click();h.flush();assert.equal(opening.querySelectorAll('.reward-pack-card').length,3);
  for(let i=0;i<3;i++){opening.onclick({target:opening});h.flush();}assert.equal(done,true);assert.equal(attempts,2);assert.equal(h.timers.size,0);
+});
+
+test('reward interaction waits for card arrival but continues during decorative effects',async()=>{
+ const h=harness();
+ h.context.matchMedia=()=>({matches:false});
+ h.context.getComputedStyle=()=>({opacity:'1',transform:'none',translate:'none'});
+ const entrance=Promise.withResolvers(),decoration=Promise.withResolvers();
+ h.Node.prototype.getAnimations=function(){
+  if(this.className==='reward-opening-stack')return [{animationName:'arcane-card',finished:entrance.promise}];
+  if(this.className==='arcane-ring')return [{finished:decoration.promise}];
+  return [];
+ };
+ let opens=0;
+ const dialog=h.context.window.RewardOpening.play({open:async()=>{
+  opens++;return {cardId:'Bronze_jan.png',packBonus:5,rubyBonus:2};
+ }});
+ await dialog.querySelector('.reward-opening-pack').click();
+ const tap=()=>dialog.onclick({target:dialog});
+ tap();
+ assert.equal(dialog.dataset.phase,'opening');
+ assert.equal(dialog.querySelector('.reward-opening-progress').textContent,'');
+ entrance.resolve();
+ await entrance.promise;
+ assert.equal(dialog.dataset.phase,'cards');
+ assert.equal(dialog.querySelector('.reward-opening-progress').textContent,'1 / 3');
+ tap();tap();
+ assert.equal(dialog.querySelector('.reward-opening-progress').textContent,'2 / 3');
+ assert.ok(dialog.querySelector('.reward-arcane'));
+ decoration.resolve();
+ await new Promise(setImmediate);
+ assert.equal(dialog.querySelector('.reward-arcane'),null);
+ h.flush();
+ tap();h.flush();
+ tap();h.flush();
+ assert.equal(dialog.open,false);
+ assert.equal(opens,1);
+ assert.equal(h.timers.size,0);
+});
+
+test('combined openings preserve receipt order while mounting only the visible reward fan',async()=>{
+ const h=harness();
+ const rewards=Array.from({length:8},(_,i)=>({kind:'footy',amount:i+1,...(i===1?{source:'amulet'}:{})}));
+ let completed;
+ const dialog=h.context.window.RewardOpening.play({
+  combined:true,
+  open:async setStatus=>{setStatus('Opening packs… 2 / 2');return {rewards};},
+  onClose:value=>completed=value
+ });
+ await dialog.querySelector('.reward-opening-pack').click();
+ for(let i=0;i<rewards.length;i++){
+  const cards=dialog.querySelectorAll('.reward-pack-card');
+  assert.equal(cards.length,Math.min(3,rewards.length-i));
+  assert.equal(cards[0].querySelector('.reward-card-amount').textContent,String(i+1));
+  dialog.onclick({target:dialog});
+  h.flush();
+ }
+ assert.equal(completed,true);
+ assert.equal(h.timers.size,0);
 });
 
 test('themed collection packs use the shared opening and preserve completion callbacks',async()=>{

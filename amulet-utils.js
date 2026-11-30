@@ -5,7 +5,7 @@ const POWERS = [
   ['wheel', 'Fortune Dial', 3, 1, 120, 'extra Footy per wheel spin'],
   ['converter', 'Crystal Furnace', 5, 1.5, 75, '% off converter Footy costs'],
   ['salvage', 'Reclaimer', 5, 2, 150, '% extra Footy when selling cards to their tier'],
-  ['pack', 'Unsealer', 10, 5, 600, 'Footy each time you open a pack'],
+  ['pack', 'Unsealer', 10, 5, 600, 'Footy each time you open a Pack Shop pack, including the free Daily Pack'],
   ['vip', 'Royal Seal', 5, 1.5, 60, '% off VIP purchases'],
   ['market', 'Bargainer', 2, 1, 40, '% off Footy purchases from the host (seller still receives full payment)'],
   ['ascend', 'Rising Star', 10, 5, 800, 'Footy per successful ascension'],
@@ -15,7 +15,7 @@ const POWERS = [
 ];
 const EXTRA_POWERS = [
   ['pigment','Prism Brush',1,.15,40,'extra dye per gem crafted into dye'],
-  ['packgem','Hidden Geode',10,1,100,'% chance of one Ruby when opening a pack'],
+  ['packgem','Hidden Geode',10,1,100,'% chance of one Ruby when opening a Pack Shop pack, including the free Daily Pack'],
   ['wheelstreak','Third Chime',6,1,180,'extra Footy on every third wheel spin'],
   ['fullbatch','Perfect Furnace',1,0,10,'extra gem when converting exactly three cards'],
   ['trophybonus','Laurel Heart',1,0,15,'extra trophies per ranked win']
@@ -86,9 +86,6 @@ function cleanAmulets(user,entries) {
  return {amulets:Object.fromEntries(Object.entries(user.amulets||{}).filter(([id])=>valid.has(id))),
   amuletSlots:(user.amuletSlots||[]).map(slot=>slot&&valid.has(slot.id)?rebalanceAmulet(slot):null)};
 }
-// Price discounts use the best offer; other active powers add across equipped copies.
-const PRICE_DISCOUNTS = new Set(['converter','vip','market','gemshop','packshop']);
-const PERCENT_LIMITS = new Set(['packgem','dailycooldown','shopcooldown']);
 function effects(user) {
  const result={};
  const slots=(user.amuletSlots||[]).slice(0,Math.max(1,Math.min(5,user.amuletSlotCount||1))).map(rebalanceAmulet).filter(Boolean);
@@ -98,12 +95,18 @@ function effects(user) {
    const rule=ALL_POWERS.find(rule=>rule[0]===power);
    if(rule){
     const amount=Math.max(0,Math.min(slot.id==='road:forge'?2:rule[4],Number(value)||0));
-    result[power]=PRICE_DISCOUNTS.has(power)?Math.max(result[power]||0,amount):(result[power]||0)+amount;
-    if(PERCENT_LIMITS.has(power))result[power]=Math.min(100,result[power]);
+    result[power]=Math.max(result[power]||0,amount);
    }
   }
  }
  return result;
+}
+const wheelBonus = (buffs, spinCount) => Math.max(buffs.wheel || 0, spinCount % 3 === 0 ? buffs.wheelstreak || 0 : 0);
+function effectDescriptions(buffs) {
+ const descriptions=ALL_POWERS.filter(([power])=>buffs[power]>0&&power!=='wheelstreak')
+  .map(([power,,,,,description])=>`${buffs[power]}${description.startsWith('%')?'':' '}${description}`);
+ if(buffs.wheelstreak>0)descriptions.push(`${wheelBonus(buffs,3)} extra Footy total on every third wheel spin`);
+ return descriptions;
 }
 const round = require('./public/currency-format').footy;
 const discounted = (price, percent) => round(price * (1 - (percent || 0) / 100));
@@ -148,4 +151,4 @@ function changeAmulets(user, action, body, entries, now = Date.now()) {
   } else throw new Error('Unknown amulet action');
   return { amulets: owned, amuletSlots: slots };
 }
-module.exports = { EXCLUSIVES, catalog, cleanAmulets, effects, discounted, round, changeAmulets, rebalanceAmulet, SLOT_PRICES, LOCK_MS };
+module.exports = { EXCLUSIVES, catalog, cleanAmulets, effects, wheelBonus, effectDescriptions, discounted, round, changeAmulets, rebalanceAmulet, SLOT_PRICES, LOCK_MS };

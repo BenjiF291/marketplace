@@ -1,5 +1,5 @@
 (function () {
-  window.bindCardAreaSelection = function (grid, getVisible, selected, onChange, signal) {
+  window.bindCardAreaSelection = function (grid, getVisible, selected, onChange, signal, maxSelection = Infinity) {
     const box = document.createElement('div');
     box.className = 'card-area-selection';
     box.setAttribute('aria-hidden', 'true');
@@ -23,16 +23,26 @@
 
     function apply(matches) {
       let changed = false;
+      let capped = false;
+      const additions = [];
       for (const card of drag.cards) {
         const { checkbox } = card;
         const checked = matches(card);
         if (checked === checkbox.checked) continue;
-        checkbox.checked = checked;
-        if (checked) selected.add(checkbox.value);
-        else selected.delete(checkbox.value);
+        if (checked) additions.push(checkbox);
+        else {
+          checkbox.checked = false;
+          selected.delete(checkbox.value);
+          changed = true;
+        }
+      }
+      for (const checkbox of additions) {
+        if (selected.size >= maxSelection) { capped = true; break; }
+        checkbox.checked = true;
+        selected.add(checkbox.value);
         changed = true;
       }
-      if (changed) onChange();
+      if (changed || capped) onChange(capped);
     }
 
     function paint(view) {

@@ -48,17 +48,24 @@
 .village-entrance{position:relative;min-width:210px;min-height:58px;padding:15px 32px;border:1px solid #e0be78;border-radius:16px;background:linear-gradient(160deg,#614727,#30251c);color:#fff0c9;font:600 21px Georgia,serif!important;box-shadow:inset 0 0 0 3px #d4aa4d22,0 8px 28px #092b3677;cursor:pointer;transition:filter .2s,transform .2s}
 .village-entrance:hover{filter:brightness(1.2);transform:translateY(-2px)}
 .village-travelling{pointer-events:none}
-.village-map::after{content:'';position:absolute;inset:0;background:#161d1e;opacity:0;pointer-events:none;transition:opacity .22s}
-.village-travelling::after{opacity:1;transition:opacity .25s .4s}
-.village-interior-chrome,.town-hall[open]{animation:island-enter .4s ease-out}
-@keyframes island-enter{from{opacity:.15}to{opacity:1}}
+.village-map[open]:not(:modal){z-index:1000}
+.village-map.village-crossfade::backdrop{background:transparent}
+.village-approach-fade::after{content:'';position:absolute;inset:0;background:#162a2c;pointer-events:none;animation:village-approach-shade 450ms ease-in-out both}
+@keyframes village-approach-shade{from{opacity:0}to{opacity:.22}}
+dialog.village-interior-arriving{opacity:0}
+dialog.village-interior-arriving::backdrop{opacity:0}
+dialog.village-interior-arrived::backdrop{animation:village-backdrop-in 450ms ease-in-out both}
+dialog.village-interior-leaving::backdrop{animation:village-backdrop-in 350ms ease-in-out reverse both}
+@keyframes village-backdrop-in{from{opacity:0}to{opacity:1}}
 .island-guide{box-sizing:border-box;width:min(530px,calc(100% - 32px));max-height:90dvh;overflow:auto;padding:30px;border:1px solid #bb9d62;border-radius:22px;background:linear-gradient(145deg,#233f40,#172d32);color:#f6ebd0;box-shadow:0 24px 100px #0007}
 .island-guide::backdrop{background:#071c27b8;backdrop-filter:blur(5px)}
 .island-guide small{font-size:10px;letter-spacing:.2em;color:#dfbd7c}.island-guide h2{font:32px Georgia,serif;margin:12px 0 20px}.island-guide p{font-size:15px;line-height:1.6;color:#dce4dc}.island-guide .village-entrance{width:100%;margin-top:12px}
 @media(orientation:landscape) and (max-height:500px){.village-toolbar{top:max(8px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}.village-footer{bottom:max(8px,env(safe-area-inset-bottom))}.village-inspector{bottom:12px}.village-entrance{min-height:48px;padding:10px 26px;font-size:18px!important}.island-guide{padding:18px 24px}.island-guide h2{margin:8px 0}.island-guide p{font-size:13px;margin:10px 0}}
-@media(prefers-reduced-motion:reduce){.village-map::after,.village-entrance{transition:none}.village-interior-chrome,.town-hall[open]{animation:none}}
-
-.village-returning{pointer-events:none}.village-returning::after{animation:island-return-fade .65s ease-out forwards;transition:none}@keyframes island-return-fade{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .village-entrance{transition:none}
+ .village-approach-fade::after{animation:none;opacity:0}
+ dialog.village-interior-arrived::backdrop,dialog.village-interior-leaving::backdrop{animation:none}
+}
 
 /* Avoid retaining an oversized composited island texture on mobile GPUs. */
 @media(pointer:coarse){.village-world{will-change:auto}.village-map{overscroll-behavior:none}}

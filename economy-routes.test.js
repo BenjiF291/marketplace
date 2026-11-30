@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
-const { effects, discounted, round } = require('./amulet-utils');
+const { effects, wheelBonus, discounted, round } = require('./amulet-utils');
 function harness(seed, randomInt) {
   let records = structuredClone(seed);
   const handlers = {};
@@ -37,7 +37,7 @@ function harness(seed, randomInt) {
     const index = source.indexOf(`app.post('${route}',`);
     const code = source.slice(index, source.indexOf('\n});', index) + 5);
     vm.runInNewContext(code, { app, db, require, brawlAuth, path: require('node:path'), findTierForCard: async () => ({ sellPrice: 5 }),
-      console: { error() {} }, amuletEffects: effects, discounted, roundFooty: round, rubyShop:require('./ruby-shop'), crypto: {randomInt:randomInt||require('node:crypto').randomInt}, ...require('./gem-utils') });
+      console: { error() {} }, amuletEffects: effects, wheelBonus, discounted, roundFooty: round, rubyShop:require('./ruby-shop'), crypto: {randomInt:randomInt||require('node:crypto').randomInt}, ...require('./gem-utils') });
   }
   const invoke = async (url, body, user = 'buyer', action) => {
     let status = 200, payload;
@@ -199,14 +199,14 @@ test('VIP converter rolls exactly one 20-percent bonus per batch, stacks full-ba
   assert.equal((await h.invoke('/gem-converter',{tierId:'bronze',itemIds:ids})).status,400);
  }
 });
-test('wheel permits a spin after seven hours and applies the third-spin amulet',async()=>{
- const data=seed();data['users/buyer'].lastSpin=new Date(Date.now()-7*3600000-1000).toISOString();data['users/buyer'].wheelSpinCount=2;data['users/buyer'].amuletSlots=[{id:'road:trailblazer',power:'wheelstreak',value:9}];
+test('wheel permits a spin after seven hours and uses the strongest eligible Footy bonus',async()=>{
+ const data=seed();data['users/buyer'].lastSpin=new Date(Date.now()-7*3600000-1000).toISOString();data['users/buyer'].wheelSpinCount=2;data['users/buyer'].amuletSlotCount=2;data['users/buyer'].amuletSlots=[{id:'road:trailblazer',power:'wheelstreak',value:9},{power:'wheel',value:5}];
  const h=harness(data),result=await h.invoke('/spin-wheel',{userId:'buyer'});assert.equal(result.status,200);assert.equal(result.payload.amount,result.payload.baseReward+9);assert.equal(h.data()['users/buyer'].wheelSpinCount,3);
  assert.ok(new Date(result.payload.nextSpinAt).getTime()-Date.now()<=7*3600000);assert.equal((await h.invoke('/spin-wheel',{userId:'buyer'})).status,400);
 });
-test('Hidden Geode awards one Ruby on a successful pack roll',async()=>{
+test('Hidden Geode awards one Ruby on a successful Pack Shop roll',async()=>{
  const data=seed();data['users/buyer'].amuletSlots=[{power:'packgem',value:10}];
- data['packs/p']={cardIds:['bronze.png']};data['items/p']={itemType:'pack',packId:'p',buyerId:'buyer',sold:true};
+ data['packs/p']={cardIds:['bronze.png']};data['items/p']={itemType:'pack',packId:'p',buyerId:'buyer',sold:true,source:'pack-shop'};
  const h=harness(data,()=>0),result=await h.invoke('/open-pack',{itemId:'p'});assert.equal(result.status,200);assert.equal(result.payload.rubyBonus,1);assert.equal(h.data()['users/buyer'].gems.bronze,21);
 });
 

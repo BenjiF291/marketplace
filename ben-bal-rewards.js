@@ -4,6 +4,7 @@ const { createHmac, randomBytes } = require('node:crypto');
 const { createMatch, prepareCard, roundCount } = require('./public/ben-bal-match-engine');
 const { generateTeam, createPolicy } = require('./public/ben-bal-robot');
 const leagues = require('./ben-bal-leagues');
+const { startPower } = require('./ben-bal-difficulty');
 
 const limit = 3;
 const packId = 'ben-bal-daily-pack';
@@ -30,10 +31,16 @@ function matchmakingTeam(player) {
     ? prepareCard(baseCard(entry.card), entry.slot, entry.role) : entry);
 }
 
-function start(player, pool, now, league) {
+function robotTeam(player, pool, league, power = startPower, random = Math.random) {
+  // At 50 the existing team target is unchanged. Each point shifts the target by 1% of base player power.
+  const teamStrength = 1 + (power - startPower) / 100;
+  return generateTeam(pool, matchmakingTeam(player), random, league ? leagues.isSpecial : null, teamStrength);
+}
+
+function start(player, pool, now, league, power = startPower) {
   const seed = randomBytes(32).toString('hex');
-  const robot = generateTeam(pool, matchmakingTeam(player), seededRandom(randomBytes(32)), league ? leagues.isSpecial : null);
-  return { seed, player, robot, moves: [], startedAt: now.getTime() };
+  const robot = robotTeam(player, pool, league, power, seededRandom(randomBytes(32)));
+  return { seed, player, robot, robotPower: power, moves: [], startedAt: now.getTime() };
 }
 
 function engine(state, count = state.moves.length) {
@@ -89,4 +96,4 @@ async function settle(tx, db, userId, matchRef, winner, now, league) {
   return { ...progress, count: count + 1, awarded: true };
 }
 
-module.exports = { start, matchmakingTeam, engine, applyMove, dayKey, dailyProgress, settle, source, packId, definitionId, unconfigured };
+module.exports = { start, robotTeam, matchmakingTeam, engine, applyMove, dayKey, dailyProgress, settle, source, packId, definitionId, unconfigured };

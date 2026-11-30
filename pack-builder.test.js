@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const builder=require('./pack-builder');
-const { MAX_PACK_CARDS } = require('./public/pack-limits');
+const { MAX_PACK_CARDS, PACK_CARD_LIMIT_MESSAGE } = require('./public/pack-limits');
 const catalog={gem:[{id:'bronze',name:'Ruby'}],animal:[{id:'tharos',name:'Tharos',rarity:'unique'}],card:[{id:'Bronze_jan.png',name:'Jan'}],pack:[{id:'bonus',name:'Bonus'}]};
 const slot=(kind,id,amount)=>({title:'Reward',options:[{kind,id,min:amount,max:amount,chance:100}]});
 function harness({ cardFiles, randomInt = () => 0, authenticate = async () => {}, rewardCatalog = catalog } = {}){
@@ -10,7 +10,7 @@ function harness({ cardFiles, randomInt = () => 0, authenticate = async () => {}
  const db={collection:name=>({doc:id=>ref(name+'/'+(id||'new'+serial++)),add:async data=>{const id='new'+serial++;records[name+'/'+id]=data;return {id};}}),runTransaction:async fn=>{const writes=[];const result=await fn({get:async r=>{assert.equal(writes.length,0,'reads must precede writes');return snap(r.key);},set:(r,d)=>writes.push(()=>records[r.key]=d),update:(r,d)=>writes.push(()=>records[r.key]={...records[r.key],...d}),delete:r=>writes.push(()=>delete records[r.key])});writes.forEach(fn=>fn());return result;}};
  const routes={},app=Object.fromEntries(['get','post','put'].map(m=>[m,(url,fn)=>routes[m+' '+url]=fn]));
  const path = require('node:path');
- const context={__dirname,app,db,MAX_PACK_CARDS,console:{error(){}},userIsAdmin:async id=>id==='admin',isValidPackColor:c=>/^#[0-9a-f]{6}$/i.test(c),path,fs:cardFiles?{existsSync:file=>cardFiles.has(path.basename(file))}:fs,crypto:{randomInt},brawlAuth:{authenticate},rubyShop:{},roundFooty:n=>n,amuletEffects:()=>({pack:2,packgem:100}),require:id=>id==='./free-pack-routes'?{catalog:async()=>rewardCatalog}:id==='./town-hall-progress'?{gameplay:()=>({})}:require(id)};
+ const context={__dirname,app,db,MAX_PACK_CARDS,PACK_CARD_LIMIT_MESSAGE,console:{error(){}},userIsAdmin:async id=>id==='admin',isValidPackColor:c=>/^#[0-9a-f]{6}$/i.test(c),path,fs:cardFiles?{existsSync:file=>cardFiles.has(path.basename(file))}:fs,crypto:{randomInt},brawlAuth:{authenticate},rubyShop:{},roundFooty:n=>n,amuletEffects:()=>({pack:2,packgem:100}),require:id=>id==='./free-pack-routes'?{catalog:async()=>rewardCatalog}:id==='./town-hall-progress'?{gameplay:()=>({})}:require(id)};
  const source=fs.readFileSync('server.js','utf8');vm.runInNewContext(source.slice(source.indexOf("app.post('/packs',"),source.indexOf("app.post('/grant-pack',")),context);vm.runInNewContext(source.slice(source.indexOf("app.post('/open-pack',"),source.indexOf('/* ------------------ GRANT ITEM')),context);
  return {records,invoke:async(method,url,body,id='admin')=>{let status=200,payload;await routes[method+' '+url]({body,params:{packId:'main'},header:()=>id},{status(n){status=n;return this;},send(v){payload=v;},json(v){payload=v;}});return {status,payload};}};
 }
@@ -43,10 +43,10 @@ test('random pack rewards grant ordinary cards once and empty pools leave all wr
   assert.equal(h.records['items/owned'], undefined);
 });
 
-test('pack creation, editing and opening support pools of 1, 100, 101, 250 and 500 cards', async () => {
-  const catalogue = Array.from({ length: 501 }, (_, index) => `Bronze_fixture-${index}.png`);
+test('pack creation, editing and opening support pools of 1 through 2,000 cards', async () => {
+  const catalogue = Array.from({ length: MAX_PACK_CARDS + 1 }, (_, index) => `Bronze_fixture-${index}.png`);
   const rewardCards = [slot('gem', 'bronze', 5)];
-  for (const size of [1, 100, 101, 250, 500]) {
+  for (const size of [1, 100, 101, 250, 500, 1000, MAX_PACK_CARDS]) {
     const draws = [];
     const h = harness({ cardFiles: new Set(catalogue), randomInt: bound => {
       draws.push(bound);
@@ -75,13 +75,13 @@ test('pack creation, editing and opening support pools of 1, 100, 101, 250 and 5
   const h = harness({ cardFiles: new Set(catalogue) });
   const body = { name: 'Too many cards', cardIds: catalogue };
   for (const [method, endpoint] of [['post', '/packs'], ['put', '/packs/:packId']]) {
-    assert.deepEqual(await h.invoke(method, endpoint, body), { status: 400, payload: 'Choose up to 500 cards' });
+    assert.deepEqual(await h.invoke(method, endpoint, body), { status: 400, payload: PACK_CARD_LIMIT_MESSAGE });
   }
   assert.deepEqual(h.records['packs/main'].cardIds, ['Bronze_jan.png']);
   assert.equal(Object.keys(h.records).filter(key => key.startsWith('packs/')).length, 2);
 });
 
-test('pack save routes accept 500 long filenames through the HTTP JSON parser', async t => {
+test('pack save routes accept 2,000 long filenames through the HTTP JSON parser', async t => {
   const express = require('express');
   const { once } = require('node:events');
   const app = express();
@@ -93,17 +93,27 @@ test('pack save routes accept 500 long filenames through the HTTP JSON parser', 
   await once(listener, 'listening');
   t.after(() => new Promise(resolve => listener.close(resolve)));
   const url = 'http://127.0.0.1:' + listener.address().port;
-  const cardIds = Array.from({ length: 500 }, (_, index) => `Bronze_${'a'.repeat(220)}_${index}.png`);
+  const cardIds = Array.from({ length: MAX_PACK_CARDS }, (_, index) => `Bronze_${'a'.repeat(220)}_${index}.png`);
   const body = JSON.stringify({ cardIds });
-  assert.ok(Buffer.byteLength(body) > 100 * 1024);
+  assert.ok(Buffer.byteLength(body) > 400 * 1024);
   for (const [method, endpoint] of [['POST', '/packs'], ['PUT', '/packs/example']]) {
     const response = await fetch(url + endpoint, { method, headers: { 'Content-Type': 'application/json' }, body });
     assert.equal(response.status, 200);
-    assert.equal(await response.json(), 500);
+    assert.equal(await response.json(), MAX_PACK_CARDS);
   }
+});
+
+test('the pack document budget accepts 2,000 long filenames and rejects oversized combined configurations', () => {
+  const cardIds = Array.from({ length: MAX_PACK_CARDS }, (_, i) => `Bronze_${'x'.repeat(230)}_${i}.png`);
+  const pack = { name: 'Large pack', cardIds, rewardCards: [slot('gem', 'bronze', 5)] };
+  assert.equal(builder.fitsDocument(pack), true);
+  const rewardCards = Array.from({ length: 30 }, () => ({ title: 'Reward',
+    options: Array.from({ length: 100 }, (_, i) => ({ kind: 'card', id: cardIds[i], min: 1, max: 1, chance: 1 })) }));
+  assert.equal(builder.fitsDocument({ ...pack, rewardCards }), false);
 });
 test('any admin can edit regular pack rewards and opening settles them atomically',async()=>{
  const h=harness(),body={name:'Bronze',color:'#996633',cardIds:['Bronze_jan.png'],appearance:{base:'#996633',accent:'#aa7755',trim:'#ffcc88'},rewardCards:[slot('gem','bronze',5),slot('animal','tharos',1),slot('pack','bonus',1),slot('card','Bronze_jan.png',2)]};
+ h.records['items/owned'].source='pack-shop';
  assert.equal((await h.invoke('put','/packs/:packId',body,'u')).status,403);
  assert.equal((await h.invoke('put','/packs/:packId',body)).status,200);
  const result=await h.invoke('post','/open-pack',{itemId:'owned'},'u');assert.equal(result.status,200);assert.equal(result.payload.extraRewards.length,4);assert.equal(result.payload.extraRewards[1].rarity,'unique');assert.equal(h.records['users/u'].gems.bronze,8);assert.equal(h.records['users/u'].balance,3);assert.equal(h.records['users/u'].stableAnimals.tharos,1);assert.equal(h.records['items/owned'],undefined);
@@ -148,6 +158,8 @@ test('Ben-Bal league packs require a session and open by their original pack ID'
   const opened = await h.invoke('post', '/open-pack', { itemId: 'owned' }, 'u');
   assert.equal(opened.status, 200);
   assert.equal(opened.payload.cardId, 'Bronze_jan.png');
+  assert.equal(opened.payload.packBonus, 0);
+  assert.equal(opened.payload.rubyBonus, 0);
 });
 
 test('opening a verified material pack grants stacks once and rejects a forged inventory item', async () => {
@@ -167,7 +179,7 @@ test('opening a verified material pack grants stacks once and rejects a forged i
   assert.equal(response.status, 200);
   assert.equal(response.payload.extraRewards.length, 5);
   assert.deepEqual(h.records['upgradeWallets/u'].counts, { 'shard:bronze': 2, 'core:gold': 1, 'epic:ultra': 1, 'card-xp:100': 2 });
-  assert.equal(h.records['users/u'].gems.bronze, 8);
+  assert.equal(h.records['users/u'].gems.bronze, 7);
   h.records['items/owned'] = { itemType: 'pack', packId: 'main', buyerId: 'u', sold: true, sellerId: 'host' };
   assert.equal((await open()).status, 400);
   assert.equal(h.records['upgradeWallets/u'].counts['shard:bronze'], 2);

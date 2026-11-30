@@ -26,7 +26,7 @@
  let enabled=false,verified=false,data=null,simulation=null,d=null,viewport,world,inspector,levelSelect,notice,status,tiles=new Map(),selected=null,previousStudio=true,loading=false;
  let jump,entering=false,plotEditor;
 
- let camera={x:0,y:0,scale:1},initialized=false,frame=0,gesture=null,moved=false,suppressUntil=0,travelEpoch=0,travelRestore=null;
+ let camera={x:0,y:0,scale:1},initialized=false,frame=0,gesture=null,moved=false,suppressUntil=0,trip=null,openingFade=null,interiorDialog=null;
  let wheelIdleTimer;const pointers=new Map();const pref=`footy-village:${currentUserId}`;
  const level=()=>simulation===null?data.level:simulation;
  const unlocked=b=>level()>=b.level;
@@ -49,7 +49,7 @@
   const enter=el('button','village-entrance',b.name);enter.setAttribute('aria-label',`Enter ${b.name}`);enter.onclick=()=>travel(b);inspector.append(enter);
   if(window.TimeSkips?.supports(b.id)){const skip=el('button','village-time-skip','Time skip');skip.type='button';skip.setAttribute('aria-label',`Time skip for ${b.name}`);skip.onclick=()=>TimeSkips.open({building:b.id,name:b.name});inspector.append(skip);}
  }
- let travelling=false,guideShown=false,lastBuilding=null;
+ let travelling=false,guideShown=false;
  const doorScale=()=>matchMedia('(pointer:coarse)').matches?Math.min(2.4,Math.max(camera.scale,camera.scale*1.65)):Math.max(camera.scale,3.2);
  function clearGesture(){clearTimeout(wheelIdleTimer);world?.classList.remove('village-panning');const ids=[...pointers.keys()];pointers.clear();for(const id of ids){try{if(viewport?.hasPointerCapture(id))viewport.releasePointerCapture(id);}catch{}}suppressUntil=0;gesture=null;moved=false;if(frame){cancelAnimationFrame(frame);frame=0;}}
  const guideKey=`footy-island-guide-v1:${currentUserId}`;
@@ -58,13 +58,134 @@
   box.append(el('small','','A PLACE OF YOUR OWN'),el('h2','','This is your island'),el('p','','Swipe or drag to explore. Tap a building, then its name to step inside. Pinch or scroll to zoom. Use the house icon to drag buildings onto the grass grid. New buildings wait in the illustrated tray. Use the question mark to learn about any building.'),el('p','','The Town Hall is a shared meeting place: meet other players, decorate together and play Skystones at the table.'),el('p','','Your Town Hall level is yours alone. Earn XP by playing ? opening packs, trading, crafting and battling all help. As your Town Hall levels up, new buildings become available in your building tray.'));
   const done=el('button','village-entrance','Explore my island');const finish=()=>{try{localStorage.setItem(guideKey,'done');}catch{}box.close();};done.onclick=finish;box.append(done);box.addEventListener('cancel',e=>{e.preventDefault();finish();});box.addEventListener('close',()=>box.remove(),{once:true});document.body.append(box);box.showModal();
  }
- async function zoomOut(b){if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;travelling=true;const epoch=++travelEpoch;clearGesture();jump.disabled=true;const target={...camera},r=viewport.getBoundingClientRect(),scale=doorScale(),from={x:r.width/2-b.x*scale,y:r.height/2-(b.y-25)*scale,scale};travelRestore=target;camera=from;applyCamera();d.classList.add('village-returning');
-  try{const start=performance.now();await new Promise(resolve=>{const step=now=>{if(epoch!==travelEpoch){resolve();return;}const t=Math.min(1,(now-start)/180),ease=1-Math.pow(1-t,3);camera={x:from.x+(target.x-from.x)*ease,y:from.y+(target.y-from.y)*ease,scale:from.scale+(target.scale-from.scale)*ease};applyCamera();if(t<1)requestAnimationFrame(step);else resolve();};requestAnimationFrame(step);});}finally{if(epoch!==travelEpoch)return;travelRestore=null;camera=target;clamp();applyCamera();d.classList.remove('village-returning');jump.disabled=false;travelling=false;}
+ const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ease=t=>t*t*(3-2*t);
+ const doorCamera=({building,scale,home})=>Number.isFinite(building.x)&&Number.isFinite(building.y)?{
+  x:viewport.clientWidth/2-building.x*scale,
+  y:viewport.clientHeight/2-(building.y-25)*scale,
+  scale
+ }:home;
+ function moveCamera(from,to,duration,delay=0){
+  if(reducedMotion()||document.hidden){camera=to();applyCamera();return Promise.resolve();}
+  const start=performance.now()+delay;
+  return new Promise(resolve=>{
+   const tick=now=>{
+    const t=document.hidden?1:Math.max(0,Math.min(1,(now-start)/duration));
+    const a=from(),b=to(),fraction=ease(t);
+    camera={x:a.x+(b.x-a.x)*fraction,y:a.y+(b.y-a.y)*fraction,scale:a.scale+(b.scale-a.scale)*fraction};
+    applyCamera();
+    if(t===1){document.removeEventListener('visibilitychange',settleHidden);resolve();}
+    else request=requestAnimationFrame(tick);
+   };
+   const settleHidden=()=>{if(document.hidden){cancelAnimationFrame(request);tick(performance.now());}};
+   let request=requestAnimationFrame(tick);
+   document.addEventListener('visibilitychange',settleHidden);
+  });
  }
- async function travel(b){if(travelling||!unlocked(b))return;travelling=true;const epoch=++travelEpoch;clearGesture();const previous={...camera};travelRestore=previous;inspector.hidden=true;d.classList.add('village-travelling');
-  try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const start=performance.now(),r=viewport.getBoundingClientRect(),scale=doorScale(),door={x:b.x,y:b.y-25};await new Promise(resolve=>{const step=now=>{if(epoch!==travelEpoch){resolve();return;}const t=Math.min(1,(now-start)/180),ease=1-Math.pow(1-t,3);camera={x:previous.x+(r.width/2-door.x*scale-previous.x)*ease,y:previous.y+(r.height/2-door.y*scale-previous.y)*ease,scale:previous.scale+(scale-previous.scale)*ease};applyCamera();if(t<1)requestAnimationFrame(step);else resolve();};requestAnimationFrame(step);});}
-   if(epoch===travelEpoch)await enterBuilding(b);
-  }finally{if(epoch!==travelEpoch)return;travelRestore=null;camera=previous;applyCamera();d.classList.remove('village-travelling');travelling=false;}
+ function animateView(view,frames,duration){
+  return view.animate(frames,{duration:reducedMotion()||document.hidden?0:duration,easing:'ease-in-out',fill:'both'});
+ }
+ function lockTravel(){
+  travelling=true;clearGesture();jump.disabled=true;d.inert=true;inspector.hidden=true;
+  d.classList.add('village-travelling');
+ }
+ function unlockTravel(){
+  travelling=false;jump.disabled=false;d.inert=false;
+  d.classList.remove('village-travelling');
+ }
+ function presentInterior(dialog,prepare){
+  interiorDialog=dialog;
+  const reveal=openingFade;
+  if(!reveal){if(!dialog.open)dialog.showModal();return prepare?.();}
+  // The destination enters the top layer at zero opacity, with the island beneath it.
+  dialog.inert=true;
+  dialog.classList.add('village-interior-arriving');
+  if(!dialog.open)dialog.showModal();
+  return Promise.resolve(prepare?.()).then(()=>new Promise(resolve=>reveal({dialog,resolve})));
+ }
+ async function travel(b){
+  if(travelling||entering||loading||!unlocked(b))return;
+  trip={building:b,home:{...camera},scale:doorScale()};
+  lockTravel();
+  const approach=moveCamera(()=>trip.home,()=>doorCamera(trip),550);
+  const fadeReady=new Promise(resolve=>setTimeout(resolve,reducedMotion()?0:450));
+  let reveal;
+  const revealed=new Promise(resolve=>{reveal=resolve;});
+  openingFade=reveal;
+  let destination;
+  try{
+   const prepared=enterBuilding(b,true);
+   destination=await Promise.race([revealed,prepared.then(()=>({}))]);
+   const {dialog}=destination;
+   if(!dialog&&!VillageInteriors.active){
+    await approach;
+    camera=trip.home;applyCamera();trip=null;return;
+   }
+   await fadeReady;
+   const animation=dialog
+    ? animateView(dialog,[{opacity:0},{opacity:1}],450)
+    : animateView(d,[{opacity:1},{opacity:0}],450);
+   d.classList.add('village-approach-fade');
+   if(dialog)dialog.classList.add('village-interior-arrived');
+   else d.classList.add('village-crossfade');
+   await Promise.allSettled([approach,animation.finished]);
+   d.close();
+   animation.cancel();
+   d.classList.remove('village-crossfade');
+   if(dialog){
+    dialog.inert=false;
+    dialog.classList.remove('village-interior-arriving','village-interior-arrived');
+    dialog.querySelector('button')?.focus({preventScroll:true});
+   }else VillageInteriors.focus();
+  }finally{
+   openingFade=null;
+   d.classList.remove('village-approach-fade');
+   unlockTravel();
+   destination?.resolve?.();
+  }
+ }
+ async function retreat(dialog){
+  if(!trip||travelling)return false;
+  lockTravel();
+  const previous=trip;
+  let animation,islandFade;
+  try{
+   if(dialog)d.show();
+   else{d.classList.add('village-crossfade');d.showModal();}
+   camera=doorCamera(previous);applyCamera();
+   if(dialog){
+    dialog.inert=true;
+    dialog.classList.add('village-interior-leaving');
+    islandFade=animateView(d,[{opacity:0},{opacity:1}],350);
+   }
+   animation=dialog
+    ? animateView(dialog,[{opacity:1},{opacity:0}],350)
+    : animateView(d,[{opacity:0},{opacity:1}],350);
+   const movement=moveCamera(()=>doorCamera(previous),()=>previous.home,550,250);
+   await animation.finished.catch(()=>{});
+   if(dialog){dialog.close();dialog.inert=false;dialog.classList.remove('village-interior-leaving');}
+   else VillageInteriors.close();
+   interiorDialog=null;
+   await movement;
+   if(dialog){d.close();d.showModal();}
+   camera=previous.home;applyCamera();trip=null;
+   const refresh=islandPreload||load().then(()=>true,()=>false);
+   islandPreload=null;
+   refresh.then(ok=>{if(ok&&d.open&&!travelling&&!plotEditor?.editing){options();render();}});
+   return true;
+  }finally{
+   animation?.cancel();
+   islandFade?.cancel();
+   d.classList.remove('village-crossfade');
+   unlockTravel();
+   viewport.focus({preventScroll:true});
+   if(!trip)window.dispatchEvent(new Event('island-ready'));
+  }
+ }
+ function closeInterior(dialog){
+  if(interiorDialog!==dialog||!trip)return false;
+  if(!travelling)void retreat(dialog);
+  return true;
  }
  function render(){if(!data||!world)return;updateStats(data);const l=level();
   for(const b of buildings){const tile=tiles.get(b.id),open=unlocked(b);const appeared=tile.hidden&&open;tile.hidden=!open;tile.classList.toggle('village-appearing',appeared);if(!open){tile.replaceChildren();continue;}const artLevel=b.id==='forge'?data.forgeLevel||0:b.id==='compressor'?data.refineryLevel||0:l,artKey=b.kind+':'+artLevel;if(tile.dataset.artKey!==artKey||!tile.firstChild){tile.innerHTML=VillageArt.building(b.kind,artLevel,!open);tile.dataset.artKey=artKey;}tile.classList.toggle('locked',!open);tile.setAttribute('aria-label',`${b.name}, ${open?'available':`locked until Town Hall level ${b.level+1}`}`);}
@@ -94,10 +215,10 @@
   const release=e=>{pointers.delete(e.pointerId);if(pointers.size===1){const p=[...pointers.values()][0];gesture={...p,camX:camera.x,camY:camera.y};}else{gesture=null;world.classList.remove('village-panning');}};window.addEventListener('pointerup',release,true);window.addEventListener('pointercancel',()=>clearGesture(),true);// Touch starts with implicit capture on the building. Transferring it to the
   // viewport bubbles a lost-capture event from that building; that is not a lift.
   viewport.addEventListener('lostpointercapture',e=>{if(e.target!==viewport||viewport.hasPointerCapture(e.pointerId))return;release(e);});
-  const recover=()=>{clearGesture();if(travelRestore){camera=travelRestore;travelRestore=null;clamp();applyCamera();}travelEpoch++;travelling=false;d.classList.remove('village-travelling','village-returning');jump.disabled=false;};
+  const recover=()=>clearGesture();
   window.addEventListener('blur',recover);window.addEventListener('pageshow',recover);window.addEventListener('pagehide',recover);document.addEventListener('visibilitychange',recover);
   viewport.addEventListener('wheel',e=>{e.preventDefault();if(travelling)return;world.classList.add('village-panning');clearTimeout(wheelIdleTimer);wheelIdleTimer=setTimeout(()=>{if(!pointers.size)world.classList.remove('village-panning');},150);const r=viewport.getBoundingClientRect();zoom(camera.scale*Math.exp(-e.deltaY*.001),e.clientX-r.left,e.clientY-r.top);},{passive:false});
-  viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;const move={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key];if(move){e.preventDefault();camera.x+=move[0];camera.y+=move[1];clamp();paintCamera();}if(['+','=','-'].includes(e.key)){e.preventDefault();zoom(camera.scale*(e.key==='-'?1/1.2:1.2));}});
+  viewport.addEventListener('keydown',e=>{if(e.target!==viewport||travelling)return;const move={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]}[e.key];if(move){e.preventDefault();camera.x+=move[0];camera.y+=move[1];clamp();paintCamera();}if(['+','=','-'].includes(e.key)){e.preventDefault();zoom(camera.scale*(e.key==='-'?1/1.2:1.2));}});
   plotEditor=VillagePlots({world,toolbar,buildings,tiles,getData:()=>data,changed:render,pan:(dx,dy)=>{camera.x+=dx;camera.y+=dy;clamp();applyCamera();}});
   new ResizeObserver(()=>{if(d.open&&!travelling){if(!initialized)reset();else{clamp();paintCamera();}}}).observe(viewport);
  }
@@ -126,34 +247,42 @@
  function preload(){if(!islandPreload)islandPreload=load().then(()=>true,()=>false);return islandPreload;}
  async function load(){const res=await fetch(API_URL+'/admin/village',{headers:resourceHeaders()});if(!res.ok)throw Error(await res.text());data=await res.json();IslandLoading.title(data.islandName);verified=true;}
  function options(){levelSelect.hidden=!data.isAdmin;if(!data.isAdmin)simulation=null;levelSelect.replaceChildren(new Option('Use your Town Hall progression','account'));for(let i=0;i<=9;i++)levelSelect.append(new Option(`Preview: Town Hall ${i+1}`,String(i)));levelSelect.value=simulation===null?'account':String(simulation);}
- async function show(){if(loading)return;loading=true;toggle.disabled=true;back.disabled=true;let refresh;const startup=!startupReady;
+ async function show(){if(loading||travelling)return;if(trip&&VillageInteriors.active){await retreat();return;}loading=true;toggle.disabled=true;back.disabled=true;let refresh;const startup=!startupReady;
   try{if(startup)showLoading();const ready=islandPreload;islandPreload=null;
    if(data){refresh=ready||load().then(()=>true,()=>false);}else if(!ready||!await ready)await load();
    IslandLoading.progress(25,'Unpacking your island...');clearGesture();window.VillageInteriors.close();document.getElementById('rubyShopDialog')?.close();if(!d)create();enabled=true;document.getElementById('islandLoading').hidden=true;saved(true);back.hidden=true;options();render();
-   d.classList.remove('village-travelling','village-returning');if(!d.open)d.showModal();if(startup){loadingDialog.close();loadingDialog.showModal();await readyArtwork();}d.scrollTop=0;d.scrollLeft=0;viewport.scrollTop=0;viewport.scrollLeft=0;
+   d.classList.remove('village-travelling');if(!d.open)d.showModal();if(startup){loadingDialog.close();loadingDialog.showModal();await readyArtwork();}d.scrollTop=0;d.scrollLeft=0;viewport.scrollTop=0;viewport.scrollLeft=0;
    // Let mobile layout settle after restoring the full-screen dialog.
    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   if(!initialized)reset();else{clamp();applyCamera();}IslandLoading.progress(95,'Finding your way home...');await zoomOut(lastBuilding);lastBuilding=null;IslandLoading.progress(100,'Your island is ready');await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));loadingDialog?.close();startupReady=true;await nameIsland();window.dispatchEvent(new Event('island-ready'));viewport.focus({preventScroll:true});guide();
+   if(trip){camera=trip.home;applyCamera();}
+   else if(!initialized)reset();
+   else{clamp();applyCamera();}
+   IslandLoading.progress(95,'Finding your way home...');trip=null;interiorDialog=null;IslandLoading.progress(100,'Your island is ready');await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));loadingDialog?.close();startupReady=true;await nameIsland();window.dispatchEvent(new Event('island-ready'));viewport.focus({preventScroll:true});guide();
    if(refresh)refresh.then(ok=>{if(ok&&d.open&&!travelling&&!plotEditor?.editing){options();render();}});
   }catch(e){if(startup){if(d?.open)d.close();const panel=document.getElementById('islandLoading');panel.hidden=false;panel.classList.add('island-load-error');panel.querySelector('.island-load-error-panel p').textContent=e.message;}else{if(d&&!d.open)d.showModal();if(notice)notice.textContent=e.message;}
-  }finally{loadingDialog?.close();loading=false;travelling=false;d?.classList.remove('village-travelling','village-returning');if(jump)jump.disabled=false;toggle.disabled=false;back.disabled=false;}
+  }finally{loadingDialog?.close();loading=false;travelling=false;d?.classList.remove('village-travelling');if(jump)jump.disabled=false;toggle.disabled=false;back.disabled=false;}
  }
- async function enterBuilding(b){if(entering||!verified||!enabled||!unlocked(b))return;entering=true;
-  try{lastBuilding=b;d.close();inspector.hidden=true;selected=null;tiles.forEach(t=>t.classList.remove('selected'));back.hidden=true;
+ async function enterBuilding(b,fromIsland=false){
+  if(!fromIsland&&travelling)return;
+  if(!fromIsland&&d?.open)return travel(b);
+  if(entering||!verified||!enabled||!unlocked(b))return;entering=true;
+  try{if(trip)trip.building=b;inspector.hidden=true;selected=null;tiles.forEach(t=>t.classList.remove('selected'));back.hidden=true;
    if(!footyStudio.enabled)footyStudio.setMode(true);
    if(b.id==='arena'&&!b.skystones){VillageInteriors.close();window.CreatureBrawl.arena(show,()=>enterBuilding({...b,skystones:true}));return;}
    if(['petstation','farmhouse','jobs','timebank'].includes(b.route)){VillageInteriors.close();await window.VillageCare.open(b.route,show,data);return;}
-   if((b.id==='market'&&b.route==='marketplace'&&!b.marketStall)||b.id==='cabinet'){VillageInteriors.close();await MarketStreet.open({onExit:show,onCards:()=>enterBuilding({...buildings.find(n=>n.id==='market'),marketStall:true})});return;}
+   if((b.id==='market'&&b.route==='marketplace'&&!b.marketStall)||b.id==='cabinet'){VillageInteriors.close();await MarketStreet.open({onExit:show,present:presentInterior,onCards:()=>enterBuilding({...buildings.find(n=>n.id==='market'),marketStall:true})});return;}
    if(b.route==='stable'){VillageInteriors.close();await Stable.open(show);return;}
    if(b.route==='hall'){VillageInteriors.close();back.hidden=true;await window.openTownHall(show);return;}
    footyStudio.navigate(b.route==='ruby'?'home':b.route);
-   VillageInteriors.open(b,{back:b.id==='market'?()=>enterBuilding({...buildings.find(n=>n.id==='market'),marketStall:false}):show,enter:enterBuilding});
+   const artwork=VillageInteriors.open(b,{back:b.id==='market'?()=>enterBuilding({...buildings.find(n=>n.id==='market'),marketStall:false}):show,enter:enterBuilding});
    if(b.route==='ruby')document.getElementById('rubyShopButton').click();
    if(b.id==='vault')window.VillageCare.addVaultButton();
    if(b.target){const target=document.getElementById(b.target);if(target?.tagName==='DETAILS')target.open=true;}
+   await artwork;
+   if(!openingFade)VillageInteriors.focus();
   }catch(e){await show();notice.textContent=e.message||'Could not open this building. Please try again.';}finally{entering=false;}
  }
- window.addEventListener('footy-studio-navigate',e=>{if(entering||!enabled)return;const current=VillageInteriors.active;if(current&&(e.detail===current.route||current.route==='ruby'&&e.detail==='home'))return;const route=e.detail;const next=buildings.find(b=>b.route===route&&unlocked(b))||(route==='sell'?{...buildings.find(b=>b.id==='market'),route}:null)||(['admin','battle-manager'].includes(route)&&data.isAdmin?{...buildings.find(b=>b.id==='townhall'),route,name:'Admin tools'}:null);queueMicrotask(()=>{if(next)enterBuilding(next);else show();});});
+ window.addEventListener('footy-studio-navigate',e=>{if(entering||travelling||!enabled)return;const current=VillageInteriors.active;if(current&&(e.detail===current.route||current.route==='ruby'&&e.detail==='home'))return;const route=e.detail;const next=buildings.find(b=>b.route===route&&unlocked(b))||(route==='sell'?{...buildings.find(b=>b.id==='market'),route}:null)||(['admin','battle-manager'].includes(route)&&data.isAdmin?{...buildings.find(b=>b.id==='townhall'),route,name:'Admin tools'}:null);queueMicrotask(()=>{if(next)enterBuilding(next);else show();});});
  function updateStats(state){
   const bar=document.getElementById('villageResourceBar');if(!bar)return;const staff=state.economy?.workforce;
   const icons={villagers:'<circle cx="12" cy="8" r="4" fill="#d9b18b"/><path d="M4 23v-5a8 8 0 0 1 16 0v5" fill="#47796a"/><path d="M8 6q4-6 8 0" fill="#705038"/>',footy:'<circle cx="12" cy="12" r="10" fill="#e7bb58" stroke="#997332" stroke-width="2"/><path d="M9 18V6h8v3h-5v3h4v3h-4v3z" fill="#765027"/>',rubies:'<path d="M6 3h12l5 7-11 13L1 10z" fill="#bd354b" stroke="#842c43"/><path d="M6 3l6 7 6-7M1 10h22M12 10v13" fill="none" stroke="#ffb0a8" stroke-width="1.5"/>'};
@@ -165,7 +294,7 @@
 
  window.addEventListener('village-state-changed',e=>{if(!data)return;Object.assign(data,e.detail);plotEditor?.paint();updateStats(data);});
  window.addEventListener('free-pack-claimed',async()=>{try{await load();plotEditor?.paint();updateStats(data);}catch(error){console.warn('Could not refresh island resources:',error);}});
- window.Island={show,preload,updateStats,guide:()=>guide(true),enter:id=>{const b=buildings.find(b=>b.id===id);if(b&&unlocked(b))enterBuilding(b);else show();}};
+ window.Island={show,preload,updateStats,presentInterior,closeInterior,guide:()=>guide(true),enter:id=>{const b=buildings.find(b=>b.id===id);if(b&&unlocked(b))enterBuilding(b);else show();}};
  back.onclick=show;
  document.getElementById('islandRetry').onclick=show;
  document.getElementById('islandLogin').onclick=()=>logout();

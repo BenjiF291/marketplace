@@ -1,0 +1,165 @@
+.ascension-fusion {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  background: transparent;
+  color: #fff4db;
+  outline: none;
+  --fusion-duration: 6100ms;
+  --fusion-ease: cubic-bezier(.22,1,.36,1);
+  --card-width: clamp(54px,min(24vw,24dvh),150px);
+  --pack-width: clamp(84px,min(34vw,31dvh),180px);
+}
+.ascension-fusion::backdrop { background: transparent; }
+.ascension-fusion[open] { display: grid; }
+.ascension-fusion-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  width: 100%;
+}
+.ascension-fusion-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12%;
+  background: radial-gradient(ellipse at center,#342443,#161321 62%,#0c0d16);
+}
+.ascension-fusion[data-motion=full] { animation: fusion-scene var(--fusion-duration) linear both; }
+.ascension-fusion-card {
+  grid-area: 1 / 1;
+  position: relative;
+  isolation: isolate;
+  width: var(--card-width);
+  aspect-ratio: 5 / 7;
+  animation: fusion-card var(--fusion-duration) both;
+}
+.ascension-fusion-card[data-position="0"] {
+  --x: 0px; --y: max(-15dvh,-105px); --tilt: -5deg; --tone: #c9a7fe;
+}
+.ascension-fusion-card[data-position="1"] {
+  --x: max(-24vw,-146px); --y: min(10dvh,85px); --tilt: -13deg; --tone: #79d8d9;
+}
+.ascension-fusion-card[data-position="2"] {
+  --x: min(24vw,146px); --y: min(10dvh,85px); --tilt: 13deg; --tone: #f9c68a;
+}
+.ascension-fusion-card::before,
+.ascension-fusion-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -22%;
+  background: radial-gradient(ellipse,var(--tone),transparent 68%);
+}
+.ascension-fusion-card::before { opacity: .35; }
+.ascension-fusion-card::after {
+  animation: fusion-trail var(--fusion-duration) both;
+  transform: translate(calc(var(--x) * .34),calc(var(--y) * .34)) scale(1.1,.72);
+}
+.ascension-fusion-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ascension-fusion-sphere,.ascension-fusion-pulse,.ascension-fusion-pack {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+.ascension-fusion-sphere {
+  width: min(50vw,44dvh,250px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff 3%,#fff0d2 13%,#f7ba9d 25%,#ba8de58c 44%,transparent 69%);
+  animation: fusion-sphere var(--fusion-duration) ease-out both;
+}
+.ascension-fusion-pulse {
+  width: min(47vw,40dvh,240px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #fae3ff;
+  box-shadow: 0 0 18px #f5b9f7, inset 0 0 12px #f5b9f7;
+  animation: fusion-pulse var(--fusion-duration) ease-out both;
+}
+.ascension-fusion-pack {
+  position: relative;
+  z-index: 1;
+  width: var(--pack-width);
+  aspect-ratio: 7 / 10;
+  animation: fusion-pack var(--fusion-duration) both;
+}
+.ascension-fusion-pack .pack-design-preview { position: absolute; inset: 0; }
+.ascension-fusion-pack::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40%;
+  background: radial-gradient(ellipse,#ffe5aa80,#cda0f442 35%,transparent 68%);
+  animation: fusion-pack-glow var(--fusion-duration) both;
+}
+.ascension-fusion-complete {
+  position: absolute;
+  top: calc(50% + var(--pack-width) * .72 + 12px);
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font: 700 clamp(13px,4vw,23px)/1.2 Georgia,serif;
+  letter-spacing: .14em;
+  text-shadow: 0 0 15px #d19bff;
+  animation: fusion-label var(--fusion-duration) both;
+}
+/* Scene 0-5500 ms, then crossfade to the underlying result for 600 ms. */
+@keyframes fusion-scene {
+  0%,100% { opacity: 0 }
+  3.934426%,90.163934% { opacity: 1 }
+  90.163934% { animation-timing-function: ease-in-out }
+}
+@keyframes fusion-card {
+  0% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--tilt)) scale(.74); animation-timing-function: var(--fusion-ease); }
+  14.754098% { opacity: 1; transform: translate(var(--x),var(--y)) rotate(var(--tilt)) scale(1); animation-timing-function: ease-in-out; }
+  34.42623% { opacity: 1; transform: translate(0,0) rotate(0) scale(.7); filter: brightness(1); animation-timing-function: ease-in-out; }
+  47.540984%,100% { opacity: 0; transform: translate(0,0) rotate(0) scale(.12); filter: brightness(2.3); }
+}
+@keyframes fusion-trail { 0%,14.754098%,47.540984%,100% { opacity: 0 } 24.590164%,32.786885% { opacity: .72 } }
+@keyframes fusion-sphere {
+  0%,34.42623% { transform: scale(.15); opacity: 0 }
+  44.918033% { transform: scale(1); opacity: 1 }
+  54.262295%,100% { transform: scale(1.15); opacity: 0 }
+}
+@keyframes fusion-pulse {
+  0%,38.688525% { transform: scale(.19); opacity: 0 }
+  42.786885% { opacity: .9 }
+  54.262295%,100% { transform: scale(1.65); opacity: 0 }
+}
+@keyframes fusion-pack {
+  0%,47.540984% { opacity: 0; transform: scale(.4); animation-timing-function: var(--fusion-ease); }
+  63.934426%,100% { opacity: 1; transform: scale(1); }
+}
+@keyframes fusion-pack-glow {
+  0%,47.540984% { opacity: 0 }
+  60.655738% { opacity: .7 }
+  68.852459% { opacity: 1 }
+  90.163934%,100% { opacity: .48 }
+}
+@keyframes fusion-label {
+  0%,63.934426% { opacity: 0 }
+  68.852459%,88.52459% { opacity: 1 }
+  97.540984%,100% { opacity: 0 }
+}
+@keyframes fusion-fade { from { opacity: 0 } to { opacity: 1 } }
+.ascension-fusion[data-motion=reduced] .ascension-fusion-pack,
+.ascension-fusion[data-motion=reduced] .ascension-fusion-complete { animation: fusion-fade .15s ease-out both; }
+.ascension-fusion[data-motion=reduced] :is(.ascension-fusion-sphere,.ascension-fusion-pulse),
+.ascension-fusion[data-motion=reduced] .ascension-fusion-pack::before {
+  display: none;
+}

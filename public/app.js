@@ -1872,12 +1872,13 @@ async function openTierCardPicker(tier) {
 }
 
 async function openAdminCardPicker({
-  title, destination, onConfirm, initial = [], members = new Set(), allowEmpty = false, savingMessage = ''
+  title, destination, onConfirm, initial = [], members = new Set(), allowEmpty = false, savingMessage = '',
+  maxSelection = Infinity
 }) {
   const dialog = document.getElementById('adminCardPicker');
   if (dialog.open) return;
   const search = dialog.querySelector('input[type="search"]');
-  const rarity = dialog.querySelector('select');
+  const rarity = dialog.querySelector('select[aria-label="Rarity"]');
   const grid = dialog.querySelector('.pack-card-picker');
   const counter = dialog.querySelector('output');
   const status = dialog.querySelector('[role="status"]');
@@ -1903,19 +1904,29 @@ async function openAdminCardPicker({
 
   function updateSelection() {
     const count = selected.size;
-    counter.textContent = `${count} ${count === 1 ? 'card' : 'cards'} selected`;
-    save.textContent = `Add ${count} ${count === 1 ? 'Card' : 'Cards'} to ${destination}`;
-    save.disabled = saving || !loaded || (!allowEmpty && !count);
+    const bounded = Number.isFinite(maxSelection);
+    const label = bounded ? count.toLocaleString('en-US') : String(count);
+    const limit = bounded ? ' / ' + maxSelection.toLocaleString('en-US') : '';
+    counter.textContent = `${label}${limit} ${count === 1 && !limit ? 'card' : 'cards'} selected`;
+    save.textContent = `Add ${label} ${count === 1 ? 'Card' : 'Cards'} to ${destination}`;
+    save.disabled = saving || !loaded || count > maxSelection || (!allowEmpty && !count);
     clear.disabled = saving || !loaded || !count;
     selectAll.disabled = saving || !visible.some(entry => !entry.checkbox.disabled && !entry.checkbox.checked);
+  }
+
+  function selectionChanged(reachedLimit = false) {
+    const message = Number.isFinite(maxSelection) ? PackLimits.PACK_CARD_LIMIT_MESSAGE : '';
+    if (reachedLimit || selected.size > maxSelection) status.textContent = message;
+    else if (status.textContent === message) status.textContent = '';
+    updateSelection();
   }
 
   function filterCards() {
     cancelAreaSelection();
     const query = search.value.trim().toLocaleLowerCase();
     visible = entries.filter(entry => {
-      const matches = entry.name.toLocaleLowerCase().includes(query) && (!rarity.value || entry.rarity === rarity.value);
-      entry.label.hidden = !matches;
+      const matches = entry.searchName.includes(query) && (!rarity.value || entry.rarity === rarity.value);
+      if (entry.label.hidden === matches) entry.label.hidden = !matches;
       return matches;
     });
     grid.scrollTop = 0;
@@ -1927,25 +1938,27 @@ async function openAdminCardPicker({
   rarity.replaceChildren(new Option('All rarities', ''));
   rarity.disabled = true;
   grid.replaceChildren();
-  const cancelAreaSelection = window.bindCardAreaSelection(grid, () => visible, selected, updateSelection, session.signal);
+  const cancelAreaSelection = window.bindCardAreaSelection(grid, () => visible, selected, selectionChanged, session.signal, maxSelection);
   status.textContent = 'Loading card catalogue…';
   updateSelection();
   search.oninput = filterCards;
   rarity.onchange = filterCards;
   selectAll.onclick = () => {
     cancelAreaSelection();
+    let capped = false;
     for (const { checkbox } of visible) {
-      if (checkbox.disabled) continue;
+      if (checkbox.disabled || checkbox.checked) continue;
+      if (selected.size >= maxSelection) { capped = true; break; }
       checkbox.checked = true;
       selected.add(checkbox.value);
     }
-    updateSelection();
+    selectionChanged(capped);
   };
   clear.onclick = () => {
     cancelAreaSelection();
     selected.clear();
     for (const { checkbox } of entries) checkbox.checked = false;
-    updateSelection();
+    selectionChanged();
   };
   function closePicker() {
     session.abort();
@@ -1993,6 +2006,7 @@ async function openAdminCardPicker({
     const catalogue = new Set(files);
     entries = [...new Set([...catalogue, ...initial])].map(filename => {
       const entry = createAdminCardOption(filename);
+      entry.searchName = entry.name.toLocaleLowerCase();
       entry.rarity = CardDisplayNames.rarity(filename);
       entry.image.loading = 'lazy';
       entry.checkbox.checked = selected.has(filename);
@@ -2004,9 +2018,14 @@ async function openAdminCardPicker({
       }
       if (members.has(filename)) markTierMember(entry);
       entry.checkbox.onchange = () => {
+        if (entry.checkbox.checked && !selected.has(filename) && selected.size >= maxSelection) {
+          entry.checkbox.checked = false;
+          selectionChanged(true);
+          return;
+        }
         if (entry.checkbox.checked) selected.add(filename);
         else selected.delete(filename);
-        updateSelection();
+        selectionChanged();
       };
       return entry;
     });
@@ -2015,7 +2034,8 @@ async function openAdminCardPicker({
     rarity.disabled = !rarities.length;
     grid.replaceChildren(...entries.map(entry => entry.label));
     loaded = true;
-    status.textContent = entries.length ? '' : 'No cards are available.';
+    status.textContent = selected.size > maxSelection ? PackLimits.PACK_CARD_LIMIT_MESSAGE :
+      entries.length ? '' : 'No cards are available.';
     filterCards();
   } catch {
     if (!session.signal.aborted && dialog.open) status.textContent = 'Could not load the card catalogue. Reopen to try again.';
@@ -2145,7 +2165,8 @@ let builderCardIds = [];
 function setBuilderCardIds(ids) {
   builderCardIds = [...new Set(ids)];
   const count = builderCardIds.length;
-  document.getElementById('packCardSelectionCount').textContent = `${count} ${count === 1 ? 'card' : 'cards'} selected`;
+  document.getElementById('packCardSelectionCount').textContent =
+    `${count.toLocaleString('en-US')} / ${PackLimits.MAX_PACK_CARDS.toLocaleString('en-US')} cards selected`;
 }
 
 function openPackCardPicker() {
@@ -2154,9 +2175,10 @@ function openPackCardPicker() {
     destination: 'Pack',
     initial: builderCardIds,
     allowEmpty: true,
+    maxSelection: PackLimits.MAX_PACK_CARDS,
     onConfirm(ids) {
       if (ids.length > PackLimits.MAX_PACK_CARDS) {
-        return { message: `Choose up to ${PackLimits.MAX_PACK_CARDS} cards for a pack.` };
+        return { message: PackLimits.PACK_CARD_LIMIT_MESSAGE };
       }
       setBuilderCardIds(ids);
     }
@@ -2193,7 +2215,7 @@ async function savePack() {
   const packId = document.getElementById('packEditorSelect').value;
   const name = nameInput && nameInput.value.trim();
   if (!name) return alert('Enter a pack name');
-  if (cardIds.length > PackLimits.MAX_PACK_CARDS) return alert(`Choose up to ${PackLimits.MAX_PACK_CARDS} cards for a pack.`);
+  if (cardIds.length > PackLimits.MAX_PACK_CARDS) return alert(PackLimits.PACK_CARD_LIMIT_MESSAGE);
   if (!cardIds.length&&!builderRewardCards.length) return alert('Add at least one collection card or extra reward.');
   const cooldownHours=Number(document.getElementById('packShopCooldownHours').value),cooldownMinutes=Number(document.getElementById('packShopCooldownMinutes').value);
   if(!Number.isSafeInteger(cooldownHours)||cooldownHours<0||!Number.isSafeInteger(cooldownMinutes)||cooldownMinutes<0||cooldownMinutes>59||cooldownHours*60+cooldownMinutes>525600)return alert('Enter whole cooldown hours and 0-59 additional minutes, up to 365 days.');
@@ -2426,6 +2448,7 @@ async function loadAscendTierConfig() {
       cardStatus.dataset.tierCardStatus = '';
       cardStatus.setAttribute('role', 'status');
       card.append(header, priceRow, colorRow, layout, actions, cardStatus);
+      window.OpeningGlows?.mountTier(actions, tier);
       layout.append(cardColumn, packColumn);
       container.appendChild(card);
     });
@@ -2481,25 +2504,198 @@ async function grantPackToUser() {
 }
 
 let packOpeningBusy=false,inventoryPacks=[];
-function updatePackOpenAll(){const button=document.getElementById('inventoryOpenAll');if(button){button.disabled=packOpeningBusy||!inventoryPacks.length;button.textContent=`Open all packs (${inventoryPacks.length})`;}}
+let inventoryPackTiers=[],inventoryPackState='loading';
+let inventoryPackNotice='';
+const inventoryPackDesigns=new Map();
+
+function updatePackOpenAll(){
+ const button=document.getElementById('inventoryOpenAll');
+ if(button){button.disabled=packOpeningBusy||!inventoryPacks.length;button.textContent=`Open all packs (${inventoryPacks.length})`;}
+ document.querySelectorAll('#inventoryPackGrid button').forEach(button=>{button.disabled=packOpeningBusy;});
+}
+
+function showInventoryPacks(show){
+ const section=document.getElementById('inventorySection');
+ const panel=document.getElementById('inventoryPackPanel');
+ section.dataset.inventoryView=show?'packs':'collection';
+ panel.hidden=!show;
+ if(show)renderInventoryPacks();
+}
+
+function inventoryPackStacks(packs,tiers){
+ const ranks=new Map();
+ for(const tier of tiers){
+  if(!Number.isFinite(tier.order))continue;
+  for(const id of new Set(tier.packs||[])){
+   ranks.set(id,ranks.has(id)?null:tier.order);
+  }
+ }
+ const stacks=new Map();
+ for(const item of packs){
+  const key=item.packId
+   ? JSON.stringify([item.packId,item.pendingPackChoices||null,item.upgradePack===true,item.source==='ben-bal-daily'])
+   : JSON.stringify([null,item.id]);
+  if(!stacks.has(key))stacks.set(key,{key,item,ids:[],imageUrl:null,rank:ranks.get(item.packId)??-Infinity});
+  const stack=stacks.get(key);
+  stack.ids.push(item.id);
+  stack.imageUrl||=item.imageUrl;
+ }
+ return [...stacks.values()].sort((a,b)=>(b.rank-a.rank)||String(a.item.name||'').localeCompare(b.item.name||'')||a.key.localeCompare(b.key));
+}
+
+function loadInventoryPackDesign(id){
+ if(!id)return Promise.resolve(null);
+ if(!inventoryPackDesigns.has(id)){
+  const design=fetch(API_URL+'/pack-design/'+encodeURIComponent(id))
+   .then(response=>response.ok?response.json():null)
+   .catch(()=>null)
+   .then(value=>{if(!value)inventoryPackDesigns.delete(id);return value;});
+  inventoryPackDesigns.set(id,design);
+ }
+ return inventoryPackDesigns.get(id);
+}
+
+function renderInventoryPacks(){
+ const panel=document.getElementById('inventoryPackPanel');
+ if(!panel||panel.hidden)return;
+ const grid=document.getElementById('inventoryPackGrid');
+ const status=document.getElementById('inventoryPackStatus');
+ const stacks=inventoryPackStacks(inventoryPacks,inventoryPackTiers);
+ status.textContent=inventoryPackNotice||(stacks.length?'':{
+  loading:'Loading your packs…',
+  loaded:'No unopened packs in your inventory.',
+  error:'Could not load your packs. Please try again later.'
+ }[inventoryPackState]);
+ grid.replaceChildren(...stacks.map(({item,ids,imageUrl})=>{
+  const tile=document.createElement('article');
+  tile.className='inventory-pack-tile';
+  const art=document.createElement('div');
+  art.className='inventory-pack-art';
+  art.setAttribute('aria-hidden','true');
+  const name=document.createElement('h3');
+  name.textContent=item.name||'Pack';
+  const quantity=document.createElement('span');
+  quantity.className='inventory-pack-quantity';
+  quantity.textContent=`Owned: ${ids.length}`;
+  const actions=document.createElement('div');
+  actions.className='inventory-pack-actions';
+  for(const [label,open] of [
+   ['Open One',()=>openPack(item.id)],
+   ['Open All',()=>openPackQueue(ids,null,null,true)]
+  ]){
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='btn btn-success';
+   button.textContent=label;
+   button.setAttribute('aria-label',`${label} — ${name.textContent}`);
+   button.disabled=packOpeningBusy;
+   button.onclick=open;
+   actions.append(button);
+  }
+  const cover=design=>item.packId==='ben-bal-daily-pack'
+   ? window.RewardOpening.dailyCover(name.textContent)
+   : window.RewardOpening.cover(name.textContent,design?.appearance||{base:design?.color||item.packColor,accent:design?.color||item.packColor});
+  function showImage(url,onError){
+   const image=document.createElement('img');
+   image.alt='';
+   image.loading='lazy';
+   image.onerror=onError;
+   image.src=url;
+   art.replaceChildren(image);
+  }
+  const showDesign=()=>loadInventoryPackDesign(item.packId).then(design=>{
+   if(!art.isConnected)return;
+   if(design?.imageUrl&&design.imageUrl!==imageUrl)showImage(design.imageUrl,()=>art.replaceChildren(cover(design)));
+   else art.replaceChildren(cover(design));
+  });
+  art.append(cover());
+  if(imageUrl)showImage(imageUrl,showDesign);
+  else showDesign();
+  tile.append(art,name,quantity,actions);
+  return tile;
+ }));
+}
 async function openPack(itemId,compass=null,pack=null){return openPackQueue([itemId],compass,pack);}
 async function openAllPacks(){return openPackQueue(inventoryPacks.map(p=>p.id));}
-async function openPackQueue(ids,compass=null,pack=null){
+async function openPackQueue(ids,compass=null,pack=null,combine=false){
  if(packOpeningBusy||!ids.length)return;packOpeningBusy=true;updatePackOpenAll();
+ inventoryPackNotice='';
+ const combinedOpening=combine&&ids.length>1;
+ const openedIds=new Set();
+ function updateOpenedPacks(){
+  inventoryPacks=inventoryPacks.filter(item=>!openedIds.has(item.id));
+  updatePackOpenAll();
+  renderInventoryPacks();
+ }
+ const request=async(itemId,body)=>{
+  const res=await fetch(`${API_URL}/open-pack`,{method:'POST',headers:resourceHeaders(),body:JSON.stringify({itemId,...body})});
+  if(!res.ok)throw Error(await res.text());
+  const result=await res.json();
+  if(result.success){
+   openedIds.add(itemId);
+   if(!combinedOpening)updateOpenedPacks();
+  }
+  return result;
+ };
+ const choose=async(itemId,choices)=>{
+  const choice=await window.chooseRubyPackCard(choices);
+  return choice===undefined?null:request(itemId,{choice});
+ };
+ async function reveal(itemId,flow){
+  const item=pack||inventoryPacks.find(p=>p.id===itemId)||{};
+  let design={};if(item.packId){try{const response=await fetch(API_URL+'/pack-design/'+encodeURIComponent(item.packId));if(response.ok)design=await response.json();}catch{}}
+  return new Promise(resolve=>{
+   if(!window.playSpecialPackOpening({packName:design.name||item.name||'Pack',appearance:design.appearance,packColor:design.color||item.packColor},document.body.dataset.rubyOpening,{...flow,onClose:resolve}))resolve(false);
+  });
+ }
  try{
+  if(combinedOpening){
+   let combined;
+   await reveal(ids[0],{combined:true,autoStart:true,open:async setStatus=>{
+    if(combined)return combined;
+    const rewards=[],finalRewards=[];
+    let opened=0,openingGlow;
+    for(const itemId of ids){
+     setStatus(`Opening packs… ${opened} / ${ids.length}`);
+     try{
+      let result=await request(itemId,{});
+      if(result.choices)result=await choose(itemId,result.choices);
+      if(!result)break;
+      if(!result.success)throw Error('The pack opening could not be confirmed.');
+      opened++;
+      const packRewards=RewardCardArt.normalize(result);
+      for(let i=0;i<packRewards.length-1;i++)rewards.push(packRewards[i]);
+      if(packRewards.length)finalRewards.push(packRewards[packRewards.length-1]);
+      const glow=result.openingGlow;
+      if(glow&&(!openingGlow||glow.priority>openingGlow.priority||
+       (glow.priority===openingGlow.priority&&(glow.rank>openingGlow.rank||
+        (glow.rank===openingGlow.rank&&glow.key<openingGlow.key)))))openingGlow=glow;
+     }catch(error){
+      if(!opened)throw error;
+      inventoryPackNotice=`Opened ${opened} of ${ids.length} packs. Opening stopped: ${error.message}`;
+      break;
+     }
+    }
+    if(opened<ids.length&&!inventoryPackNotice)inventoryPackNotice=`Opened ${opened} of ${ids.length} packs. Opening cancelled.`;
+    updateOpenedPacks();
+    if(!opened)return null;
+    combined={rewards:rewards.concat(finalRewards),openingGlow};
+    return combined;
+   }});
+   return;
+  }
   for(const itemId of ids){
-   const item=pack||inventoryPacks.find(p=>p.id===itemId)||{};
-   const request=async body=>{const res=await fetch(`${API_URL}/open-pack`,{method:'POST',headers:resourceHeaders(),body:JSON.stringify({itemId,...body})});if(!res.ok)throw Error(await res.text());return res.json();};
-   let design={};if(item.packId){try{const response=await fetch(API_URL+'/pack-design/'+encodeURIComponent(item.packId));if(response.ok)design=await response.json();}catch{}}
-   const completed=await new Promise(resolve=>window.playSpecialPackOpening({packName:design.name||item.name||'Pack',appearance:design.appearance,packColor:design.color||item.packColor},document.body.dataset.rubyOpening,{
-    bulk:ids.length>1,autoStart:ids.length>1&&itemId!==ids[0],
-    open:()=>request(compass?{compass}:{}),
-    choose:async choices=>{const choice=await window.chooseRubyPackCard(choices);return choice===undefined?null:request({choice});},
-    onClose:resolve
-   }));
+   const completed=await reveal(itemId,{
+    autoStart:ids.length>1&&itemId!==ids[0],
+    open:()=>request(itemId,compass?{compass}:{}),
+    choose:choices=>choose(itemId,choices)
+   });
    if(!completed)break;
   }
- }finally{packOpeningBusy=false;await Promise.all([loadInventory(),updateBalance()]);window.refreshRubyItems?.();updatePackOpenAll();}
+ }finally{
+  try{await Promise.all([loadInventory(),updateBalance()]);window.refreshRubyItems?.();}
+  finally{packOpeningBusy=false;updatePackOpenAll();}
+ }
 }
 
 async function showPackOpeningAnimation(result) {
@@ -3171,7 +3367,11 @@ async function loadInventory() {
     inventoryCounterItems = inventoryItems;
     window.UpgraderWorkshop?.refresh();
     refreshInventoryCardCount();
-    inventoryPacks=inventoryItems.filter(item=>item.itemType==='pack'&&!item.listedForSale);updatePackOpenAll();
+    inventoryPacks=inventoryItems.filter(item=>item.itemType==='pack'&&!item.listedForSale);
+    inventoryPackTiers=Array.isArray(tiers)?tiers:[];
+    inventoryPackState='loaded';
+    updatePackOpenAll();
+    renderInventoryPacks();
     const sellPriceByCard = {};
 
     (Array.isArray(tiers) ? tiers : []).forEach(tier => {
@@ -3187,31 +3387,16 @@ async function loadInventory() {
     const list = document.getElementById('inventoryItems');
     list.innerHTML = '';
 
-    if (inventoryItems.length === 0) {
+    const collectionItems=inventoryItems.filter(item=>item.itemType!=='pack');
+    if (collectionItems.length === 0) {
       list.innerHTML = `<li style="background:#fff4e8; border-left-color:#ffb74d;">Inventory empty</li>`;
       updateInventorySellModeButton();
       return;
     }
 
-    inventoryItems.forEach(item => {
+    collectionItems.forEach(item => {
       const li = document.createElement('li');
       li.dataset.inventoryCardKey = inventoryCardIdentity(item);
-      if (item.itemType === 'pack') {
-        const packIcon = document.createElement('div');
-        packIcon.className = 'pack-inventory-icon';
-        packIcon.textContent = 'PACK';
-        packIcon.style.setProperty('--pack-color', item.packColor || '#667eea');
-        const packName = document.createElement('span');
-        packName.className = 'item-info';
-        packName.textContent = item.name;
-        const openButton = document.createElement('button');
-        openButton.className = 'btn btn-success';
-        openButton.textContent = 'Open Pack';
-        openButton.onclick = () => openPack(item.id);
-        li.append(packIcon, packName, openButton);
-        list.appendChild(li);
-        return;
-      }
       if (item.imageUrl) {
         const image = document.createElement('img');
         image.className = 'item-image';
@@ -3264,6 +3449,8 @@ async function loadInventory() {
     updateInventorySellModeButton();
   } catch (error) {
     console.error('Error loading inventory:', error);
+    inventoryPackState='error';
+    renderInventoryPacks();
     const list = document.getElementById('inventoryItems');
     list.innerHTML = `
       <li style="background:#fff4e8; border-left-color:#ffb74d;">
@@ -3308,127 +3495,165 @@ function getCardGroupKey(item) {
 }
 
 async function openAscendMenu() {
+  const modal = document.getElementById('ascendModal');
+  if (modal.open) return;
+  const list = document.getElementById('ascendOptions');
+  const help = document.getElementById('ascendHelp');
+  const status = document.getElementById('ascendStatus');
+  const back = document.getElementById('ascendBack');
+  const submit = document.getElementById('ascendSpend');
+  list.replaceChildren();
+  help.textContent = 'Loading your cards…';
+  status.textContent = '';
+  back.hidden = submit.hidden = true;
+  modal.showModal();
+  const loadingMessage = document.createElement('span');
+  list.append(loadingMessage);
+
   try {
     const [inventoryRes, tiersRes] = await Promise.all([
-      fetch(`${API_URL}/inventory`, { headers: { 'X-User-Id': currentUserId } }),
-      fetch(`${API_URL}/ascend-tier-config`, { headers: { 'X-User-Id': currentUserId } })
+      fetch(API_URL + '/inventory?ascension=1', { headers: { 'X-User-Id': currentUserId } }),
+      fetch(API_URL + '/ascend-tier-config', { headers: { 'X-User-Id': currentUserId } }),
+      CardDisplayNames.load()
     ]);
-    if (!inventoryRes.ok) throw new Error('Could not load inventory');
-    if (!tiersRes.ok) throw new Error('Could not load tier config');
+    if (!inventoryRes.ok || !tiersRes.ok) throw Error('Could not load your Ascension cards.');
+    const [inventory, tiers] = await Promise.all([inventoryRes.json(), tiersRes.json()]);
+    if (!modal.open || !loadingMessage.isConnected) return;
 
-    const inventory = await inventoryRes.json();
-    await CardDisplayNames.load();
-    const tiers = await tiersRes.json();
-    const grouped = new Map();
-
-    inventory.forEach(item => {
-      if (item.itemType === 'pack' || item.upgrade || !item.imageUrl) return;
-      const cardFile = item.imageUrl.split('/').pop();
-      const tier = Array.isArray(tiers) ? tiers.find(entry => (entry.cards || []).includes(cardFile)) : null;
-      if (!tier) return;
-
-      const existing = grouped.get(cardFile) || { key: cardFile, tierName: tier.name, items: [] };
-      existing.items.push(item);
-      grouped.set(cardFile, existing);
-    });
-
-    const eligible = [...grouped.values()]
-      .map(({ key, tierName, items }) => {
-        const tierIndex = tiers.findIndex(entry => entry.name === tierName);
-        const nextTier = tierIndex >= 0 && tierIndex < tiers.length - 1 ? tiers[tierIndex + 1] : null;
-        if (!nextTier || items.length < 3) return null;
-
-        const packChoices = Array.isArray(nextTier.packs) ? nextTier.packs : [];
-        if (packChoices.length === 0) return null;
-
-        return {
-          key,
-          label: CardDisplayNames.name(key, CardDisplayNames.item(items[0])),
-          count: items.length,
-          imageUrl: items[0].imageUrl || `/images/${key}`,
-          nextTierName: nextTier.name,
-          packChoices
-        };
-      })
-      .filter(Boolean)
-      ;
-
-    const list = document.getElementById('ascendOptions');
-    if (!list) return;
-
-    list.innerHTML = '';
-    if (eligible.length === 0) {
-      const emptyState = document.createElement('p');
-      emptyState.textContent = 'You need 3 copies of a card assigned to a tier and a configured next-tier pack.';
-      list.appendChild(emptyState);
-      const modal = document.getElementById('ascendModal');
-      if (modal) modal.hidden = false;
-      return;
+    const groups = new Map();
+    for (const item of inventory) {
+      if (!Number.isFinite(item.effectiveness)) continue;
+      const key = decodeURIComponent(new URL(item.imageUrl, location.origin).pathname.split('/').pop());
+      const copies = groups.get(key) || [];
+      copies.push(item);
+      groups.set(key, copies);
     }
 
-    eligible.forEach(entry => {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.className = 'ascend-option';
-      const image = document.createElement('img');
-      image.src = entry.imageUrl;
-      image.alt = entry.label;
-      const title = document.createElement('h4');
-      title.textContent = entry.label;
-      const description = document.createElement('p');
-      description.textContent = `${entry.count} copies · to ${entry.nextTierName}`;
-      option.append(image, title, description);
-      option.addEventListener('click', () => confirmAscend(entry));
-      list.appendChild(option);
-    });
+    function showCards() {
+      list.replaceChildren();
+      help.textContent = 'Choose a card, then select which three copies to spend for a pack from the next tier.';
+      status.textContent = '';
+      back.hidden = submit.hidden = true;
+      for (const [key, copies] of groups) {
+        const tierIndex = tiers.findIndex(tier => (tier.cards || []).includes(key));
+        const nextTier = tierIndex >= 0 && tiers[tierIndex + 1];
+        if (copies.length < 3 || !nextTier?.packs?.length) continue;
+        const name = CardDisplayNames.name(key, CardDisplayNames.item(copies[0]));
+        const tile = ascendCardTile(copies[0], name, copies.length + ' copies · ' + nextTier.name + ' pack');
+        tile.onclick = () => showCopies(key, name, copies, nextTier.name);
+        list.append(tile);
+      }
+      if (!list.childElementCount) help.textContent = 'You need three available Normal copies of one card with a next-tier pack.';
+      list.querySelector('button')?.focus();
+    }
 
-    const modal = document.getElementById('ascendModal');
-    if (modal) modal.hidden = false;
+    function showCopies(key, name, copies, nextTier) {
+      list.replaceChildren();
+      help.textContent = name + ' · Choose three copies to spend for a ' + nextTier + ' pack. Unselected copies keep their Upgrade Effectiveness.';
+      status.textContent = '';
+      back.hidden = submit.hidden = false;
+      back.disabled = false;
+      submit.disabled = true;
+      submit.textContent = 'Spend 3 copies and ascend';
+      back.onclick = showCards;
+      const selected = new Set();
+      const tiles = new Map();
+      const ordered = [...copies].sort((a, b) => a.effectiveness - b.effectiveness || a.id.localeCompare(b.id));
+      ordered.forEach(item => {
+        const tile = ascendCardTile(item, null, 'Upgrade Effectiveness ' + item.effectiveness + '%');
+        const bar = document.createElement('progress');
+        bar.max = 100;
+        bar.value = item.effectiveness;
+        bar.setAttribute('aria-hidden', 'true');
+        tile.append(bar);
+        tile.setAttribute('aria-pressed', 'false');
+        tile.onclick = () => {
+          if (selected.has(item.id)) selected.delete(item.id);
+          else if (selected.size < 3) selected.add(item.id);
+          updateSelection();
+        };
+        tiles.set(item.id, tile);
+        list.append(tile);
+      });
+
+      function updateSelection() {
+        for (const [id, tile] of tiles) {
+          const spending = selected.has(id);
+          tile.setAttribute('aria-pressed', String(spending));
+          tile.disabled = selected.size === 3 && !spending;
+        }
+        status.textContent = selected.size === 3
+          ? '3 copies to spend · ' + (copies.length - selected.size) + ' to keep'
+          : selected.size + ' of 3 selected to spend';
+        submit.disabled = selected.size !== 3;
+      }
+
+      updateSelection();
+      submit.onclick = async () => {
+        if (modal.dataset.saving || selected.size !== 3) return;
+        const itemIds = [...selected];
+        const artwork = itemIds.map(id => tiles.get(id).querySelector('img').src);
+        modal.dataset.saving = 'true';
+        back.disabled = submit.disabled = true;
+        for (const tile of tiles.values()) tile.disabled = true;
+        status.textContent = 'Ascending…';
+        try {
+          const res = await fetch(API_URL + '/ascend', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-User-Id': currentUserId },
+            body: JSON.stringify({ cardKey: key, itemIds })
+          });
+          if (!res.ok) throw Error(await res.text() || 'Could not ascend these copies.');
+          const result = await res.json();
+          list.replaceChildren();
+          help.textContent = 'Received ' + result.packName + '.';
+          status.textContent = '';
+          back.hidden = submit.hidden = true;
+          modal.querySelector('.ascend-modal-header button')?.focus();
+          loadInventory();
+          window.AscensionFusion?.play(modal, artwork, result).catch(() => {});
+        } catch (error) {
+          back.disabled = false;
+          updateSelection();
+          status.textContent = error.message;
+        } finally {
+          delete modal.dataset.saving;
+        }
+      };
+      list.querySelector('button')?.focus();
+    }
+
+    showCards();
   } catch (error) {
-    console.error('Error opening ascend menu:', error);
-    alert('Could not load the ascend menu right now.');
+    if (!loadingMessage.isConnected) return;
+    list.replaceChildren();
+    help.textContent = error.message;
   }
+}
+
+function ascendCardTile(item, title, description) {
+  const tile = document.createElement('button');
+  tile.type = 'button';
+  tile.className = 'ascend-option';
+  const image = document.createElement('img');
+  image.src = item.imageUrl;
+  image.alt = '';
+  image.loading = 'lazy';
+  tile.append(image);
+  if (title) {
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    tile.append(heading);
+  }
+  const details = document.createElement('span');
+  details.textContent = description;
+  tile.append(details);
+  return tile;
 }
 
 function closeAscendModal() {
   const modal = document.getElementById('ascendModal');
-  if (modal) modal.hidden = true;
-}
-
-async function confirmAscend(entry) {
-  if (!entry) return;
-  const yes = window.confirm(`Use 3 copies of ${entry.key} to receive a pack from ${entry.nextTierName}?`);
-  if (!yes) return;
-
-  try {
-    const res = await fetch(`${API_URL}/ascend`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-User-Id': currentUserId
-      },
-      body: JSON.stringify({ cardKey: entry.key })
-    });
-
-    const text = await res.text();
-    let payload = {};
-    try {
-      payload = text ? JSON.parse(text) : {};
-    } catch (error) {
-      payload = {};
-    }
-
-    if (!res.ok) {
-      throw new Error(payload.error || text || 'Ascend failed');
-    }
-
-    closeAscendModal();
-    alert(`✅ Ascended ${entry.key} and received ${payload.packName || 'a next-tier pack'}!`);
-    loadInventory();
-  } catch (error) {
-    console.error('Ascend error:', error);
-    alert(error.message || 'Could not ascend this card.');
-  }
+  if (!modal.dataset.saving) modal.close();
 }
 
 /* ------------------ INIT ------------------ */

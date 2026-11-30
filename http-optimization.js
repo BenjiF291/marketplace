@@ -1,8 +1,8 @@
 const express = require('express');
 module.exports = function configureHttp(app, publicDirectory) {
 app.use(require('compression')({ threshold: 1024 }));
-// A 500-entry pool of long filenames can exceed the default JSON body limit.
-const parsePackConfig = express.json({ limit: '512kb' });
+// Pack configuration includes the collection pool and optional reward cards.
+const parsePackConfig = express.json({ limit: '2mb' });
 app.post('/packs', parsePackConfig);
 app.put('/packs/:packId', parsePackConfig);
 app.use(express.json());

@@ -5,7 +5,8 @@ const test = require('node:test');
 const express = require('express');
 const { once } = require('node:events');
 const register = require('./ben-bal-routes');
-const { applyMove, dayKey, settle } = require('./ben-bal-rewards');
+const { applyMove, dayKey, robotTeam, settle } = require('./ben-bal-rewards');
+const { powerFor, recordResult } = require('./ben-bal-difficulty');
 const { prepareCard, slots } = require('./public/ben-bal-match-engine');
 const rules = require('./ben-bal-leagues');
 const { imageFilenames, createCardReader } = require('./card-data');
@@ -55,6 +56,46 @@ function memoryDatabase() {
     }
   };
 }
+
+test('adaptive difficulty uses the latest twenty results, halves draws and stays inside its limits', () => {
+  const results = (winner, length) => Array(length).fill(winner);
+  const sync = (history, state) => history.reduce(recordResult, state);
+  assert.equal(powerFor(undefined), 50);
+  assert.equal(sync(results('player', 4)).power, 50);
+  assert.equal(sync(results('robot', 4)).power, 50);
+  assert.equal(sync(results('player', 5)).power, 50.2);
+  assert.equal(sync(results('robot', 5)).power, 49.3);
+  assert.deepEqual(sync(results('player', 50)), { power: 70, recent: results('player', 20) });
+  assert.deepEqual(sync(results('robot', 50)), { power: 45, recent: results('robot', 20) });
+  for (const wins of [14, 15, 16]) {
+    const stable = { power: 59, recent: [...results('player', wins), ...results('robot', 19 - wins)] };
+    assert.equal(recordResult(stable, 'robot').power, 59);
+  }
+  const stable = { power: 59, recent: [...results('player', 14), ...results('robot', 5)] };
+  assert.equal(recordResult(stable, 'draw').power, 59);
+  assert.equal(recordResult({ power: 54, recent: results('player', 20) }, 'player').power, 54.8);
+  assert.equal(recordResult({ power: 57, recent: results('robot', 20) }, 'robot').power, 54.2);
+  const flipping = recordResult({ power: 50, recent: ['player', ...results('robot', 19)] }, 'robot');
+  assert.deepEqual(flipping.recent, results('robot', 20));
+});
+
+test('adaptive power changes lineup strength while respecting league eligibility', async () => {
+  const read = createBenBalReader(__dirname, createCardReader(__dirname));
+  const filenames = await imageFilenames(__dirname);
+  const bronze = await Promise.all(filenames.filter(name => /^(rare[- ])?bronze[_-]/i.test(name))
+    .map(filename => read(filename, filenames)));
+  const pool = bronze.filter(card => !rules.eligibility(card, 'Bronze'));
+  const sorted = [...pool].sort((a, b) => a.overall - b.overall);
+  const middle = sorted.slice(Math.floor(sorted.length / 2) - 5, Math.floor(sorted.length / 2) + 6);
+  const player = slots.map(({ slot, role }, index) => prepareCard(middle[index], slot, role));
+  const totals = [45, 50, 70].map(setting => {
+    const lineup = robotTeam(player, pool, 'Bronze', setting, () => 0.6);
+    assert.equal(new Set(lineup.map(entry => entry.card.id)).size, 11);
+    assert.ok(lineup.every(entry => !rules.eligibility(entry.card, 'Bronze')));
+    return lineup.reduce((sum, entry) => sum + entry.total, 0);
+  });
+  assert.ok(totals[0] < totals[1] && totals[1] < totals[2], totals.join(' < '));
+});
 
 test('Amsterdam dates reset at local midnight across both DST changes', () => {
   const cases = [
@@ -106,6 +147,7 @@ test('server round validation and atomic daily rewards handle retries, failures 
     body: JSON.stringify({ slot, itemId, effectiveness: 100 })
   });
   const favouriteValues = () => ['fav-a', 'fav-b', 'fav-c'].map(id => db.records.get('cardEffectiveness/' + id)?.value ?? 0);
+  const difficulty = league => db.records.get('benBalDifficulty/alice/leagues/' + league);
   db.records.set('users/admin', { isAdmin: true });
   for (const name of rules.leagues) {
     db.records.set('packs/' + name, { name: name + ' daily', cardIds: ['fixture.png'] });
@@ -145,12 +187,14 @@ test('server round validation and atomic daily rewards handle retries, failures 
   assert.equal((await setFavourite(0, null)).status, 200);
   db.failNext();
   assert.equal((await post(a)).status, 503);
+  assert.equal(difficulty('Bronze'), undefined);
   assert.deepEqual(favouriteValues(), [0, 0, 99]);
   const first = await (await post(a)).json();
   assert.equal(first.next.winner, 'player');
   assert.equal(first.reward.awarded, true);
   assert.equal(first.reward.count, 1);
   assert.deepEqual((await (await post(a)).json()).reward, first.reward);
+  assert.deepEqual(difficulty('Bronze'), { power: 50, recent: ['player'] });
   assert.deepEqual(favouriteValues(), [3, 3, 100]);
   const outcomes = await Promise.all([b, c, d].map(async match => (await (await post(match)).json()).reward));
   assert.deepEqual(outcomes.map(r => r.count).sort(), [2, 3, 3]);
@@ -165,11 +209,13 @@ test('server round validation and atomic daily rewards handle retries, failures 
     assert.equal(reply.reward.count, 3);
   }
   assert.deepEqual(favouriteValues(), [15, 15, 100]);
+  assert.deepEqual(difficulty('Bronze').recent, ['player', 'player', 'player', 'player', 'draw', 'robot']);
   for (const league of rules.leagues.slice(1)) {
     const results = await Promise.all(Array.from({ length: 4 }, () => post(state(95, 20, league))));
     const receipts = await Promise.all(results.map(async response => (await response.json()).reward));
     assert.equal(receipts.filter(receipt => receipt.awarded).length, 3);
     assert.ok(receipts.every(receipt => receipt.pack.id === league));
+    assert.deepEqual(difficulty(league), { power: 50, recent: Array(4).fill('player') });
   }
   assert.equal(items().filter(item => item.packId).length, 18);
   assert.deepEqual(favouriteValues(), [75, 75, 100]);
@@ -227,6 +273,7 @@ test('server round validation and atomic daily rewards handle retries, failures 
     assert.deepEqual(state.favourites, ['fav-a', 'fav-b', 'fav-c']);
     assert.ok(state.robot.every(entry => !rules.eligibility(entry.card, league)));
     assert.equal(state.marketplaceTierId, league.toLowerCase() + '-id');
+    assert.equal(state.robotPower, powerFor(difficulty(league)));
     const power = entries => entries.reduce((total, entry) => total + entry.total, 0);
     assert.ok(Math.abs(power(state.robot) / power(state.player) - 1) <= .05, league);
   }
@@ -237,9 +284,12 @@ test('server round validation and atomic daily rewards handle retries, failures 
   const upgraded = upgrades.roll(base, token, () => 0, undefined, 100);
   db.records.set('cardUpgrades/owned-' + base.id, { ...upgraded, ownerId: 'alice' });
   const upgradedTeam = { ...bronze, att1: upgraded.variantId };
+  db.records.set('benBalDifficulty/alice/leagues/Bronze', { power: 63, recent: [] });
   const upgradedMatch = await start('Bronze', upgradedTeam);
   const upgradedSetup = await upgradedMatch.json();
   assert.equal(upgradedMatch.status, 200, upgradedSetup.error);
+  assert.equal(db.records.get('benBalMatches/' + upgradedSetup.id).robotPower, 63);
+  db.records.delete('benBalDifficulty/alice/leagues/Bronze');
   const decorated = db.records.get('benBalMatches/' + upgradedSetup.id).player.find(entry => entry.slot === 'att1').card;
   assert.deepEqual(decorated.stats, upgraded.effectiveStats);
   assert.ok(decorated.overall > base.overall);

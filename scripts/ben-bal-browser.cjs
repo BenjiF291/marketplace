@@ -535,9 +535,20 @@ async function main() {
     const statCount = (cards.length - incomplete.length) * 3;
     assert.equal(await dialog.locator('.ben-bal-primary strong').count(), statCount);
     assert.equal(await dialog.locator('.ben-bal-secondary strong').count(), statCount);
-    assert.ok(await dialog.locator('.ben-bal-stat').first().evaluate(stat =>
-      parseFloat(getComputedStyle(stat.querySelector('.ben-bal-primary strong')).fontSize) >
-      parseFloat(getComputedStyle(stat.querySelector('.ben-bal-secondary strong')).fontSize)));
+    const statLayouts = await dialog.locator('#benBalCards .ben-bal-stat').evaluateAll(stats =>
+      stats.map(stat => {
+        const tier = stat.closest('.ben-bal-face').dataset.artwork;
+        const [top, bottom] = [...stat.querySelectorAll('.ben-bal-primary, .ben-bal-secondary')];
+        const font = row => parseFloat(getComputedStyle(row.querySelector('strong')).fontSize);
+        return { tier, primaryOnTop: top.classList.contains('ben-bal-primary'),
+          largeOnTop: font(top) > font(bottom) };
+      }));
+    for (const tier of ['Lightling', 'Ultra', 'Platinum']) assert.ok(statLayouts.some(stat => stat.tier === tier));
+    for (const { tier, primaryOnTop, largeOnTop } of statLayouts) {
+      const normalOrder = tier !== 'Lightling' && tier !== 'Ultra';
+      assert.equal(primaryOnTop, normalOrder, tier);
+      assert.equal(largeOnTop, normalOrder, tier);
+    }
     await checkCardLayout(dialog.locator('#benBalCards .ben-bal-face'));
     const allocations = await readAllocations(root);
     const expectedFaces = cards.filter(card => allocations.has(card.id) && Object.values(card.stats).every(Number.isFinite)).map(card => {

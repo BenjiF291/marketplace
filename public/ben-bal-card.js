@@ -33,15 +33,24 @@
     }));
   }
 
+  function actionStatKeys(card, action) {
+    const pair = card.benBal?.[action];
+    const tier = card.tier?.trim();
+    if (!pair || !/^(?:(?:rare|special)[ -]+)?(?:lightning|lightling|ultra)$/i.test(tier) ||
+        !Number.isFinite(card.stats?.[pair.primary]) || !Number.isFinite(card.stats?.[pair.secondary])) return pair;
+    return { primary: pair.secondary, secondary: pair.primary };
+  }
+
   function cardValues(card, slotRole) {
     const { stats, benBal } = card;
     if (!benBal) return null;
     const penalty = slotRole && slotRole !== 'keeper' && slotRole !== benBal.naturalPosition ? 10 : 0;
     const values = {};
     for (const role of roles) {
+      const keys = actionStatKeys(card, role);
       values[role] = {};
       for (const slot of ['primary', 'secondary']) {
-        const key = benBal[role][slot];
+        const key = keys[slot];
         values[role][slot] = { key, base: stats[key], effective: Math.max(0, stats[key] - penalty) };
       }
     }
@@ -114,7 +123,7 @@
     return face;
   }
 
-  function cardFace(card, slotRole) {
+  function cardFace(card, slotRole, matchValues) {
     const face = element('div', 'ben-bal-face');
     if (card.upgrade) face.dataset.upgrade = card.upgrade.level;
     if (Object.hasOwn(backgrounds, card.tier)) {
@@ -152,8 +161,11 @@
       block.dataset.action = role;
       block.classList.toggle('is-natural', role === card.benBal.naturalPosition);
       block.append(element('span', 'ben-bal-stat-label', role));
-      for (const slot of ['primary', 'secondary']) {
-        const { key, base, effective } = data.values[role][slot];
+      const values = matchValues?.[role] ?? data.values[role];
+      const rows = values.primary.key === card.benBal[role].secondary
+        ? ['secondary', 'primary'] : ['primary', 'secondary'];
+      for (const slot of rows) {
+        const { key, base, effective } = values[slot];
         const line = element('div', 'ben-bal-' + slot);
         if (data.penalty) line.append(element('del', '', base));
         line.append(element('strong', '', effective), element('span', '', key.toUpperCase()));
@@ -165,7 +177,7 @@
     return face;
   }
 
-  const model = { roles, statKeys, positions, formation, backgrounds, naturalPosition, orderActionStats, cardValues, cardFace, collectibleFace, upgradeStamp, upgradedOverall };
+  const model = { roles, statKeys, positions, formation, backgrounds, naturalPosition, orderActionStats, actionStatKeys, cardValues, cardFace, collectibleFace, upgradeStamp, upgradedOverall };
   if (typeof module !== 'undefined' && module.exports) module.exports = model;
   else window.BenBalCard = model;
 })();

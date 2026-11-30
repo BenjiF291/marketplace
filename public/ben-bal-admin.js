@@ -82,3 +82,75 @@
     finally { busy = submit.disabled = false; }
   };
 })();
+
+(() => {
+  const panel = document.getElementById('benBalAdminCatalogue');
+  const filter = panel.querySelector('select');
+  const status = panel.querySelector('[role="status"]');
+  const results = panel.querySelector('.ben-bal-admin-catalogue');
+  const { roles, positions, backgrounds, cardFace } = BenBalCard;
+  const tierOrder = Object.keys(backgrounds);
+  let groups;
+  let loading = false;
+
+  function heading(tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  }
+
+  function render() {
+    results.replaceChildren();
+    let count = 0;
+    for (const [tier, cards] of groups) {
+      if (filter.value && filter.value !== tier) continue;
+      count += cards.length;
+      const section = document.createElement('section');
+      section.append(heading('h3', tier + ' (' + cards.length + ')'));
+      for (const role of roles) {
+        const matches = cards.filter(card => card.benBal.naturalPosition === role);
+        if (!matches.length) continue;
+        const grid = document.createElement('div');
+        grid.className = 'ben-bal-cards';
+        for (const card of matches) {
+          const entry = document.createElement('article');
+          entry.className = 'ben-bal-entry';
+          entry.append(cardFace(card));
+          grid.append(entry);
+        }
+        section.append(heading('h4', positions[role] + ' (' + matches.length + ')'), grid);
+      }
+      results.append(section);
+    }
+    status.textContent = count ? count + (count === 1 ? ' card' : ' cards') : 'No playable Ben-Bal cards found.';
+  }
+
+  filter.addEventListener('change', render);
+  panel.addEventListener('toggle', async () => {
+    if (!panel.open || groups || loading) return;
+    loading = true;
+    status.textContent = 'Loading Ben-Bal cards…';
+    try {
+      const response = await fetch(API_URL + '/ben-bal/admin/catalogue', { headers: resourceHeaders() });
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error);
+      const byTier = new Map();
+      for (const card of data.cards) {
+        const tier = card.tier ?? 'Unassigned';
+        if (!byTier.has(tier)) byTier.set(tier, []);
+        byTier.get(tier).push(card);
+      }
+      const tiers = [...tierOrder.filter(tier => byTier.has(tier)),
+        ...[...byTier.keys()].filter(tier => !tierOrder.includes(tier)).sort()];
+      groups = new Map(tiers.map(tier => [tier, byTier.get(tier)]));
+      for (const tier of tiers) filter.add(new Option(tier === 'Lightling' ? 'Lightning' : tier, tier));
+      filter.value = tiers[0] ?? '';
+      filter.disabled = tiers.length === 0;
+      render();
+    } catch (error) {
+      status.textContent = (error.message || 'Could not load the catalogue.') + ' Close and reopen to retry.';
+    } finally {
+      loading = false;
+    }
+  });
+})();

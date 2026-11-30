@@ -2,7 +2,9 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { cards } = require('./data/card-statistics.json');
 const { readAllocations } = require('./ben-bal-allocations');
-const { naturalPosition, orderActionStats } = require('./public/ben-bal-card');
+const { actionStatKeys, naturalPosition, orderActionStats } = require('./public/ben-bal-card');
+const { applyVariant } = require('./card-upgrades');
+const { matchmakingTeam } = require('./ben-bal-rewards');
 const { slots, counters, playable, prepareCard, prepareTeam, resolve, createMatch } = require('./public/ben-bal-match-engine');
 const { createPolicy, generateTeam } = require('./public/ben-bal-robot');
 
@@ -30,6 +32,59 @@ function rng(seed) {
 }
 
 const power = team => team.reduce((sum, entry) => sum + entry.total, 0);
+
+test('Lightning and Ultra swap the action roles without changing the card or its total', () => {
+  const stats = [99, 87, 99, 93, 99, 81];
+  for (const tier of ['Lightning', 'Lightling', 'Ultra', 'Rare Lightning', 'Special Ultra',
+    'Bronze', 'Silver', 'Gold', 'Platinum', 'Mirror', 'Rare Gold']) {
+    const actual = { ...card(tier, stats), tier };
+    const original = structuredClone(actual);
+    const reversed = /Lightning|Lightling|Ultra/.test(tier);
+    const prepared = prepareCard(actual, 'gk', 'keeper');
+    assert.deepEqual(Object.values(prepared.values).map(pair => [pair.primary.base, pair.secondary.base]),
+      [[99, 87], [99, 93], [99, 81]].map(pair => reversed ? pair.reverse() : pair), tier);
+    assert.equal(prepared.total, 558);
+    assert.deepEqual(actual, original);
+  }
+  const incomplete = { ...card('incomplete', stats), tier: 'Ultra' };
+  incomplete.stats.ama = null;
+  assert.equal(actionStatKeys(incomplete, 'attack'), incomplete.benBal.attack);
+  assert.equal(actionStatKeys({ ...incomplete, benBal: null }, 'attack'), undefined);
+});
+
+test('mixed and same-tier rounds compare the interpreted primary, then the other stat', () => {
+  for (const [playerTier, robotTier] of [['Lightning', 'Lightling'], ['Ultra', 'Ultra'],
+    ['Lightning', 'Ultra'], ['Lightning', 'Platinum']]) {
+    const player = prepareCard({ ...card('player', [99, 84, 80, 70, 90, 72]), tier: playerTier }, 'gk', 'keeper');
+    const values = robotTier === 'Platinum' ? [80, 65, 70, 50, 84, 73] : [80, 65, 70, 50, 95, 84];
+    const robot = prepareCard({ ...card('robot', values), tier: robotTier }, 'gk', 'keeper');
+    const result = resolve(player, 'attack', robot, 'defence');
+    assert.deepEqual(result.comparisons, [{ stage: 'primary', player: 84, robot: 84 },
+      { stage: 'secondary', player: 99, robot: robotTier === 'Platinum' ? 73 : 95 }]);
+    assert.equal(result.winner, 'player');
+  }
+});
+
+test('Epic and Legendary bonuses are interpreted once, while robot lineups use original player stats', () => {
+  for (const [tier, level] of [['Lightling', 'epic'], ['Ultra', 'legendary']]) {
+    const original = { ...card(tier, [99, 84, 90, 73, 89, 72], 99), tier };
+    const variant = applyVariant(original, { baseCardId: original.id, variantId: tier + '~' + level,
+      level, baseStats: original.stats, baseOverall: original.overall,
+      effectiveStats: { ...original.stats, pow: 103, ama: 90 } });
+    const prepared = prepareCard(variant, 'gk', 'keeper');
+    assert.equal(prepared.values.attack.primary.effective, 90);
+    assert.equal(prepared.values.attack.secondary.effective, 103);
+    const [balanced] = matchmakingTeam([prepared]);
+    assert.deepEqual(balanced.values, prepareCard(original, 'gk', 'keeper').values);
+    assert.equal(balanced.card.overall, 99);
+
+    const pool = Array.from({ length: 12 }, (_, index) => ({ ...original, id: tier + index }));
+    const opponent = generateTeam(pool, 5500, rng(5));
+    const keeper = opponent.find(entry => entry.role === 'keeper');
+    assert.equal(keeper.values.attack.primary.effective, 84);
+    assert.equal(keeper.values.attack.secondary.effective, 99);
+  }
+});
 
 test('match rules use matching counters and stop at the first decisive effective comparison', () => {
   assert.deepEqual(counters, { attack: 'defence', defence: 'attack', dribble: 'dribble' });

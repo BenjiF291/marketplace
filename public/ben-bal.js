@@ -1,7 +1,7 @@
 window.BenBal = (() => {
   'use strict';
 
-  const { formation, backgrounds, cardValues, cardFace } = window.BenBalCard;
+  const { formation, backgrounds, actionStatKeys, cardValues, cardFace } = window.BenBalCard;
   const $ = name => document.getElementById('benBal' + name);
   const dialog = $('');
   const slotInfo = new Map(formation.flatMap(row => row.slots.map((slot, index) => [
@@ -80,7 +80,7 @@ window.BenBal = (() => {
   }
 
   function metric(card, key) {
-    return key === 'overall' ? card.overall : card.stats?.[card.benBal?.[key]?.primary];
+    return key === 'overall' ? card.overall : card.stats?.[actionStatKeys(card, key)?.primary];
   }
 
   function renderCollection(focusId) {

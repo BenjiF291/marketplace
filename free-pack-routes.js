@@ -16,14 +16,14 @@ module.exports=(app,db,authenticate)=>{
   const nextAt=require('./pack-timing').dailyNextAt(user.data(),config);
   const names=await catalog({ includeRandomCards: config.cards.some(card => card.options.some(option => option.kind === 'randomCardByTier')) }),personal=require('./unique-creature-rewards').cards(config.cards,names,user.data());
   const entries=entriesFrom(creatures),saved=user.data().freePackReceipt;const lastClaim=saved?{...saved,rewards:saved.rewards.map(reward=>{const rarity=rarityFor(reward.kind,reward.id,entries);return {...reward,...(rarity?{rarity}:{})};})}:null;
-  return {config:{...config,cards:personal},randomCardByTier:names.randomCardByTier,serverNow:now,nextAt,canClaim:config.enabled&&personal.length>0&&now>=nextAt,canEdit:user.data().isAdmin===true,lastClaim};
+  return {config:{...config,cards:personal},randomCardByTier:names.randomCardByTier,serverNow:now,nextAt,canClaim:config.enabled&&personal.length>0&&now>=nextAt,canEdit:user.data().isAdmin===true,lastClaim:lastClaim ? await app.locals?.glows?.decorate(lastClaim) ?? lastClaim : null};
  });
  route('get','/admin/free-pack',true,async()=>({config:(await configRef.get()).data()||rules.defaults(),catalog:await catalog()}));
  route('put','/admin/free-pack',true,async(id,body)=>{const config=rules.validate(body,await catalog());await configRef.set(config);return {config};});
  route('post','/free-pack/claim',false,async(id,body)=>{
   if(typeof body.requestId!=='string'||!/^[a-zA-Z0-9-]{8,80}$/.test(body.requestId))throw Error('Invalid claim request.');
   const baseNames=await catalog({ includeRandomCards: false });
-  return db.runTransaction(async tx=>{
+  const receipt = await db.runTransaction(async tx=>{
    const userRef=db.collection('users').doc(id),claimRef=db.collection('freePackClaims').doc(id+'_'+body.requestId),doc=await tx.get(userRef),setting=await tx.get(configRef),previousClaim=await tx.get(claimRef);
    if(!doc.exists)throw Error('User not found.');const user=doc.data();
    if(previousClaim.exists)return previousClaim.data();
@@ -55,6 +55,7 @@ module.exports=(app,db,authenticate)=>{
    tx.update(userRef,{...rules.apply(user,rewards),...require('./town-hall-progress').gameplay(user,'pack'),freePackLastClaimAt:now,freePackReceipt:receipt});
    return receipt;
   });
+  return await app.locals?.glows?.decorate(receipt) ?? receipt;
  });
 };
 

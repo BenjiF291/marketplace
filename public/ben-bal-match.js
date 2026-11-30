@@ -33,7 +33,7 @@ window.BenBalMatch = (() => {
   function cardVisual(entry) {
     const frame = node('div', 'ben-match-face-frame');
     const visual = node('span', 'ben-bal-slot-visual');
-    visual.append(cardFace(entry.card, entry.role));
+    visual.append(cardFace(entry.card, entry.role, entry.values));
     frame.append(visual);
     return frame;
   }
