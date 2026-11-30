@@ -292,7 +292,7 @@ test('server round validation and atomic daily rewards handle retries, failures 
   db.records.delete('benBalDifficulty/alice/leagues/Bronze');
   const decorated = db.records.get('benBalMatches/' + upgradedSetup.id).player.find(entry => entry.slot === 'att1').card;
   assert.deepEqual(decorated.stats, upgraded.effectiveStats);
-  assert.ok(decorated.overall > base.overall);
+  assert.equal(decorated.overall, base.overall);
   assert.equal(decorated.upgrade.baseOverall, base.overall);
   const restored = upgrades.baseCard(decorated);
   assert.deepEqual(restored.stats, base.stats);

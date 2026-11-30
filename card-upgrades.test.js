@@ -71,7 +71,7 @@ test('the existing Pack Builder accepts all three upgrade reward kinds with conf
   assert.equal(require('./public/reward-card-art').describe(rewards[3]).name, '50% Card XP Potion');
 });
 
-test('stat points stack, increase current Overall and preserve base strength and action allocations', async () => {
+test('stat points stack and preserve original Overall, base strength and action allocations', async () => {
   const base = await createBenBalReader(__dirname, createCardReader(__dirname))('Bronze_emma.png');
   const epic = catalog.get('epic:bronze');
   const legendary = catalog.get('legendary:bronze');
@@ -85,7 +85,11 @@ test('stat points stack, increase current Overall and preserve base strength and
   assert.equal(last.points, 20);
   assert.notEqual(first.variantId, last.variantId);
   const result = rules.applyVariant(base, last);
-  assert.ok(result.overall > first.currentOverall);
+  assert.equal(first.currentOverall, base.overall);
+  assert.equal(result.overall, base.overall);
+  assert.equal(rules.applyVariant(base, { ...last, currentOverall: base.overall + 30 }).overall, base.overall);
+  assert.equal(rules.applyVariant(base, { ...last, baseOverall: undefined, currentOverall: base.overall + 30 }).overall, base.overall);
+  assert.equal(rules.originalOverall({ currentOverall: 99 }, undefined), null);
   assert.equal(last.baseOverall, base.overall);
   assert.deepEqual(rules.baseCard(result).stats, base.stats);
   assert.equal(rules.baseCard(result).overall, base.overall);
@@ -94,8 +98,10 @@ test('stat points stack, increase current Overall and preserve base strength and
   assert.equal(Object.values(last.bonuses).reduce((sum, points) => sum + points, 0), 20);
   assert.ok(last.points > first.points);
   const league = require('./ben-bal-leagues');
+  assert.equal(league.eligibility({ ...result, tier: 'Mirror' }, 'Bronze',
+    { range: { min: 0, max: base.overall } }), '');
   assert.match(league.eligibility({ ...result, tier: 'Mirror' }, 'Bronze',
-    { range: { min: 0, max: base.overall } }), /Overall must be/);
+    { range: { min: 0, max: base.overall - 1 } }), /Overall must be/);
   const { prepareCard, resolve } = require('./public/ben-bal-match-engine');
   const attacker = prepareCard(result, 'att1', 'keeper');
   const defender = prepareCard(base, 'def1', 'keeper');
@@ -104,7 +110,7 @@ test('stat points stack, increase current Overall and preserve base strength and
   assert.equal(matched.card.overall, base.overall);
   assert.equal(resolve(attacker, 'attack', defender, 'defence').player.total, attacker.total);
   assert.ok(attacker.total > defender.total);
-  assert.equal(rules.eligible({ ...base, tier: 'Rare Bronze' }, null, epic), 'The token targets a different card tier.');
+  assert.equal(rules.eligible({ ...base, tier: 'Rare Bronze' }, null, epic), '');
 });
 
 test('pack grants, craft receipts and card transformation are atomic on the local routes', async t => {
@@ -142,13 +148,17 @@ test('pack grants, craft receipts and card transformation are atomic on the loca
   });
   assert.notEqual((await admin('grant', 'card-xp:50', 'deny-0001', false)).status, 200);
   const use = (token, requestId) => post('/potion', { token, itemId: 'owned1', requestId });
+  let effectiveness = 0;
   for (const level of [50, 75, 100]) {
     const token = 'card-xp:' + level;
     assert.equal((await admin('grant', token, 'grant-' + level)).status, 200);
     const response = await use(token, 'potion-' + level);
     assert.equal(response.status, 200);
-    assert.equal((await response.json()).effectiveness, level);
-    assert.equal((await use(token, 'potion-' + level)).status, 200);
+    const receipt = await response.json();
+    assert.equal(receipt.previousEffectiveness, effectiveness);
+    assert.equal(receipt.effectiveness, level);
+    assert.deepEqual(await (await use(token, 'potion-' + level)).json(), receipt);
+    effectiveness = level;
     assert.equal((await use(token, 'noeffect-' + level)).status, 400);
   }
   assert.equal((await admin('set', 'card-xp:75', 'set-test75')).status, 200);
@@ -163,6 +173,10 @@ test('pack grants, craft receipts and card transformation are atomic on the loca
   assert.equal((await apply('legendary:bronze', 'apply-1234')).status, 400);
   const epic = await (await apply('epic:bronze', 'apply-5678')).json();
   assert.equal(epic.upgrade.level, 'epic');
+  assert.equal(epic.evolution.before.level, 'normal');
+  assert.deepEqual(epic.evolution.before.stats, epic.upgrade.baseStats);
+  assert.deepEqual(epic.evolution.after.stats, epic.upgrade.effectiveStats);
+  assert.ok(epic.evolution.after.benBal?.attack);
   assert.equal(epic.upgrade.preparation, 75);
   assert.equal(db.records.get('cardEffectiveness/owned1').value, 0);
   assert.equal(db.records.get('items/owned2').upgrade, undefined);
@@ -171,11 +185,15 @@ test('pack grants, craft receipts and card transformation are atomic on the loca
   assert.deepEqual(await (await apply('epic:bronze', 'apply-5678')).json(), epic);
   const legendary = await (await apply('legendary:bronze', 'apply-9999')).json();
   assert.equal(legendary.upgrade.level, 'legendary');
+  assert.deepEqual(legendary.evolution.before, epic.evolution.after);
+  assert.deepEqual(legendary.evolution.after.stats, legendary.upgrade.effectiveStats);
+  assert.equal(legendary.evolution.after.overall, legendary.upgrade.currentOverall);
   assert.deepEqual(legendary.upgrade.baseStats, epic.upgrade.baseStats);
   assert.deepEqual(legendary.upgrade.bonusesByLevel, {
     epic: epic.upgrade.bonuses, legendary: legendary.upgrade.bonuses
   });
-  assert.ok(legendary.upgrade.currentOverall > epic.upgrade.currentOverall);
+  assert.equal(epic.upgrade.currentOverall, epic.evolution.before.overall);
+  assert.equal(legendary.upgrade.currentOverall, epic.evolution.before.overall);
   assert.deepEqual(wallet(), {});
   const reload = await (await fetch(url, { headers })).json();
   assert.deepEqual(reload.counts, {});
@@ -207,4 +225,45 @@ test('pack grants, craft receipts and card transformation are atomic on the loca
   const ineligible = await apply('legendary:gold', 'apply-0000', 'owned2');
   assert.match((await ineligible.json()).error, /different card tier/);
   assert.deepEqual(wallet(), { 'legendary:gold': 1 });
+
+  const rareTiers = ['Bronze', 'Silver', 'Gold'];
+  for (const [index, tier] of rareTiers.entries()) {
+    const key = tier.toLowerCase();
+    const rare = catalogue.find(entry => entry.tier === 'Rare ' + tier);
+    const itemId = 'rare-' + key;
+    db.records.set('items/' + itemId, { ...card, imageUrl: rare.imageUrl });
+    db.records.set('cardEffectiveness/' + itemId, { ownerId: 'alice', value: 75 });
+    const source = await createCardReader(__dirname)(rare.filename);
+    const epicToken = 'epic:' + key, legendaryToken = 'legendary:' + key;
+    assert.equal(rules.eligible({ ...source, tier }, null, catalog.get(epicToken)), '');
+    assert.equal(rules.eligible({ ...source, tier }, { level: 'epic' }, catalog.get(legendaryToken)), '');
+    await db.runTransaction(tx => rules.grant(tx, db, 'alice', [epicToken, legendaryToken]
+      .map(id => ({ kind: 'upgradeToken', id, amount: 1 }))));
+    const wrongToken = 'epic:' + rareTiers[(index + 1) % rareTiers.length].toLowerCase();
+    assert.ok((await candidates(epicToken)).some(entry => entry.itemId === itemId));
+    assert.ok(!(await candidates(wrongToken)).some(entry => entry.itemId === itemId));
+    assert.equal((await apply(wrongToken, 'wrong-' + itemId, itemId)).status, 400);
+    assert.equal(wallet()[epicToken], 1);
+    for (const [token, before, after] of [[epicToken, 'normal', 'epic'], [legendaryToken, 'epic', 'legendary']]) {
+      assert.ok((await candidates(token)).some(entry => entry.itemId === itemId));
+      const count = wallet()[token];
+      const requestId = after + '-' + itemId;
+      const response = await apply(token, requestId, itemId);
+      assert.equal(response.status, 200);
+      const receipt = await response.json();
+      assert.equal(receipt.evolution.tier, source.tier);
+      assert.equal(receipt.evolution.before.level, before);
+      assert.equal(receipt.evolution.after.level, after);
+      assert.equal(receipt.evolution.before.overall, source.overall);
+      assert.equal(receipt.evolution.after.overall, source.overall);
+      assert.equal(db.records.get('items/' + itemId).upgrade.currentOverall, source.overall);
+      assert.equal(receipt.upgrade.preparation, before === 'normal' ? 75 : 0);
+      assert.deepEqual(receipt.evolution.after.stats, receipt.upgrade.effectiveStats);
+      assert.equal(receipt.upgrade.baseCardId, source.id);
+      assert.deepEqual(receipt.upgrade.baseStats, source.stats);
+      assert.equal(db.records.get('items/' + itemId).imageUrl, rare.imageUrl);
+      assert.deepEqual(await (await apply(token, requestId, itemId)).json(), receipt);
+      assert.equal(wallet()[token] || 0, count - 1);
+    }
+  }
 });

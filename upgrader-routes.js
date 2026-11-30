@@ -1,9 +1,11 @@
 const upgrades = require('./card-upgrades');
 const catalog = require('./public/upgrader-catalog');
 const { createCardReader, cardId, imageFilenames } = require('./card-data');
+const { createBenBalReader } = require('./ben-bal-allocations');
 
 module.exports = function (app, db, authenticate, project) {
   const read = createCardReader(project);
+  const withBenBal = createBenBalReader(project, (_identifier, baseCard) => baseCard);
   function route(method, path, handler) {
     app[method](path, async (req, res) => {
       res.set('Cache-Control', 'no-store');
@@ -57,7 +59,7 @@ module.exports = function (app, db, authenticate, project) {
     return { itemId: doc.id, name: card?.name ?? item.name ?? name,
       imageUrl: '/images/' + encodeURIComponent(name),
       level: upgrade?.level ?? 'normal', upgrade,
-      tier: card?.tier ?? null, overall: upgrade?.currentOverall ?? card?.overall ?? null,
+      tier: card?.tier ?? null, overall: upgrades.originalOverall(upgrade, card?.overall),
       effectiveness: upgrades.effectiveness(preparation, owner) };
   }
 
@@ -179,7 +181,7 @@ module.exports = function (app, db, authenticate, project) {
       if (current >= potion.target) throw Error('This potion would have no effect.');
       upgrades.moveQuantity(counts, potion.id, -1);
       tx.set(ref, { ownerId: owner, value: potion.target });
-      return { effectiveness: potion.target, counts };
+      return { previousEffectiveness: current, effectiveness: potion.target, counts };
     });
   });
 
@@ -221,6 +223,7 @@ module.exports = function (app, db, authenticate, project) {
       const base = previous ? { ...card, stats: previous.baseStats } : card;
       const error = upgradeError(card, previous, token, owned, owner, name);
       if (error) throw Error(error);
+      const displayCard = await withBenBal(name, card).catch(() => card);
       upgrades.moveQuantity(counts, token.id, -1);
       const upgrade = { ...upgrades.roll(base, token, undefined, previous,
         upgrades.effectiveness(preparation.data(), owner)), createdAt: Date.now() };
@@ -229,7 +232,19 @@ module.exports = function (app, db, authenticate, project) {
       tx.update(itemRef, { upgrade });
       app.locals?.events?.record(tx, owner, 'upgrade:' + body.requestId, ['UPGRADE_CARD_TO_' + token.level.toUpperCase()],
         { tier: token.tier });
-      return { upgrade, card: { name: card.name, imageUrl: card.imageUrl, overall: upgrade.currentOverall }, counts };
+      const state = variant => ({
+        stats: variant.stats, overall: variant.overall, benBal: variant.benBal ?? null,
+        level: variant.upgrade?.level ?? 'normal'
+      });
+      return {
+        upgrade, card: { name: card.name, imageUrl: card.imageUrl, overall: upgrade.currentOverall },
+        evolution: previous && !previous.effectiveStats ? null : {
+          tier: card.tier, collectible: card.collectible ?? null,
+          before: state(previous ? upgrades.applyVariant(displayCard, previous) : displayCard),
+          after: state(upgrades.applyVariant(displayCard, upgrade))
+        },
+        counts
+      };
     });
   });
 };

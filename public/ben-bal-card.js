@@ -73,12 +73,12 @@
     return stamp;
   }
 
-  function upgradedOverall(baseOverall, baseStats, effectiveStats) {
-    const gain = statKeys.reduce((sum, key) => sum + effectiveStats[key] - baseStats[key], 0);
-    return baseOverall + Math.max(0, Math.ceil(gain / statKeys.length));
+  function originalOverall(upgrade, catalogueOverall) {
+    if (Number.isFinite(upgrade?.baseOverall)) return upgrade.baseOverall;
+    return Number.isFinite(catalogueOverall) ? catalogueOverall : null;
   }
 
-  function collectibleFace(image, upgrade, card) {
+  function collectibleFace(image, upgrade, card, onReady) {
     if (!upgrade) return image;
     const face = element('span', 'collectible-upgrade');
     face.dataset.upgrade = upgrade.level;
@@ -92,22 +92,36 @@
     };
     image.addEventListener('load', fit);
     fit();
-    face.append(image, upgradeStamp(upgrade.level));
+    face.append(image);
+    if (upgrade.level === 'epic' || upgrade.level === 'legendary') face.append(upgradeStamp(upgrade.level));
     if (!upgrade.effectiveStats || !statKeys.every(key => Number.isFinite(upgrade.effectiveStats[key]))) return face;
     // Reviewed legacy images can lack the source layers needed by Card Creator.
-    const legacy = () => {
+    const legacy = async () => {
       if (!face.contains(image)) return;
-      const current = upgrade.currentOverall ?? (Number.isFinite(upgrade.baseOverall ?? card?.overall) && upgrade.baseStats
-        ? upgradedOverall(upgrade.baseOverall ?? card.overall, upgrade.baseStats, upgrade.effectiveStats) : null);
-      if (Number.isFinite(current)) face.append(element('strong', 'collectible-current-overall', current));
+      let current = originalOverall(upgrade, card?.overall);
+      const id = current === null ? window.CardData?.identifierFromImage(image.src) : null;
+      if (id) {
+        const source = await window.CardData.getCardData(id).catch(() => null);
+        current = originalOverall(upgrade, source?.overall);
+      }
+      if (!face.contains(image)) return;
+      const rating = element('strong', 'collectible-current-overall', current);
+      if (Number.isFinite(current)) face.append(rating);
       const stats = element('span', 'collectible-current-stats');
+      const readings = new Map();
       for (const key of statKeys) {
         const stat = element('span', 'collectible-current-stat');
         stat.dataset.stat = key;
-        stat.append(element('span', '', key.toUpperCase()), element('strong', '', upgrade.effectiveStats[key]));
+        const value = element('strong', '', upgrade.effectiveStats[key]);
+        readings.set(key, value);
+        stat.append(element('span', '', key.toUpperCase()), value);
         stats.append(stat);
       }
       face.append(stats);
+      onReady?.((values, overall) => {
+        rating.textContent = overall;
+        readings.forEach((value, key) => { value.textContent = values[key]; });
+      });
     };
     const render = window.CollectibleCardRenderer?.render;
     if (!render) legacy();
@@ -119,6 +133,10 @@
       image.dataset.collectibleDescription = result.accessible;
       image.setAttribute('aria-label', (image.getAttribute('role') === 'button' ? 'Enlarge ' : '') + result.accessible);
       face.dataset.rendered = 'collectible';
+      onReady?.((values, overall) => {
+        result.update(values, overall);
+        image.setAttribute('aria-label', result.accessible);
+      });
     }).catch(legacy);
     return face;
   }
@@ -167,6 +185,7 @@
       for (const slot of rows) {
         const { key, base, effective } = values[slot];
         const line = element('div', 'ben-bal-' + slot);
+        line.dataset.stat = key;
         if (data.penalty) line.append(element('del', '', base));
         line.append(element('strong', '', effective), element('span', '', key.toUpperCase()));
         block.append(line);
@@ -177,7 +196,7 @@
     return face;
   }
 
-  const model = { roles, statKeys, positions, formation, backgrounds, naturalPosition, orderActionStats, actionStatKeys, cardValues, cardFace, collectibleFace, upgradeStamp, upgradedOverall };
+  const model = { roles, statKeys, positions, formation, backgrounds, naturalPosition, orderActionStats, actionStatKeys, cardValues, cardFace, collectibleFace, upgradeStamp, originalOverall };
   if (typeof module !== 'undefined' && module.exports) module.exports = model;
   else window.BenBalCard = model;
 })();

@@ -288,9 +288,8 @@
       if (!preview.open || request.signal.aborted || !card) return;
       if (image.upgrade) {
         card.stats = image.upgrade.effectiveStats;
-        const baseOverall = image.upgrade.baseOverall ?? card.overall;
-        card.overall = image.upgrade.currentOverall ??
-          window.BenBalCard.upgradedOverall(baseOverall, image.upgrade.baseStats, card.stats);
+        const baseOverall = window.BenBalCard.originalOverall(image.upgrade, card.overall);
+        card.overall = baseOverall;
         card.upgrade = { ...image.upgrade, baseOverall, currentOverall: card.overall };
         front.replaceChildren(window.BenBalCard.collectibleFace(artwork, card.upgrade, card));
         inspectUpgrade.onclick = () => window.UpgraderWorkshop?.inspect(image.alt, card.upgrade);

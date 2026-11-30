@@ -111,7 +111,20 @@ body[data-village-building="archive"] #upgraderInventory { display: none; }
 .upgrader-tile .upgrader-art { max-width: 148px; }
 .upgrader-workshop .favourite-card-slot h3 { margin: 0; }
 .upgrader-workshop .favourite-card-slot img { max-height: 165px; }
-.upgrader-workshop .favourite-card-slot progress { width: 100%; accent-color: #d9a85e; }
+.favourite-effectiveness {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #d9a85e33;
+}
+.favourite-effectiveness > span {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  background: #d9a85e;
+}
 .favourite-card-level { text-transform: capitalize; }
 .favourite-picker-dialog[open] {
   display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;overflow:hidden;
@@ -323,3 +336,44 @@ img[data-upgrade="epic"], img[data-upgrade="legendary"] {
   to { transform: perspective(600px) rotateY(0); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .upgrader-reveal { animation: none; } }
+.potion-infusion {
+  position: relative;
+  width: min(100%, 28rem);
+  margin-block: 12px;
+  padding-top: 1.5em;
+}
+.potion-infusion > p { margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+.potion-infusion-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #d9a85e33;
+}
+.potion-infusion-fill {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  background: #75cf85;
+}
+.potion-infusion.is-infusing .potion-infusion-fill {
+  background: linear-gradient(90deg, #499b68, #78d58b 97%, #d2ffce);
+}
+.potion-infusion.is-infusing .potion-infusion-track { box-shadow: 0 0 10px #68dc8170; }
+.potion-infusion-gain {
+  position: absolute;
+  top: 0;
+  color: #a4f3a5;
+  font-weight: 700;
+}
+@keyframes potion-infusion-gain {
+  0% { opacity: 0; transform: translateY(3px); }
+  20%, 75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.potion-infusion.is-infusing .potion-infusion-gain {
+  animation: potion-infusion-gain 1750ms ease-out both;
+}
+.potion-infusion:not(.is-infusing) .potion-infusion-gain { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .potion-infusion:not(.is-infusing) .potion-infusion-gain { opacity: 1; }
+}

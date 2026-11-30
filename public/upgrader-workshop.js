@@ -259,7 +259,7 @@
       content.append(itemArt(token.id, true));
       if (isUpgrade && !cards.length) {
         content.append(node('p', 'No eligible cards for this upgrader.'),
-          node('p', 'Requires ' + (token.level === 'epic' ? 'a Normal' : 'an Epic') + ' ' + token.tier + ' card.'));
+          node('p', 'Requires ' + (token.level === 'epic' ? 'a Normal' : 'an Epic') + ' card from ' + token.targetTiers.join(' or ') + '.'));
         status.textContent = '';
         return;
       }
@@ -315,20 +315,81 @@
         base + ' → ' + value + ' (+' + (value - base) + ' points)'));
     }
     const power = Object.values(upgrade.effectiveStats).reduce((total, value) => total + value, 0);
-    const current = upgrade.currentOverall ?? overall;
-    const heading = node('p', 'Card Power ' + power + (Number.isFinite(current) ? ' · Overall ' + current : '') +
-      (Number.isFinite(upgrade.baseOverall) ? ' · Base Overall ' + upgrade.baseOverall : ''));
+    const rating = window.BenBalCard.originalOverall(upgrade, overall);
+    const heading = node('p', 'Card Power ' + power + (Number.isFinite(rating)
+      ? ' · Overall ' + rating : ' · Original Overall unavailable'));
     return [heading, stats];
   }
   function confirmPotion(potion, card) {
     const { content, status } = shell('Use Card XP Potion?');
     const requestId = crypto.randomUUID();
+    const image = node('img');
+    image.src = card.imageUrl;
+    image.alt = card.name;
+    const preview = window.BenBalCard.collectibleFace(image, card.upgrade);
+    preview.classList.add('upgrader-preview');
+    const meter = node('div', '', 'potion-infusion');
+    const gain = node('span', '', 'potion-infusion-gain');
+    const label = node('p');
+    const track = node('div', '', 'potion-infusion-track');
+    const fill = node('span', '', 'potion-infusion-fill');
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', 'Upgrade Effectiveness');
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', '100');
+    track.append(fill);
+    meter.append(gain, label, track);
+    function show(value) {
+      const percent = Math.round(value);
+      fill.style.scale = `${value / 100} 1`;
+      label.textContent = `Upgrade Effectiveness ${percent}%`;
+      track.setAttribute('aria-valuenow', String(percent));
+    }
+    show(card.effectiveness);
+    let frame, finishInfusion;
+    const back = button('Cancel', () => {
+      if (busy) return;
+      finishInfusion?.();
+      chooseCard(potion);
+    });
     const control = button('Confirm Potion', () => commit('/potion', { requestId, token: potion.id, itemId: card.itemId },
       control, status, result => {
-        shell(card.name).content.append(node('p', 'Upgrade Effectiveness is now ' + result.effectiveness + '%.'));
+        const before = result.previousEffectiveness ?? card.effectiveness;
+        const after = result.effectiveness;
+        const amount = after - before;
+        back.textContent = 'Back to cards';
+        dialog.querySelector('header button').disabled = false;
+        control.remove();
+        gain.textContent = `+${amount} percentage ${amount === 1 ? 'point' : 'points'}`;
+        show(before);
+        const stop = () => {
+          cancelAnimationFrame(frame);
+          dialog.removeEventListener('close', stop);
+          finishInfusion = null;
+        };
+        finishInfusion = () => {
+          stop();
+          meter.classList.remove('is-infusing');
+          show(after);
+          status.textContent = `Upgrade Effectiveness is now ${after}%.`;
+        };
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || amount <= 0) {
+          finishInfusion();
+          return;
+        }
+        meter.classList.add('is-infusing');
+        dialog.addEventListener('close', stop, { once: true });
+        const start = performance.now();
+        const tick = now => {
+          if (!meter.isConnected || !dialog.open) { stop(); return; }
+          const progress = Math.max(0, Math.min(1, (now - start) / 1750));
+          if (progress === 1) { finishInfusion(); return; }
+          show(before + amount * (1 - (1 - progress) ** 2));
+          frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
       }), 'btn btn-primary');
-    content.append(node('h3', card.name), node('p', 'Upgrade Effectiveness ' + card.effectiveness + '% → ' + potion.target + '%'),
-      button('Cancel', () => { if (!busy) chooseCard(potion); }), control);
+    content.append(preview, node('h3', card.name), meter, node('p', `Potion target: ${potion.target}%`), back, control);
   }
   function confirmUpgrade(token, card) {
     const { content, status } = shell('Upgrade card?');
@@ -342,11 +403,14 @@
     const confirm = button('Confirm Upgrade', () => commit('/apply', {
       token: token.id, itemId: card.itemId, requestId
     }, confirm, status, result => {
+      if (window.CardEvolution?.play(result, openWorkshop)) {
+        loadInventory();
+        return;
+      }
       const reveal = shell(card.name + ' — ' + (token.level === 'epic' ? 'Epic' : 'Legendary'));
-      const face = window.BenBalCard.collectibleFace(image, { ...result.upgrade, level: token.level,
-        currentOverall: result.upgrade.currentOverall ?? result.card.overall });
+      const face = window.BenBalCard.collectibleFace(image, result.upgrade);
       face.classList.add('upgrader-preview', 'upgrader-reveal');
-      reveal.content.append(face, ...statBreakdown(result.upgrade, result.card.overall),
+      reveal.content.append(face, ...statBreakdown(result.upgrade),
         node('p', 'Upgrade Effectiveness reset to 0%.'));
       loadInventory();
     }), 'btn btn-primary');
@@ -412,6 +476,24 @@
     admin?.append(tile);
   }
   inventory.append(button('Upgrader Workshop', openWorkshop, 'btn btn-primary'));
+  let favouriteEffectiveness = new Map();
+  function favouriteProgress(card) {
+    const progress = node('span', '', 'favourite-effectiveness');
+    const fill = node('span');
+    const value = card.effectiveness;
+    progress.setAttribute('role', 'progressbar');
+    progress.setAttribute('aria-label', 'Upgrade Effectiveness');
+    progress.setAttribute('aria-valuemin', '0');
+    progress.setAttribute('aria-valuemax', '100');
+    progress.setAttribute('aria-valuenow', String(value));
+    fill.style.scale = String(value / 100) + ' 1';
+    progress.append(fill);
+    const previous = favouriteEffectiveness.get(card.itemId);
+    if (previous !== undefined && previous !== value && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      fill.animate([{ scale: `${previous / 100} 1` }, { scale: `${value / 100} 1` }], { duration: 500, easing: 'ease-out' });
+    }
+    return progress;
+  }
   async function openFavourites() {
     const { content, status } = shell('Favourite Cards');
     status.textContent = 'Loading favourite cards…';
@@ -425,10 +507,7 @@
           const image = node('img');
           image.src = card.imageUrl;
           image.alt = '';
-          const progress = node('progress');
-          progress.max = 100;
-          progress.value = card.effectiveness;
-          progress.setAttribute('aria-label', 'Upgrade Effectiveness');
+          const progress = favouriteProgress(card);
           tile.append(window.BenBalCard.collectibleFace(image, card.upgrade), node('strong', card.name), node('span', card.level, 'favourite-card-level'),
             node('span', 'Upgrade Effectiveness ' + card.effectiveness + '%'), progress,
             node('span', 'Next upgrade: +' + UpgraderCatalog.points(card.effectiveness) + ' total stat points'));
@@ -440,6 +519,7 @@
         }
         list.append(tile);
       }
+      favouriteEffectiveness = new Map(slots.filter(card => card && !card.unavailable).map(card => [card.itemId, card.effectiveness]));
       content.append(node('p', 'Favourites earn Upgrade Effectiveness in completed Ben-Bal matches, even when they aren’t in your lineup.'), list);
       status.textContent = '';
     } catch (error) { status.textContent = error.message; }

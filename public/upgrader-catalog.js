@@ -1,12 +1,14 @@
 (() => {
   const tiers = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Lightning', 'Ultra'];
+  const tiersWithRareCards = new Set(['Bronze', 'Silver', 'Gold']);
   const tierKey = tier => String(tier ?? '').toLowerCase().replace(/^lightling$/, 'lightning');
   const id = (kind, tier) => kind + ':' + tierKey(tier);
   const definitions = tiers.flatMap(tier => [
     { kind: 'upgradeShard', id: id('shard', tier), tier, name: tier + ' Upgrade Shard', icon: '◈', description: 'Combine with a core and shards from distinct tiers.' },
     { kind: 'upgradeCore', id: id('core', tier), tier, name: tier + ' Upgrader Core', icon: '⬢', description: 'Determines the crafted token’s target tier.' },
     ...['epic', 'legendary'].map(level => ({
-      kind: 'upgradeToken', id: id(level, tier), tier, level, targetTiers: [tier],
+      kind: 'upgradeToken', id: id(level, tier), tier, level,
+      targetTiers: tiersWithRareCards.has(tier) ? [tier, 'Rare ' + tier] : [tier],
       name: level[0].toUpperCase() + level.slice(1) + ' ' + tier + ' Upgrader',
       icon: level === 'epic' ? '✦' : '✺', description: level === 'epic' ? 'Upgrades a Normal card.' : 'Replaces the rolls on an Epic card.'
     }))

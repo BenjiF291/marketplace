@@ -93,38 +93,44 @@ async function render(image, upgrade, suppliedCard) {
   ctx.setTransform(canvas.width / template.width, 0, 0, canvas.height / template.height, 0, 0);
   ctx.imageSmoothingQuality = 'high';
   const { left = 0, top = 0, right = 0, bottom = 0 } = template.backgroundCrop || {};
-  ctx.save();
-  if (template.flipBackground) {
-    ctx.translate(template.width, 0);
-    ctx.scale(-1, 1);
-  }
-  ctx.drawImage(background, left * background.naturalWidth, top * background.naturalHeight,
-    (1 - left - right) * background.naturalWidth, (1 - top - bottom) * background.naturalHeight,
-    0, 0, template.width, template.height);
-  ctx.restore();
-
+  const drawBackground = () => {
+    ctx.save();
+    if (template.flipBackground) {
+      ctx.translate(template.width, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(background, left * background.naturalWidth, top * background.naturalHeight,
+      (1 - left - right) * background.naturalWidth, (1 - top - bottom) * background.naturalHeight,
+      0, 0, template.width, template.height);
+    ctx.restore();
+  };
   const stats = upgrade.effectiveStats;
-  const overall = upgrade.currentOverall ?? window.BenBalCard.upgradedOverall(
-    upgrade.baseOverall ?? card.overall, upgrade.baseStats ?? card.stats, stats);
-  drawText(ctx, card.name, template.name);
-  drawText(ctx, String(overall), template.rating);
-  const layout = template.stats;
-  if (layout.rows) {
-    layout.rows.forEach((row, index) => drawText(ctx, row.replace(/\{(\w+)\}/g, (_, key) => stats[key]), {
-      ...layout, baseline: layout.baseline + index * layout.lineHeight
-    }));
-  } else {
-    window.BenBalCard.statKeys.forEach((key, index) => {
-      const label = key[0].toUpperCase() + key.slice(1);
-      drawText(ctx, label + ': ' + stats[key], { ...layout, x: index % 2 ? layout.right : layout.left,
-        baseline: layout.baseline + Math.floor(index / 2) * layout.lineHeight });
-    });
+  const overall = window.BenBalCard.originalOverall(upgrade, card.overall);
+  let accessible;
+  function update(stats, overall) {
+    ctx.clearRect(0, 0, template.width, template.height);
+    drawBackground();
+    drawText(ctx, card.name, template.name);
+    drawText(ctx, Number.isFinite(overall) ? String(overall) : '—', template.rating);
+    const layout = template.stats;
+    if (layout.rows) {
+      layout.rows.forEach((row, index) => drawText(ctx, row.replace(/\{(\w+)\}/g, (_, key) => stats[key]), {
+        ...layout, baseline: layout.baseline + index * layout.lineHeight
+      }));
+    } else {
+      window.BenBalCard.statKeys.forEach((key, index) => {
+        const label = key[0].toUpperCase() + key.slice(1);
+        drawText(ctx, label + ': ' + stats[key], { ...layout, x: index % 2 ? layout.right : layout.left,
+          baseline: layout.baseline + Math.floor(index / 2) * layout.lineHeight });
+      });
+    }
+    accessible = [
+      image.alt || card.name, Number.isFinite(overall) ? 'Overall ' + overall : 'Original Overall unavailable',
+      ...window.BenBalCard.statKeys.map(key => key.toUpperCase() + ' ' + stats[key])
+    ].join(', ');
   }
-  const accessible = [
-    image.alt || card.name, 'Overall ' + overall,
-    ...window.BenBalCard.statKeys.map(key => key.toUpperCase() + ' ' + stats[key])
-  ].join(', ');
-  return { canvas, accessible };
+  update(stats, overall);
+  return { canvas, update, get accessible() { return accessible; } };
 }
 
 window.CollectibleCardRenderer = { render };

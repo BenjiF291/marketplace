@@ -1,6 +1,6 @@
 const { randomInt } = require('node:crypto');
 const catalog = require('./public/upgrader-catalog');
-const { statKeys, orderActionStats, naturalPosition, upgradedOverall } = require('./public/ben-bal-card');
+const { statKeys, orderActionStats, naturalPosition, originalOverall } = require('./public/ben-bal-card');
 
 const wallet = (db, owner) => db.collection('upgradeWallets').doc(owner);
 const variant = (db, item) => db.collection('cardUpgrades').doc(item);
@@ -100,7 +100,7 @@ function eligible(card, previous, token) {
 
 function roll(card, token, random = randomInt, previous, preparation = 0) {
   const baseStats = { ...(previous?.baseStats ?? card.stats) };
-  const baseOverall = previous?.baseOverall ?? card.overall;
+  const baseOverall = originalOverall(previous, card.overall);
   const effectiveStats = { ...(previous?.effectiveStats ?? baseStats) };
   const points = catalog.points(preparation);
   const bonuses = Object.fromEntries(statKeys.map(key => [key, 0]));
@@ -116,18 +116,16 @@ function roll(card, token, random = randomInt, previous, preparation = 0) {
   }
   return { baseCardId: card.id, variantId: variantId(card.id, token.level), level: token.level,
     baseStats, baseOverall, bonuses, bonusesByLevel, effectiveStats, points, preparation,
-    currentOverall: Math.max(upgradedOverall(baseOverall, baseStats, effectiveStats),
-      (previous?.currentOverall ?? (previous ? upgradedOverall(baseOverall, baseStats, previous.effectiveStats) : baseOverall)) + 1) };
+    currentOverall: baseOverall };
 }
 
 function applyVariant(card, upgrade) {
   if (!card || !upgrade || upgrade.baseCardId !== card.id) return card;
   const stats = upgrade.effectiveStats;
-  const baseOverall = upgrade.baseOverall ?? card.overall;
-  const currentOverall = upgrade.currentOverall ?? upgradedOverall(baseOverall, upgrade.baseStats, stats);
+  const baseOverall = originalOverall(upgrade, card.overall);
   const pairs = card.benBal && orderActionStats(stats, card.benBal);
   return { ...card, id: upgrade.variantId, name: card.name + ' — ' + (upgrade.level === 'epic' ? 'Epic' : 'Legendary'),
-    stats, upgrade: { ...upgrade, baseOverall, currentOverall }, overall: currentOverall,
+    stats, upgrade: { ...upgrade, baseOverall, currentOverall: baseOverall }, overall: baseOverall,
     benBal: pairs ? { ...pairs, naturalPosition: naturalPosition(stats, pairs) } : null };
 }
 
@@ -144,5 +142,5 @@ function duplicate(snapshot, baseCardId, level) {
 }
 
 module.exports = { wallet, variant, variants, variantId, inventoryKey, kinds, recipe, moveQuantity, grant,
-  eligible, roll, applyVariant, upgradedOverall, baseCard, progress, effectiveness, duplicate, requiresPackProof, packProof, markPack,
+  eligible, roll, applyVariant, originalOverall, baseCard, progress, effectiveness, duplicate, requiresPackProof, packProof, markPack,
   favouriteCount, favourites, favouriteSlots, favouriteProgress, ownedCardFilename, progressForOwner };
