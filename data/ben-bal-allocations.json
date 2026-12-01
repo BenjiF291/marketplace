@@ -2,6 +2,21 @@
   "schemaVersion": 1,
   "allocations": [
     {
+      "cardId": "001007db4bf3415a5a44236ddd81dec6a1f60aa38f819597bdd8804bde329f27",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "00918d51c22d00a9c666eec7cf7119c0d9c2973ba9e755c87efe0fbd4d3e664e",
       "attack": {
         "primary": "rang",
@@ -62,6 +77,21 @@
       }
     },
     {
+      "cardId": "02c5240340620ddc194c4c9080a031a58457124019e544df3c326de9cfe0f72b",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "03a37b058a9f6c63be33d134b84b5ea954d0606e7fbc21efa176c051a46a8507",
       "attack": {
         "primary": "rang",
@@ -89,6 +119,36 @@
       "defence": {
         "primary": "size",
         "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "03af22984cc389da54b334717f8b40409345aa5dbafb0cb9b4ab2055ce968dc8",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "0412ad4b04fda668ab2bc79d91e2b8e226c5095737b5e45679876e2a5f8ecf8f",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
       }
     },
     {
@@ -167,6 +227,51 @@
       }
     },
     {
+      "cardId": "0719e643768cf3d1f9633e13121ea883f7c3e71e3b1d67b677de88ddbd716426",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "072c7e83589c7037c4a45240011fe17a3b52144d08d43b3de87ea6fe3a39871c",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "07bb31c830a49cd194fea15c2b3d27d5c44f8024855c1c240551d36cbbf24b48",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "08361aa80b6d3ec0c4993986d720a2f743dce2b5d4210fb9b5293fb639914300",
       "attack": {
         "primary": "loy",
@@ -182,6 +287,36 @@
       }
     },
     {
+      "cardId": "085e0608be464c22c3570f453f717c09790e31eeb27c757e43dd1f3e88c14739",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "097aceb85361d039a7f824e1a80df5347fc8f242968b248d3658625293883dcf",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "09da76d6281cdf42bbff70223e783faa59c3eff1459eaeb95cdb3928fd38ccc6",
       "attack": {
         "primary": "acu",
@@ -194,6 +329,96 @@
       "defence": {
         "primary": "size",
         "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "0a0bfe870f5b91d9a2f5d75a0c788d78e1c8f17e140e5e7b4d0429372ae1ac51",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "0b2b436c85ef7e2405639b5bdb49d24fd27281065f2027823ed6d59209f59b47",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "0b2eabda8cdb30b73759354d9a039b2c197c225116ce398763fc4e66f0259a77",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "0b71effd7d5e17c15a6d4e2225f235134b8df0281579b8bbd5d13df4ea2696df",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "0bb71d30d3d8ab86d7e9e00ecc7eed713589b401ecd65d5528bbf7fe5dc218d1",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "0c22f01bb6f9d94632b6dea0248902a2cd593c55d3718b2cce30b0ac8015d05d",
+      "attack": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "size"
       }
     },
     {
@@ -220,6 +445,66 @@
       "dribble": {
         "primary": "acu",
         "secondary": "loy"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "0d93aac2d4311e7a636be4ad73500cc6b934004ae3b0ac75cbcbadd96b682733",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "0dd2d6fe2508aaf7babf4eb48e6ccab4de2fb07b8e499bd7cadaadaf26964b22",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "0e4a6bf0bda688e801e0947bb0edbd9c65f98d60aeb5005642a2d8f04de1124d",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "0e6308129d76b461c41fd7a81672a89c6eb51d5cc6c4462766c848a178e55721",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
       },
       "defence": {
         "primary": "rang",
@@ -257,6 +542,36 @@
       }
     },
     {
+      "cardId": "0f946a8fb06a5b4b0c544d7435dc8444123431c0ed783b95359a3cdfe15618b9",
+      "attack": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "1196cc09a4c389b138661dce4a93147bc402e31ab58d4ebf54156b7ffb804386",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "11aec72a13020358d204596c1b0b23ba6ca6a91cee85a2415be371caa77341a3",
       "attack": {
         "primary": "ama",
@@ -284,6 +599,36 @@
       "defence": {
         "primary": "loy",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "138cfdaf82cca039e90d2f56257ee8479a87057f0f53ebdb1d1a3610872d6bac",
+      "attack": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "14759572af636e25ef1f6dde1f509b5a80f6b334e59679912a0f080d402114ae",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "ama"
       }
     },
     {
@@ -317,6 +662,21 @@
       }
     },
     {
+      "cardId": "166439c00caa8da0b6003e00e4a7a0802694c2f5ea80a12b10aa75e8b787c3a1",
+      "attack": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "172c845362fddfaa8cf34215bae76c8082110372f874b9c00797434301a8aa61",
       "attack": {
         "primary": "size",
@@ -329,6 +689,36 @@
       "defence": {
         "primary": "rang",
         "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "173fa13d542b677fc34adfc8889d5e5435fa5b2a9e1f04583393ad3cc2f28670",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "175bcd43f615d51233a0409ae65bc8348e990f66e80b60eeac1c1e04063319fc",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
       }
     },
     {
@@ -362,6 +752,66 @@
       }
     },
     {
+      "cardId": "19c3480216c9eb9af8a1de323d237a6599abc59e0c87a8ad7af6fbb0bd770887",
+      "attack": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "1a0c4065a784dd5dfea1834db3523a16d7fb6a380eee15de6f3f34d28322e03c",
+      "attack": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "1ca6db7b3f1e398d4ea1d8c6481996a44478c762262c09ad8ba50d993f652e17",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "1daf81fa76eb6095e23bd9916608e83c5050245883ea75c4dacc925135a44331",
+      "attack": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "1ea7c6dbbe9536797ef4618b71f51cb0fa1c576f06be893019aa2bd31c66e15d",
       "attack": {
         "primary": "loy",
@@ -374,6 +824,36 @@
       "defence": {
         "primary": "pow",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "1f1f81da3679ddc044d60dbe295daebc27e7c2f20d082a421a82672d1a6c3265",
+      "attack": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "1fe0b7628673ba474009c5d4d2cadaa1d66cc58405d9cd2e3545d8133b0be83c",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "pow"
       }
     },
     {
@@ -407,6 +887,21 @@
       }
     },
     {
+      "cardId": "24350d3b49f46814557ba74f23d91687fab23e0af95524057fc502d8c27252f8",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "24890efa86db1ddd2e6e365e6497e021280e4a78c90ced8d661428cd1f24c2d8",
       "attack": {
         "primary": "ama",
@@ -419,6 +914,126 @@
       "defence": {
         "primary": "loy",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "256aceb83ef4452276e66176d3365dda53f85aa97e3c651da5e4cb4028bb10ed",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "2591d4c4c8cc90284053d2cbc2572a0448cf54593cdd8a9a46f2b212ed8c1841",
+      "attack": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "26047c7ac790a13cf67044a53813038ff616f7b89055c60cf34ed1b250291868",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "26fdd3a64a8ed497d7ff68431b85815bdafabc5d665a7a9f39421df0055ae796",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "27a034469d8b6aca97bed7fe4d48c94c36f5d2f8b8e0c5c1b4e140a4834da5c5",
+      "attack": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "27d21317a3a96f8b1e56d64b19cabc13ab2825ccdf462ba1a2f3d28b02268b0f",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "2823f9db7baa923827746959f5a221b507fcca18e9d96fa215cf929223a93dce",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "2827cff59ba375626e044138810e5cb4fcc08a1336c6ffa2088af0c8268eb6c5",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
       }
     },
     {
@@ -452,6 +1067,21 @@
       }
     },
     {
+      "cardId": "2b6257e84eb6c12d2be74f212c50db75d80b2fc95b33e3144a490f75137d697f",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "2bad63c54f092bf9c16f2d3b12e46574458c5321137a2901d3b5fbc31a9dd716",
       "attack": {
         "primary": "pow",
@@ -467,6 +1097,21 @@
       }
     },
     {
+      "cardId": "2d65e06b3a7c4ee7b5a749071ab532cd2d39d2372d517ef7f8f8ae60d32d1552",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "2db5bbe72936d65bfc800581aee4810331ef1bdd69b508ab9fe3635aae40a8ce",
       "attack": {
         "primary": "acu",
@@ -479,6 +1124,21 @@
       "defence": {
         "primary": "loy",
         "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "2ddc7ef9d656ad43c984230e7b4751ba9a5a2569ca4a11977d538b5f0e2cab91",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
       }
     },
     {
@@ -512,6 +1172,21 @@
       }
     },
     {
+      "cardId": "2f65df389be5baf7434b6508dabdf7dc1abb394d804f2c3f3d72448189a63fb3",
+      "attack": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "2fb107a3432b0ddd019cf75925b344e273a6153c67b4550f8ac85e92189db332",
       "attack": {
         "primary": "size",
@@ -524,6 +1199,36 @@
       "defence": {
         "primary": "rang",
         "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "2ffea3089e2bf174bed8142d47ef10cbd8a2500060d0650e16fdd3df233d33bf",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "30e27a76928b294d1cfbdcb7c176b57d19d88149a1ec21c38f23ad8fba766213",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "ama"
       }
     },
     {
@@ -557,6 +1262,21 @@
       }
     },
     {
+      "cardId": "3216c77f59903ebb1c3b648fdcdc896770ef7183975d585bbf161dff04932fcd",
+      "attack": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "327e9261b75fbacd4c7f6f85a8d2a3e426b2bf490016c80a985d68e74930fdba",
       "attack": {
         "primary": "ama",
@@ -584,6 +1304,21 @@
       "defence": {
         "primary": "ama",
         "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "32b16bd6c6b70f4bb8ec3586f32cab3e5d747897dabafb4d1d1bd08559414b60",
+      "attack": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
       }
     },
     {
@@ -617,6 +1352,21 @@
       }
     },
     {
+      "cardId": "351f3a9cb071f038ede129321ad5c9f76c2d52f80e213d87603ee5ca1a125530",
+      "attack": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "35ee2bda03bf7e5ada3d802d489edbfb39d0d687eb450268b115e5ed9ca4462a",
       "attack": {
         "primary": "size",
@@ -628,6 +1378,21 @@
       },
       "defence": {
         "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "36ba63d41c05aa04e2584a65ee6f1b9e0f698a5f61110292f88dcc49af7d3502",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
         "secondary": "ama"
       }
     },
@@ -662,6 +1427,21 @@
       }
     },
     {
+      "cardId": "38ee3f2873fbe9ef4954e3b141376a9bd43f664c29b7da8b98f57ecb187f5626",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "38f1d25d213132c6df0962a555167fc8a08511da4b4e034dcda44b2e4f78c234",
       "attack": {
         "primary": "rang",
@@ -674,6 +1454,21 @@
       "defence": {
         "primary": "acu",
         "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "399b1b2b55f1c4b172efffdb838e35b6271f46ffe17c79f79add65696320c880",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "rang"
       }
     },
     {
@@ -722,6 +1517,21 @@
       }
     },
     {
+      "cardId": "3b712fe11926e71c0a3b04bf6a9c2c578b908ff3abee7301198ea5fe1daf4c83",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "3c0db2c50655a285b6feaad22a931bfed2a60e4eb148134787a864a93d9b2472",
       "attack": {
         "primary": "loy",
@@ -737,6 +1547,21 @@
       }
     },
     {
+      "cardId": "3c2da83b1178c030192e2eacf3e8c6281d7f62a732dde2cb36b247ef43b25b2c",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "3c8a29e61950bde2fcc8ad953fc0cc6820268886fd4fd1326a241572173c4db4",
       "attack": {
         "primary": "loy",
@@ -749,6 +1574,21 @@
       "defence": {
         "primary": "ama",
         "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "3d8f49bb3b5937e4e6f0409cd8db65682f81c9803f5825d034a9ea426137f3cf",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
       }
     },
     {
@@ -797,6 +1637,36 @@
       }
     },
     {
+      "cardId": "3e202882cc819a0c71aad8135b1ba79085d7880d1cf858bce3b8f52923e49af2",
+      "attack": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "3ed484d3f9b6775766f35be0563c2887bc4f8e0fe5910e846cb29b0a02ff2f6b",
+      "attack": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "size"
+      }
+    },
+    {
       "cardId": "3edcc9eb8247f739ff08c36d6c9cd1332e34837215763c73b0ad95410945f81b",
       "attack": {
         "primary": "pow",
@@ -809,6 +1679,21 @@
       "defence": {
         "primary": "rang",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "3f15b1ac89b339c8e22e7987b1f83ed3aefc0fc5e5ab5cad2263a1a3e3679bab",
+      "attack": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
       }
     },
     {
@@ -842,6 +1727,36 @@
       }
     },
     {
+      "cardId": "3fc0a41c2a6fec8061e4a740b4e7102fd60689092c54244f1eaa090e7dacdaa8",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "4014997853dd01b474fbc679baecdd386b12eaec33e159114e606fd846ab8471",
+      "attack": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "428146d247864b54bfe7fecbb86c60f52e3ed91f5c91f4f725c4cb63c78a16e3",
       "attack": {
         "primary": "loy",
@@ -857,6 +1772,36 @@
       }
     },
     {
+      "cardId": "42ac188d0f6cccbab7a3315926fab9b0e448db4585cf05bada78353d677f163f",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "431cd815f8c66c991e6a0371b1c5baca5c0545d6b74214dc092500dabcc7bf3d",
+      "attack": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "435215e41dc03b187b2e7914e20556a36d69db5a49254e56960277848f35dca6",
       "attack": {
         "primary": "size",
@@ -868,6 +1813,66 @@
       },
       "defence": {
         "primary": "acu",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "43fcd4418ff542dc904329829b43984b734df75b6d710ef82318fd2dc57301d7",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "44e33cb42f8c1bbbfb3d0994d05314c8317964263558893b7e22d49a414201eb",
+      "attack": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "454894bd9c5e7d6c3e9bc42d069c7fb43b3701d54b4c85535249985b393c8d2f",
+      "attack": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "45abc3a758dfe409225743f31faf958cc611e66d1e6b017731deeb082e8438a7",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "pow",
         "secondary": "ama"
       }
     },
@@ -917,6 +1922,51 @@
       }
     },
     {
+      "cardId": "46f759bf9eb1c1a4cdae9a07e4d21af97728ac5b387133a82691ba99b7f05410",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "470b29596a50d49e3aadc0d1d53ea1f8368190b71ac22d8f707d09a88d4d465c",
+      "attack": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "477bab0a9160e415e40540c2484d6cb3a9e63143c94817846d2feedd225f2abe",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "47adba1262a815240954af4c1862d8a1683424e50da5cceeb11a4c961c5712fe",
       "attack": {
         "primary": "rang",
@@ -947,6 +1997,66 @@
       }
     },
     {
+      "cardId": "48a4860007508e240cd4eded0770ca4efacbda17adde8abfc9741856de23e532",
+      "attack": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "4a51a27eb752ef9d1691a9d78b68c93d02692b7c26d5fa6872c64c140fb49395",
+      "attack": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "4b4c91db27a0a0bf143a801b7219470ff494e713648f81f5f9dc7929b688c463",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "4c792fb6ff92dcab86bf84dbee388aac4b10452986ad94143259f4a83c1de28a",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "4ca08d3f324b60506978501dbe68ebf7026b5ada6888d7a5b3d6ce8cda3779a5",
       "attack": {
         "primary": "pow",
@@ -958,6 +2068,36 @@
       },
       "defence": {
         "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "4d509644a3be019fb33dae3a8c1c3a258569e1c9e11c7621dc891f130acee489",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "4d7fe8e7d4265a90627410f2124e17f919b319888e0d8c39aebf6ff50574e69a",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
         "secondary": "rang"
       }
     },
@@ -992,6 +2132,36 @@
       }
     },
     {
+      "cardId": "50cf6d359927020f972e2784370093a71c505bb94b81b28a0d9ac659e952bed9",
+      "attack": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "51db802ae3114e5c558d5a8f33352126753c7e6b2fccf4af53a407fe403785e5",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "523b7d3338a3daca2a71c1546dc60f97ece50dad779eb8b5550d3890b1e5b69b",
       "attack": {
         "primary": "rang",
@@ -1007,6 +2177,36 @@
       }
     },
     {
+      "cardId": "531a4a176a70222b802cac9012037e0a81633c1dfd5e611a23825127ccbd6dc2",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "53a8bfea6ceedec6a8b5e2cba9af232c26923b52ef4b35396dd7879b4cbbc5cb",
+      "attack": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "54d39b87c5d9f93221fcd7760c8b1fc0ffaede80c2e38415105e984b9ffa42ce",
       "attack": {
         "primary": "rang",
@@ -1019,6 +2219,51 @@
       "defence": {
         "primary": "size",
         "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "553b61652366ff9dc9c9b6b569edaa2e07ad0a281a9730c28be894f0bedbfb49",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "55d78ab72a4da725b35d215663f9287aa4bd1f08ada3410e7aee5f9234ca0437",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "566d8f026ca95dda65c9ba3c06c9eace9e3fc230018d582d0ddb75264258b845",
+      "attack": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "size"
       }
     },
     {
@@ -1052,6 +2297,21 @@
       }
     },
     {
+      "cardId": "588bbd87358a995115bcdb764a67f3c9d6bd7d78fd5a85aeb4c075be33e4dd64",
+      "attack": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "58b0a4653cdbd6e418ccabe29978bf9161de7b901f93d37d41be9d66c950bcfb",
       "attack": {
         "primary": "rang",
@@ -1064,6 +2324,36 @@
       "defence": {
         "primary": "loy",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "59995afd8412ab7b5129ae8fcf884fd49445d3177f06dab6724dddde47fb6988",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "59b20d62e21c5adc44533aa882eba3f85932a0dafc4d229a5e0977b21b4d1a3d",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
       }
     },
     {
@@ -1082,6 +2372,51 @@
       }
     },
     {
+      "cardId": "5a5a7c221878385ca6479f114d9e04af34900d60bd74d73fa2a7ffb4c6a645ad",
+      "attack": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "5c66a39b0ea32188ee73165325f8cf5ace06879751ad2f4f7e81516622980ca8",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "5ca62a83f111cd221a4e32667f09041dc5ea5ac5ec2d357aff4c5d8d12a0c928",
+      "attack": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "5cbe7ac1d5729395229e7848f3dff11a38068a88ce85206bf044d4af2a82a4ba",
       "attack": {
         "primary": "acu",
@@ -1097,6 +2432,21 @@
       }
     },
     {
+      "cardId": "5d69c7b3e25fa38e93f8d029a62d66ac95895145db01ab9e34e92f6226ea8b47",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "5d79b4b84f43c319d74a3d8ab4af99575e0b1d42a1ab9d63b6240c60c330d7b8",
       "attack": {
         "primary": "loy",
@@ -1109,6 +2459,36 @@
       "defence": {
         "primary": "pow",
         "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "5e315e69eeadc54ef8280127fad4b9136e016a419363355052bd685e4287a2c2",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "5f06c1042087313847b1fcfe60988e1e75b355e21e96bffd0dd2c783ed9fb848",
+      "attack": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "acu"
       }
     },
     {
@@ -1157,6 +2537,96 @@
       }
     },
     {
+      "cardId": "61517b00ff373d1c33f79fe8359b10d967a244072be650b776720c334f7877f1",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "624796c5d1947d2a3fcf4ccaf4c9a3e1a8e43124d2424476ec95dd57ebd8b7bc",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "62bba42dbc49cfbd13a541751a93fbb890ef2fb7a2c66314b713ed026354e613",
+      "attack": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "62caf89660a6de919ae97eb908814a37879ad690342d4401fee56b3fc1ee9b06",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "63c4d04924fd19d6613fe677b19bde4ee9f65e6da5ab5b25317eb34088869467",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "63d1245ae1a8e0ed1fc293017114d824914ac0f0e18ae5302d29937d27a2e9be",
+      "attack": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "size"
+      }
+    },
+    {
       "cardId": "64aaa8e6bb91cdc920485e1b02136717dd2dcd234dd1ba9e8c3252c2d95fffb1",
       "attack": {
         "primary": "pow",
@@ -1168,6 +2638,21 @@
       },
       "defence": {
         "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "64d0dbaf5f9194c86e454cfe459303b9c78e9a4ba878e5e7e6877a892f2597c0",
+      "attack": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
         "secondary": "rang"
       }
     },
@@ -1184,6 +2669,36 @@
       "defence": {
         "primary": "rang",
         "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "6706d36eff69f6ec36a2d0a5f73cc442c13ecabe5c1377d8981cc4dceab938e7",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "68158137d602a88c42c2ce4355555a27a1caa2d6ec3ceca60b6aec4fe2838c6b",
+      "attack": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "size"
       }
     },
     {
@@ -1232,6 +2747,21 @@
       }
     },
     {
+      "cardId": "6a4c9b088ead8a533dee494ffc54c324567bbabf401b6b76a580278bb8589462",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "6a4ea3592e31c777bba6c1ef85df19d7bc71a3d019487a4acd99585147205e0a",
       "attack": {
         "primary": "acu",
@@ -1244,6 +2774,51 @@
       "defence": {
         "primary": "size",
         "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "6aa0d74c7faefdd5328c29de7bc04cea9cb781ca0d61ecba98e68b397fed5b40",
+      "attack": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "6b33b06d4f361b76735b4db04c6b93a1b50ff9f0f0622c1b13130d9ee3d998dd",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "6b62246b438d8cf89b8f553411add9b9a6dc55d6e73245571918cacafd478c12",
+      "attack": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
       }
     },
     {
@@ -1277,6 +2852,21 @@
       }
     },
     {
+      "cardId": "6d3e2e632e7341e754ca0b5ea93eda1d456e134e74c2928faf4629e6be08c443",
+      "attack": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "size"
+      }
+    },
+    {
       "cardId": "6e705df36d1286092ac3065d7f16968fba181c7a634aadc3ab61274358c3718b",
       "attack": {
         "primary": "acu",
@@ -1303,6 +2893,21 @@
       },
       "defence": {
         "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "6eab805cdbf464c0cd7e687daeba5c705b1ec12f667b0f73ab471785d326f04c",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "rang",
         "secondary": "pow"
       }
     },
@@ -1337,6 +2942,36 @@
       }
     },
     {
+      "cardId": "71f237ac39c7d93400313054b2f75d1b85b0e1d5e89cffe0a7edf1eeb5272b47",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "7200afd508cfae83a287b32c90210fc160ad79c48fc5684f887adbb615f3d6fd",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "728f631b0f273cb9914743412ef6efddb9b7a7320d6602b413c09fa2ca3f0c00",
       "attack": {
         "primary": "acu",
@@ -1348,6 +2983,21 @@
       },
       "defence": {
         "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "72f07734b57c52c41eb3cb8b8532517e6bbe83780caf6a8a7ee54890890a2c07",
+      "attack": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
         "secondary": "rang"
       }
     },
@@ -1367,6 +3017,111 @@
       }
     },
     {
+      "cardId": "74336a521d81daaf4d4284f01aeb30dac7d4f33710bca12f40b2570cd699d1ee",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "74481e070e8bad6de375d31055e61ce62e1a8b241cef58563b8725caf6e207e2",
+      "attack": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "756f73d6f2712dd72d16ff20c7ee16ddc6190e0022d5877c01b33a58e7ca288a",
+      "attack": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "764038fe67aaaaf60c56ee7ccf75518d6654ddb5b377fc4910c266f9685e165c",
+      "attack": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "7679d48576b5b1c5039baba1ff8c2ea8bcb7515ea300603df254f675d85a8bd7",
+      "attack": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "76bb4cc2869668435e6c62d5eb4319cdf086eb19ac862afc335ad6b01414aa51",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "76e7eac2de6c901ac43990df70fb4bacd8d004d7493d99c666690224517a21af",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "76f393e9d566104e650bc05d7cd2715d59519ebfde6bd6fea3569e5bc8fa0203",
       "attack": {
         "primary": "acu",
@@ -1379,6 +3134,111 @@
       "defence": {
         "primary": "ama",
         "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "77461980559e4ae78f93cf1f0220e232fbf0e66081cc33a2c93df2400c0de576",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "77fdb11335100cb91813171a485774a9c8818301ea57a647c64d1931cbe0394d",
+      "attack": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "7823923990a0899cecb9de0df24720cb7d043eb2200db9e1d9d50c18bf37296f",
+      "attack": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "787f205aa46f34163881e75251329bf11a922f273e44b2410c51ddc084d52162",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "78dcf478c5d6447d9ca7dea57576bf6b0597651cb0bdd65cb08c0667c5de1a04",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "7a4a4798a3ec10772fe9662e41e9cf22547c385938633cd0cd95eb80fd8546f9",
+      "attack": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "7a5072b4e8699ad1d80fa4bd817bfc26faad5626a99aab75570628d6f5a461e0",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
       }
     },
     {
@@ -1397,6 +3257,81 @@
       }
     },
     {
+      "cardId": "7b5b81d582d13986a9e3a503a867cd8503ca541aa12af0e6781d67f3e223e33e",
+      "attack": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "7be59f6acc87b2c6d4f1bfdcc10987be0e2f6727f15535ca9f3191bb0c91506a",
+      "attack": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "7c20c4bfff3f7c852a111b06683fbe3c43a6c0687c2ad2de24d0c0cfaf7cde26",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "7c60a57484edd83cefbd574aa1551efe101e28e282eab8cfeeedd1aea695912d",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "7d661c40d9089c714f629462d0ac3729b6346e2ca7617812ce12667efeacacac",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "7da811a209aac90a5a351e2b4e64f428d6380479f95d925f01af4fb5cd338cdd",
       "attack": {
         "primary": "loy",
@@ -1409,6 +3344,36 @@
       "defence": {
         "primary": "acu",
         "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "7ddba1f4490944b3319f895afec5f739500fcce27defc98dd1c8c1ce451b6cb8",
+      "attack": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "7feb9bb1a42eb1221085dd8bdddc5884c5987fcc476b03b165554ac037b0ea08",
+      "attack": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
       }
     },
     {
@@ -1472,6 +3437,51 @@
       }
     },
     {
+      "cardId": "8470ee4817794e958aa2a115261a6597b6560a929d4cedde81fa2aba5f2be56b",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "8527d595c85294526535c122c6eedba75c0d737461f1580436f5c968cab9ee08",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "85e09c41e8a03e5929e3e0843d40029c3da12e4153b9c2af97b0ccfbc4a6d0bf",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "861d454086b30c26fa00d486946f860be01307e477dfb54286bd6799ba01388a",
       "attack": {
         "primary": "acu",
@@ -1483,6 +3493,51 @@
       },
       "defence": {
         "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "871a94d56de5b975c632131c35968f7220a2f55ab3aad8a819efa49a5b1cc9c2",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "876f145582448671d4e7a5dbf2e237a77517b909b2f482dc8fb03d3df14ddbf2",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "8863f02e91e232be96a4672d82545334990a5311e4bfc765832db4f1d0c2c6dd",
+      "attack": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
         "secondary": "pow"
       }
     },
@@ -1517,6 +3572,36 @@
       }
     },
     {
+      "cardId": "8b07f90806819e2d0d24111312763d3c831fe046d241bf0e40399622bc8b4c93",
+      "attack": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "8b6425b1db57ec1307f35e0e20e30ad54788c1e2b266c22386bd865c19a5e56e",
+      "attack": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "8c23b8b00dbe55fbca7dd1de9c9638619999e103aa43e3ec154dda2240ba3c9d",
       "attack": {
         "primary": "size",
@@ -1529,6 +3614,21 @@
       "defence": {
         "primary": "pow",
         "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "8c5edc70079c7cd7ba56af6d5387c6245b1c17202c60405c9037cb5b2d9695a3",
+      "attack": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "loy"
       }
     },
     {
@@ -1607,6 +3707,51 @@
       }
     },
     {
+      "cardId": "8f3b4c8204232814eb362833d95f0190fb531a40fba8c32b663a2acb7aa9cac0",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "8f4c283c58d11afd846e44cce5b8f14abac4ac67a4ca8f35bbd64a7a52f2a7b3",
+      "attack": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "8f6a2d1822e29d8acb7b12fcca0b104cde2d3eaee8bed45db37cbe76117ea3a9",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "927190f1aa0921eaac330876d159f25dea6a6e030284ea5026d322641f2a547f",
       "attack": {
         "primary": "loy",
@@ -1667,6 +3812,81 @@
       }
     },
     {
+      "cardId": "938927b2c7eba145c95e149a42624185d024fb91299ae0418fb88e1e7851e6e8",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "93f6eb42511b9133998fcf32ad5c93066742693bf5bf78fdcacdbb97bac692eb",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "93fa0add91541abd22ea426eb4d38bcccaa2f05d51198e20623f4413f9153af5",
+      "attack": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "94a501ad57192217ee9cc5e3cc9b60d3f98643d80ff7c5f5a1448408422b70e2",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "959542deefbd34263d00f7bc4a2a7cd774578026a330daf08a9e909c7e0231b4",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "959a79297443c8faba8c069d109e535450d40ed2ab1fa652674a4a3016fdef2f",
       "attack": {
         "primary": "rang",
@@ -1697,6 +3917,51 @@
       }
     },
     {
+      "cardId": "994c345f9e70c0e4b8aa56dd7a30e6e4910e2f23705b829d3e2baf426ea61fe6",
+      "attack": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "994e18d38306415f5bb959a0c50c2549ea9eac343cf0d4c9566be5bf31b6fe47",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "997533a4141eb7570d3e41fbbc6c1bf3c9422b99502f800270bf31a9a5e518fc",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "997aa9ccc811177e1da6edb185aff5afdabf4b4dafe5859110a3f6657407138e",
       "attack": {
         "primary": "rang",
@@ -1709,6 +3974,66 @@
       "defence": {
         "primary": "pow",
         "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "99d75eef3aaffe9c581bdf00e4ca77829f934c463b3be076e3b8a2e1ff53bce8",
+      "attack": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "9bb55725b4f3170f72b516d98a30f009f4a66c4ac6f042873cbeb98de1895680",
+      "attack": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "9c6cd327ebdd2ba4c9b8899d32bec058144ab94c87f1bcb51c90098b490fe876",
+      "attack": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "9c88c49e3da2321ef3b1d83dd8d7c38997bdd923e767608246761d3b6743e8c0",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "rang"
       }
     },
     {
@@ -1739,6 +4064,21 @@
       "defence": {
         "primary": "loy",
         "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "9dec4207945364b33065cf579cd1f7ee63f1c6aa2e0eed1e206087674cb79ded",
+      "attack": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
       }
     },
     {
@@ -2522,6 +4862,21 @@
       }
     },
     {
+      "cardId": "a1696a45274293ae63843136c698b05b83a24edce9f4a656130ba7407eec7883",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "a229c253a6cc4c5fb824a471a083ed11b456a6d6fa765a7a9f6ef8d2fbac4f83",
       "attack": {
         "primary": "ama",
@@ -2582,6 +4937,21 @@
       }
     },
     {
+      "cardId": "a618a05e8be72e40a54591a9ebec6750859a7b9adc0e6ac368dba154e0350c2b",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "a7c71d11e08d48d4c9b516d06674883c369066505ba11e5725687095866683b0",
       "attack": {
         "primary": "rang",
@@ -2624,6 +4994,21 @@
       "defence": {
         "primary": "size",
         "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "a92a24f3793e53c54943fa9999b4aa61e5bd4349e70ac638e32cd14937e0061d",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "loy"
       }
     },
     {
@@ -2672,6 +5057,51 @@
       }
     },
     {
+      "cardId": "abf3f1c7ad1bfd826da7fcbff1bb2dfd6fbd623e47d03c8b11e2359d5348568a",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "abfab29de3b110397e92287bb613ace2f080fc7354075ea6205442379db6ce6b",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "ac0617a4f61ba5e0c43cdc2396be2382e1b58d07161dbd68e6994f8b38334e8a",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "ac0fba521df1538b120419f787d121b25545e8f2dadbb7f03c5e8494d7dc5959",
       "attack": {
         "primary": "loy",
@@ -2684,6 +5114,36 @@
       "defence": {
         "primary": "acu",
         "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "acd7c41cff8ccf3f6afd6d16199a5e73386d62e864a7edb94f9ec3356ce8c078",
+      "attack": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "adc4a87b7104cb6c88340e7a26e6f294730b0bab9658a5ccf74528abc96cfe14",
+      "attack": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
       }
     },
     {
@@ -2747,6 +5207,21 @@
       }
     },
     {
+      "cardId": "b02c3ae99ebf8767f54dbbd4542b559eb1bc5a8a42ca2f06403dbad41848dbb4",
+      "attack": {
+        "primary": "pow",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "b0f1d53b5c7d27b4219e78de5d7570a880c9414030e70a02dd73bf644244b661",
       "attack": {
         "primary": "acu",
@@ -2774,6 +5249,36 @@
       "defence": {
         "primary": "size",
         "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "b179e1a85bece2071073e657f86ef6a80704f55bd8e807f584b4f702fc32fbc8",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "b277ff3153dba05c35f2f461f8a662e580dcb21270f44ce3c003eecd57265318",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "rang"
       }
     },
     {
@@ -2837,6 +5342,21 @@
       }
     },
     {
+      "cardId": "b4a670b105aa5d2042db838dda34fc6e408a8a54a8ca678826c7158666963d03",
+      "attack": {
+        "primary": "acu",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "b5cf03d139f8b98fb220eb1246c21364018d98b3841c4e63d5b927ceb31d0964",
       "attack": {
         "primary": "ama",
@@ -2852,6 +5372,51 @@
       }
     },
     {
+      "cardId": "b630904f64d79e86167a39db43e272e3fbbadbb7ce149fea4ceb44f787ddcc45",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "b7dd699cea3e1fd72a24f20454863baf829eb83713e58945338bfac6e4048e15",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "b883f72f232b3fff94057ea0f5dc59cd4ef70d5d708ec6d51e4111e01aeac792",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "rang"
+      }
+    },
+    {
       "cardId": "b9601d696ef71dad88a6468bcfc9deed2e420e0f48b8239fbf5c161a0b4e2c5e",
       "attack": {
         "primary": "acu",
@@ -2864,6 +5429,36 @@
       "defence": {
         "primary": "pow",
         "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "b9cb863df65ac22bd799512fab9eb6fc93f13ad7f4daae86fa54d5490dc104ae",
+      "attack": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "ba30669896f63844cc1b10cf308e51fa2d8a5f14b62f85792b778105d3534c5b",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
       }
     },
     {
@@ -2912,6 +5507,51 @@
       }
     },
     {
+      "cardId": "bc873528bf6400acdef4da8eb9c359d7753ba508cb3fc6da3b7767871399fa06",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "bcf489ebdd14bb30f8c4265c8b8da49f35bb7f407e02cd244026d98e2c27e1fb",
+      "attack": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "bdb5de4940dd2fb00a214c4ed019fa492e879f848635f420f88a4b0bbc04484a",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "bdcac312fffdd74b8c9dccb5c22f87c017a04f90d41dd73020f8873287fe2eb1",
       "attack": {
         "primary": "loy",
@@ -2942,6 +5582,36 @@
       }
     },
     {
+      "cardId": "bea1fa9fe6bb802c96910b6c38afcc3a44f6cdc753c317f90c6736b7ed90ffda",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "bfb760bee26845fe04c82236a1df805aec54f59067a2287fb4202bab214f02df",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "size"
+      }
+    },
+    {
       "cardId": "bronze_ari.png",
       "attack": {
         "primary": "rang",
@@ -2954,6 +5624,21 @@
       "defence": {
         "primary": "pow",
         "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "c01fa8580f7bbcecb2c3008f7ffbe51fc876d928e5814554217ce9535f1537ee",
+      "attack": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "acu"
       }
     },
     {
@@ -2984,6 +5669,36 @@
       "defence": {
         "primary": "size",
         "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "c13fa3a14f6b011f21e476a88db065ff6a8caa10da06ffdcbb5c066929ebbc1e",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "c209547e030187374bd222d857fa04a4da0a60612a6b651dae493408a8980c7b",
+      "attack": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "ama"
       }
     },
     {
@@ -3032,6 +5747,21 @@
       }
     },
     {
+      "cardId": "c5abf953a30cb406163a50ba6bc735a31f6caee429eeb10898ee86e8d6fe7295",
+      "attack": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "size"
+      }
+    },
+    {
       "cardId": "c61e41ee74b95a3eb4db410a71c5a6f5bb310d5838500d0b9fa2f11c691153d4",
       "attack": {
         "primary": "acu",
@@ -3077,6 +5807,21 @@
       }
     },
     {
+      "cardId": "c8cd82a0949777b30585cfd1dde54758a4d5654c41f6f55d544e68ed7260d1fb",
+      "attack": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "c8e1d0f4af18f1d1b056c2e796c2314a155fab58ebead69f57a03c9d33ce42d8",
       "attack": {
         "primary": "size",
@@ -3104,6 +5849,21 @@
       "defence": {
         "primary": "loy",
         "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "c9e47e4c0b82b3731a0ca89d95fd1b56bb5dbf736f968e6a8e88e3986a35322d",
+      "attack": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "pow"
       }
     },
     {
@@ -3137,6 +5897,21 @@
       }
     },
     {
+      "cardId": "cb01bf5377b858abd199a05330f7b23989a3305d0cae34b2e835d43e17c4b4ef",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "cc1b6bbbe6a44fb13aff3dc31b0b4489bde7988c4e91e161ef5f023024cde939",
       "attack": {
         "primary": "acu",
@@ -3149,6 +5924,81 @@
       "defence": {
         "primary": "ama",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "cc339675e82190689e260e243502ed40dcadb31b2ca859fcdd3c83e64e8e832c",
+      "attack": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "cc5639529bf48ccc3bfe2337d6121daf5cd50caa6f7e466a668ee2cebe5c844d",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "cd6fce68f6722bd8b923dc218a9d145e4d91c61ef56173115f60a1dc617d49bb",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "cdc8d809f443946aeaaa0d035fc466c48e9ba8a1e9cef7f28cd503647a292f6f",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "cf13ffbca34c2db324641819e1e95f54a0d4173684482528c2037e7235dee7f0",
+      "attack": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "ama"
       }
     },
     {
@@ -3197,6 +6047,21 @@
       }
     },
     {
+      "cardId": "d18eb32805de424f7529aa76b0195e3c564699b55ff0bb2e0a4efa742eebcad4",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "d25b73785ef958fd509ac99f8cd8cf3089cae8efa212602efae24b2832fcf8ce",
       "attack": {
         "primary": "acu",
@@ -3227,6 +6092,21 @@
       }
     },
     {
+      "cardId": "d269ed9b5405df6a1dd6394e0d6e9d1bd90db0ad4505a46bd19ac8c8f0d992a2",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "d28af0a282d2ed6b3425e559598aa1bd7a63d0619715340f9cf957611c82813a",
       "attack": {
         "primary": "size",
@@ -3242,6 +6122,36 @@
       }
     },
     {
+      "cardId": "d4b8796d012bdf34aff0397efd7585030815bc048613e7d60f800406cad249c3",
+      "attack": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "d71df472dbfc5e61c3b31905af41310f3fb9e4f979724c9e4eb64b07bafc2c4b",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "d7ce21b22b8c168e0e15389f67a17ad0fb291c206e932686ad0aec1d3079ffa3",
       "attack": {
         "primary": "rang",
@@ -3250,6 +6160,36 @@
       "dribble": {
         "primary": "acu",
         "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "d7f278a9dd1d194ac5c964b80471748781effd0452545c376c2ee9f419975518",
+      "attack": {
+        "primary": "acu",
+        "secondary": "loy"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "d86758212ec6f547ae52f32d3630716c2d764e98febadd38a254d8613adec3bc",
+      "attack": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
       },
       "defence": {
         "primary": "pow",
@@ -3272,6 +6212,21 @@
       }
     },
     {
+      "cardId": "dbed9d8891ceda6e16734b05b97665aefa5c9c41587d909cc3cc5d31437915fb",
+      "attack": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "dc98bdb241bbba3725d1ff7873d130d56b53fd2671c1af023e9b6961e062ff1e",
       "attack": {
         "primary": "pow",
@@ -3284,6 +6239,51 @@
       "defence": {
         "primary": "rang",
         "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "dcd0e9a9ab68c081108aa3b10328d4ed670f3b0051dfe8a79eeadc7793e68617",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "dcf4a00ad7ddc6e0a17c09feb49eb1daf3364bff98884a14d595d1b83a839eb1",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "dd7e355d1c35409a8d64c30640350c15d370a2e0faf92afc648a73fd2442cd45",
+      "attack": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
       }
     },
     {
@@ -3317,6 +6317,36 @@
       }
     },
     {
+      "cardId": "dea080606d69d6e316b8b3f98abf3798a19beba3c2583b6a008d843fe15a0051",
+      "attack": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "df3f72fee91b2255bf1dd62432acddb4d48e1f695830be6abf7f7b8bcd071bed",
+      "attack": {
+        "primary": "rang",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "ama"
+      }
+    },
+    {
       "cardId": "dfd09b353b6afbfe8c350ffbc42ad71f9daabce2aaf2f5ce0734257e0e57e5fa",
       "attack": {
         "primary": "pow",
@@ -3344,6 +6374,36 @@
       "defence": {
         "primary": "pow",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "e17452538e6fd4577d3bb229e67cd59154e98201713fdfed043f99428a6516d7",
+      "attack": {
+        "primary": "loy",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "e22e7425aba0beb7bb68dd4ebd2b704827ab3962b31bf2de59cb4982250dc2ec",
+      "attack": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
       }
     },
     {
@@ -3437,6 +6497,21 @@
       }
     },
     {
+      "cardId": "e4839b059f1425a0c4d5c75ea96e2d7d23a21dbb0ea5034dcb22728ccce7ca6a",
+      "attack": {
+        "primary": "loy",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "e4e6666546e7d9df54d3afb42ecb1d32cb2e0cdc991a6009431da073f2992487",
       "attack": {
         "primary": "pow",
@@ -3449,6 +6524,21 @@
       "defence": {
         "primary": "size",
         "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "e590af09c2310a532843d373b944eff9a16fbdb8fee8f7f5d17215e21803291f",
+      "attack": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
       }
     },
     {
@@ -3482,6 +6572,21 @@
       }
     },
     {
+      "cardId": "e71eae4201fbc871904a7bb9b00aae3a78d612690fe2e6635d6e6c5cc8df808b",
+      "attack": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "e79296a69877d0f64148baf8e01def21d5eb3b714ffda70248e51b558e500b5c",
       "attack": {
         "primary": "acu",
@@ -3493,6 +6598,51 @@
       },
       "defence": {
         "primary": "size",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "e902e7076d13d5a09726ce1050d0001f0593b062bcd5f3da32c9af04c2d660f9",
+      "attack": {
+        "primary": "acu",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "ead5cfa893f59cc42d5f71a61c7b5b83a2c22c9593d4050fd126134dd570ca55",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "pow"
+      }
+    },
+    {
+      "cardId": "eadd84337e01836beedd84f4dcfec3aaa61fedea54660b03208f9551accb426f",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "acu",
         "secondary": "pow"
       }
     },
@@ -3527,6 +6677,21 @@
       }
     },
     {
+      "cardId": "ed234958fa45e7397f16ab19ec0ca08ad7777fcdfde18f4886c3547e6f0fe504",
+      "attack": {
+        "primary": "size",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "eeb8403c9853d10f3c7496627c07e1d6dac55eaacd6e8fd557976188f57caa02",
       "attack": {
         "primary": "pow",
@@ -3554,6 +6719,21 @@
       "defence": {
         "primary": "size",
         "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "f04078a89fb6146fe7a48c59885538abbba3ba3dc538020ce9e9caca447ba92b",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "rang"
       }
     },
     {
@@ -3587,6 +6767,36 @@
       }
     },
     {
+      "cardId": "f12b769312deffeefdc694c10aa6714a910557a92bfb15972189af38eff25d84",
+      "attack": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "dribble": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "f2c0a357c932b122012faf06e0b2aa4c10d60d3863791ee15b0c213237fa1fc4",
+      "attack": {
+        "primary": "pow",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "f3c5f4221ba80aa276144e2e96380eb77e989a95b5576337297525f33653ac72",
       "attack": {
         "primary": "rang",
@@ -3599,6 +6809,36 @@
       "defence": {
         "primary": "acu",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "f4e9b7f63fc81225b85d28a21fa4ea275d50aa0da55388602d79d65a0b98e083",
+      "attack": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "f6dfc4bcc37b95703141130750712548a95645e38748d43052ed8c7623b9724d",
+      "attack": {
+        "primary": "rang",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "acu",
+        "secondary": "ama"
       }
     },
     {
@@ -3662,6 +6902,21 @@
       }
     },
     {
+      "cardId": "f93b14caf515ca0599eb74106174f244316aa15c89534b2d7493d3b2216a9429",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "pow"
+      }
+    },
+    {
       "cardId": "f961a64a58ad681d2f01fb42b89c4e136d3a6cc600c8972e9c7b4fdfa1e16754",
       "attack": {
         "primary": "loy",
@@ -3707,6 +6962,66 @@
       }
     },
     {
+      "cardId": "fa5f9308d5b4372c7cc240ad9a99b21b1b834fea3f8af54ff088240cda51656c",
+      "attack": {
+        "primary": "pow",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "loy"
+      },
+      "defence": {
+        "primary": "size",
+        "secondary": "rang"
+      }
+    },
+    {
+      "cardId": "fb36f3867b48bb736b48c26b0ae9abb37e361a29e5e61ca406b581d313597edb",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "loy"
+      }
+    },
+    {
+      "cardId": "fc142090f8d67982fdcf5df86d377ad27e44ce18f2aac649b6d1907b8ad3a6e1",
+      "attack": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "acu",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "rang",
+        "secondary": "ama"
+      }
+    },
+    {
+      "cardId": "fcd501cf0bf61708e3cf437c58d1b392b92964acacc6b858548d97119d8c9aa4",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "loy"
+      }
+    },
+    {
       "cardId": "fd8c3d481a27c1a065d4b793be242b926c644b6f39263f68a00e73d1e503c7a4",
       "attack": {
         "primary": "acu",
@@ -3722,6 +7037,21 @@
       }
     },
     {
+      "cardId": "fde7033c0115dedf74b744aa20547a655519f12a95cb457cced8fc5bebd124bc",
+      "attack": {
+        "primary": "size",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "ama",
+        "secondary": "pow"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "acu"
+      }
+    },
+    {
       "cardId": "fdf90d7fb44eb78911c13fcb3b5e1507221297a030ba91e3014490ad830e5632",
       "attack": {
         "primary": "rang",
@@ -3734,6 +7064,51 @@
       "defence": {
         "primary": "loy",
         "secondary": "size"
+      }
+    },
+    {
+      "cardId": "fe0e22d72bc9df543356d61c3af5813896c102e7fe440aa1cc137e2fecbe710f",
+      "attack": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "dribble": {
+        "primary": "pow",
+        "secondary": "ama"
+      },
+      "defence": {
+        "primary": "loy",
+        "secondary": "size"
+      }
+    },
+    {
+      "cardId": "fe2ed5ac056ecd5070e3915bc98b3f618be866666eeee30bd04bdf60a969ac16",
+      "attack": {
+        "primary": "ama",
+        "secondary": "rang"
+      },
+      "dribble": {
+        "primary": "loy",
+        "secondary": "size"
+      },
+      "defence": {
+        "primary": "pow",
+        "secondary": "acu"
+      }
+    },
+    {
+      "cardId": "fe7c3729839d84442d3fc4e34272aec7ce8066860957b36199092f1e1523e68f",
+      "attack": {
+        "primary": "pow",
+        "secondary": "size"
+      },
+      "dribble": {
+        "primary": "rang",
+        "secondary": "acu"
+      },
+      "defence": {
+        "primary": "ama",
+        "secondary": "loy"
       }
     },
     {

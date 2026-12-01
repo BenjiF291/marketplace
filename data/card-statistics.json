@@ -962,6 +962,25 @@
       "imageUrl": "/images/Ultra_lotje.png"
     },
     {
+      "filename": "bronze_amelie-visser_f04078a89fb6146fe7a48c59885538abbba3ba3dc538020ce9e9caca447ba92b.png",
+      "id": "f04078a89fb6146fe7a48c59885538abbba3ba3dc538020ce9e9caca447ba92b",
+      "name": "Amélie Visser",
+      "tier": "Bronze",
+      "overall": 10,
+      "stats": {
+        "pow": 7,
+        "ama": 29,
+        "size": 1,
+        "rang": 5,
+        "loy": 11,
+        "acu": 7
+      },
+      "imageUrl": "/images/bronze_amelie-visser_f04078a89fb6146fe7a48c59885538abbba3ba3dc538020ce9e9caca447ba92b.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
       "filename": "bronze_ari.png",
       "id": "bronze_ari.png",
       "name": "Ari Hoofmans",
@@ -978,6 +997,25 @@
       "imageUrl": "/images/bronze_ari.png"
     },
     {
+      "filename": "bronze_avery-okafor_7679d48576b5b1c5039baba1ff8c2ea8bcb7515ea300603df254f675d85a8bd7.png",
+      "id": "7679d48576b5b1c5039baba1ff8c2ea8bcb7515ea300603df254f675d85a8bd7",
+      "name": "Avery Okafor",
+      "tier": "Bronze",
+      "overall": 19,
+      "stats": {
+        "pow": 31,
+        "ama": 14,
+        "size": 15,
+        "rang": 19,
+        "loy": 23,
+        "acu": 12
+      },
+      "imageUrl": "/images/bronze_avery-okafor_7679d48576b5b1c5039baba1ff8c2ea8bcb7515ea300603df254f675d85a8bd7.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
       "filename": "bronze_dani-van-der-horst_728f631b0f273cb9914743412ef6efddb9b7a7320d6602b413c09fa2ca3f0c00.png",
       "id": "728f631b0f273cb9914743412ef6efddb9b7a7320d6602b413c09fa2ca3f0c00",
       "name": "Dani van der Horst",
@@ -992,6 +1030,44 @@
         "acu": 6
       },
       "imageUrl": "/images/bronze_dani-van-der-horst_728f631b0f273cb9914743412ef6efddb9b7a7320d6602b413c09fa2ca3f0c00.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_eden-kuiper_2b6257e84eb6c12d2be74f212c50db75d80b2fc95b33e3144a490f75137d697f.png",
+      "id": "2b6257e84eb6c12d2be74f212c50db75d80b2fc95b33e3144a490f75137d697f",
+      "name": "Eden Kuiper",
+      "tier": "Bronze",
+      "overall": 19,
+      "stats": {
+        "pow": 27,
+        "ama": 24,
+        "size": 20,
+        "rang": 20,
+        "loy": 5,
+        "acu": 18
+      },
+      "imageUrl": "/images/bronze_eden-kuiper_2b6257e84eb6c12d2be74f212c50db75d80b2fc95b33e3144a490f75137d697f.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_eden-rahman_997533a4141eb7570d3e41fbbc6c1bf3c9422b99502f800270bf31a9a5e518fc.png",
+      "id": "997533a4141eb7570d3e41fbbc6c1bf3c9422b99502f800270bf31a9a5e518fc",
+      "name": "Eden Rahman",
+      "tier": "Bronze",
+      "overall": 2,
+      "stats": {
+        "pow": 1,
+        "ama": 1,
+        "size": 7,
+        "rang": 1,
+        "loy": 1,
+        "acu": 1
+      },
+      "imageUrl": "/images/bronze_eden-rahman_997533a4141eb7570d3e41fbbc6c1bf3c9422b99502f800270bf31a9a5e518fc.png",
       "collectible": {
         "templateId": "image19.png"
       }
@@ -1035,6 +1111,25 @@
       }
     },
     {
+      "filename": "bronze_ellis-jacobs_63c4d04924fd19d6613fe677b19bde4ee9f65e6da5ab5b25317eb34088869467.png",
+      "id": "63c4d04924fd19d6613fe677b19bde4ee9f65e6da5ab5b25317eb34088869467",
+      "name": "Ellis Jacobs",
+      "tier": "Bronze",
+      "overall": 7,
+      "stats": {
+        "pow": 13,
+        "ama": 8,
+        "size": 12,
+        "rang": 1,
+        "loy": 6,
+        "acu": 2
+      },
+      "imageUrl": "/images/bronze_ellis-jacobs_63c4d04924fd19d6613fe677b19bde4ee9f65e6da5ab5b25317eb34088869467.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
       "filename": "bronze_emilia-van-der-veen_3edcc9eb8247f739ff08c36d6c9cd1332e34837215763c73b0ad95410945f81b.png",
       "id": "3edcc9eb8247f739ff08c36d6c9cd1332e34837215763c73b0ad95410945f81b",
       "name": "Emilia van der Veen",
@@ -1054,6 +1149,25 @@
       }
     },
     {
+      "filename": "bronze_esmee-kramer_959542deefbd34263d00f7bc4a2a7cd774578026a330daf08a9e909c7e0231b4.png",
+      "id": "959542deefbd34263d00f7bc4a2a7cd774578026a330daf08a9e909c7e0231b4",
+      "name": "Esmée Kramer",
+      "tier": "Bronze",
+      "overall": 9,
+      "stats": {
+        "pow": 14,
+        "ama": 9,
+        "size": 1,
+        "rang": 10,
+        "loy": 5,
+        "acu": 15
+      },
+      "imageUrl": "/images/bronze_esmee-kramer_959542deefbd34263d00f7bc4a2a7cd774578026a330daf08a9e909c7e0231b4.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
       "filename": "bronze_esmee-verbeek_03a37b058a9f6c63be33d134b84b5ea954d0606e7fbc21efa176c051a46a8507.png",
       "id": "03a37b058a9f6c63be33d134b84b5ea954d0606e7fbc21efa176c051a46a8507",
       "name": "Esmée Verbeek",
@@ -1068,6 +1182,101 @@
         "acu": 13
       },
       "imageUrl": "/images/bronze_esmee-verbeek_03a37b058a9f6c63be33d134b84b5ea954d0606e7fbc21efa176c051a46a8507.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_eva-vink_99d75eef3aaffe9c581bdf00e4ca77829f934c463b3be076e3b8a2e1ff53bce8.png",
+      "id": "99d75eef3aaffe9c581bdf00e4ca77829f934c463b3be076e3b8a2e1ff53bce8",
+      "name": "Eva Vink",
+      "tier": "Bronze",
+      "overall": 17,
+      "stats": {
+        "pow": 20,
+        "ama": 6,
+        "size": 21,
+        "rang": 21,
+        "loy": 19,
+        "acu": 15
+      },
+      "imageUrl": "/images/bronze_eva-vink_99d75eef3aaffe9c581bdf00e4ca77829f934c463b3be076e3b8a2e1ff53bce8.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_felix-hermans_df3f72fee91b2255bf1dd62432acddb4d48e1f695830be6abf7f7b8bcd071bed.png",
+      "id": "df3f72fee91b2255bf1dd62432acddb4d48e1f695830be6abf7f7b8bcd071bed",
+      "name": "Felix Hermans",
+      "tier": "Bronze",
+      "overall": 19,
+      "stats": {
+        "pow": 13,
+        "ama": 19,
+        "size": 17,
+        "rang": 20,
+        "loy": 23,
+        "acu": 22
+      },
+      "imageUrl": "/images/bronze_felix-hermans_df3f72fee91b2255bf1dd62432acddb4d48e1f695830be6abf7f7b8bcd071bed.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_femke-moreno_166439c00caa8da0b6003e00e4a7a0802694c2f5ea80a12b10aa75e8b787c3a1.png",
+      "id": "166439c00caa8da0b6003e00e4a7a0802694c2f5ea80a12b10aa75e8b787c3a1",
+      "name": "Femke Moreno",
+      "tier": "Bronze",
+      "overall": 11,
+      "stats": {
+        "pow": 6,
+        "ama": 21,
+        "size": 8,
+        "rang": 9,
+        "loy": 13,
+        "acu": 9
+      },
+      "imageUrl": "/images/bronze_femke-moreno_166439c00caa8da0b6003e00e4a7a0802694c2f5ea80a12b10aa75e8b787c3a1.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_gabriel-van-loon_4d7fe8e7d4265a90627410f2124e17f919b319888e0d8c39aebf6ff50574e69a.png",
+      "id": "4d7fe8e7d4265a90627410f2124e17f919b319888e0d8c39aebf6ff50574e69a",
+      "name": "Gabriel van Loon",
+      "tier": "Bronze",
+      "overall": 10,
+      "stats": {
+        "pow": 15,
+        "ama": 4,
+        "size": 9,
+        "rang": 5,
+        "loy": 13,
+        "acu": 14
+      },
+      "imageUrl": "/images/bronze_gabriel-van-loon_4d7fe8e7d4265a90627410f2124e17f919b319888e0d8c39aebf6ff50574e69a.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_gijs-van-der-molen_8b6425b1db57ec1307f35e0e20e30ad54788c1e2b266c22386bd865c19a5e56e.png",
+      "id": "8b6425b1db57ec1307f35e0e20e30ad54788c1e2b266c22386bd865c19a5e56e",
+      "name": "Gijs van der Molen",
+      "tier": "Bronze",
+      "overall": 11,
+      "stats": {
+        "pow": 2,
+        "ama": 12,
+        "size": 13,
+        "rang": 15,
+        "loy": 12,
+        "acu": 12
+      },
+      "imageUrl": "/images/bronze_gijs-van-der-molen_8b6425b1db57ec1307f35e0e20e30ad54788c1e2b266c22386bd865c19a5e56e.png",
       "collectible": {
         "templateId": "image19.png"
       }
@@ -1106,6 +1315,44 @@
         "acu": 26
       },
       "imageUrl": "/images/bronze_lea-jacobs_b31b58ef4e5ef11a921f6264e6d77666b080b9c47445c763a01e2fd64bdc42cf.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_levi-hendriks_3ed484d3f9b6775766f35be0563c2887bc4f8e0fe5910e846cb29b0a02ff2f6b.png",
+      "id": "3ed484d3f9b6775766f35be0563c2887bc4f8e0fe5910e846cb29b0a02ff2f6b",
+      "name": "Levi Hendriks",
+      "tier": "Bronze",
+      "overall": 8,
+      "stats": {
+        "pow": 3,
+        "ama": 8,
+        "size": 7,
+        "rang": 5,
+        "loy": 15,
+        "acu": 10
+      },
+      "imageUrl": "/images/bronze_levi-hendriks_3ed484d3f9b6775766f35be0563c2887bc4f8e0fe5910e846cb29b0a02ff2f6b.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_liv-lindstrom_38ee3f2873fbe9ef4954e3b141376a9bd43f664c29b7da8b98f57ecb187f5626.png",
+      "id": "38ee3f2873fbe9ef4954e3b141376a9bd43f664c29b7da8b98f57ecb187f5626",
+      "name": "Liv Lindström",
+      "tier": "Bronze",
+      "overall": 7,
+      "stats": {
+        "pow": 2,
+        "ama": 11,
+        "size": 19,
+        "rang": 7,
+        "loy": 1,
+        "acu": 2
+      },
+      "imageUrl": "/images/bronze_liv-lindstrom_38ee3f2873fbe9ef4954e3b141376a9bd43f664c29b7da8b98f57ecb187f5626.png",
       "collectible": {
         "templateId": "image19.png"
       }
@@ -1168,6 +1415,44 @@
       }
     },
     {
+      "filename": "bronze_matteo-van-beek_fb36f3867b48bb736b48c26b0ae9abb37e361a29e5e61ca406b581d313597edb.png",
+      "id": "fb36f3867b48bb736b48c26b0ae9abb37e361a29e5e61ca406b581d313597edb",
+      "name": "Matteo van Beek",
+      "tier": "Bronze",
+      "overall": 19,
+      "stats": {
+        "pow": 21,
+        "ama": 34,
+        "size": 16,
+        "rang": 17,
+        "loy": 10,
+        "acu": 16
+      },
+      "imageUrl": "/images/bronze_matteo-van-beek_fb36f3867b48bb736b48c26b0ae9abb37e361a29e5e61ca406b581d313597edb.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_mees-hofman_138cfdaf82cca039e90d2f56257ee8479a87057f0f53ebdb1d1a3610872d6bac.png",
+      "id": "138cfdaf82cca039e90d2f56257ee8479a87057f0f53ebdb1d1a3610872d6bac",
+      "name": "Mees Hofman",
+      "tier": "Bronze",
+      "overall": 2,
+      "stats": {
+        "pow": 1,
+        "ama": 1,
+        "size": 2,
+        "rang": 4,
+        "loy": 1,
+        "acu": 3
+      },
+      "imageUrl": "/images/bronze_mees-hofman_138cfdaf82cca039e90d2f56257ee8479a87057f0f53ebdb1d1a3610872d6bac.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
       "filename": "bronze_merel-verbeek_8e299e17c4a35ee3bd74743f6c4fa45a5af28f7034431daae74b97d2dc7ba53d.png",
       "id": "8e299e17c4a35ee3bd74743f6c4fa45a5af28f7034431daae74b97d2dc7ba53d",
       "name": "Merel Verbeek",
@@ -1201,6 +1486,25 @@
         "acu": 16
       },
       "imageUrl": "/images/bronze_mia-van-der-laan_13685e9ab0b7edf64a1c140d27de85e7df2ef422351b210062cdac29ca14230b.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_milan-hendriks_8f3b4c8204232814eb362833d95f0190fb531a40fba8c32b663a2acb7aa9cac0.png",
+      "id": "8f3b4c8204232814eb362833d95f0190fb531a40fba8c32b663a2acb7aa9cac0",
+      "name": "Milan Hendriks",
+      "tier": "Bronze",
+      "overall": 17,
+      "stats": {
+        "pow": 1,
+        "ama": 23,
+        "size": 27,
+        "rang": 21,
+        "loy": 12,
+        "acu": 18
+      },
+      "imageUrl": "/images/bronze_milan-hendriks_8f3b4c8204232814eb362833d95f0190fb531a40fba8c32b663a2acb7aa9cac0.png",
       "collectible": {
         "templateId": "image19.png"
       }
@@ -1244,6 +1548,44 @@
       }
     },
     {
+      "filename": "bronze_nina-klein_470b29596a50d49e3aadc0d1d53ea1f8368190b71ac22d8f707d09a88d4d465c.png",
+      "id": "470b29596a50d49e3aadc0d1d53ea1f8368190b71ac22d8f707d09a88d4d465c",
+      "name": "Nina Klein",
+      "tier": "Bronze",
+      "overall": 7,
+      "stats": {
+        "pow": 13,
+        "ama": 8,
+        "size": 3,
+        "rang": 5,
+        "loy": 2,
+        "acu": 11
+      },
+      "imageUrl": "/images/bronze_nina-klein_470b29596a50d49e3aadc0d1d53ea1f8368190b71ac22d8f707d09a88d4d465c.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_noah-van-doorn_7ddba1f4490944b3319f895afec5f739500fcce27defc98dd1c8c1ce451b6cb8.png",
+      "id": "7ddba1f4490944b3319f895afec5f739500fcce27defc98dd1c8c1ce451b6cb8",
+      "name": "Noah van Doorn",
+      "tier": "Bronze",
+      "overall": 18,
+      "stats": {
+        "pow": 22,
+        "ama": 27,
+        "size": 20,
+        "rang": 12,
+        "loy": 6,
+        "acu": 21
+      },
+      "imageUrl": "/images/bronze_noah-van-doorn_7ddba1f4490944b3319f895afec5f739500fcce27defc98dd1c8c1ce451b6cb8.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
       "filename": "bronze_noor-brouwer_f0c78f7b739e90692df8906f7e1adead1d4783a20448557d886c55e7357cbfd7.png",
       "id": "f0c78f7b739e90692df8906f7e1adead1d4783a20448557d886c55e7357cbfd7",
       "name": "Noor Brouwer",
@@ -1258,6 +1600,44 @@
         "acu": 1
       },
       "imageUrl": "/images/bronze_noor-brouwer_f0c78f7b739e90692df8906f7e1adead1d4783a20448557d886c55e7357cbfd7.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_noor-de-vries_d4b8796d012bdf34aff0397efd7585030815bc048613e7d60f800406cad249c3.png",
+      "id": "d4b8796d012bdf34aff0397efd7585030815bc048613e7d60f800406cad249c3",
+      "name": "Noor de Vries",
+      "tier": "Bronze",
+      "overall": 14,
+      "stats": {
+        "pow": 18,
+        "ama": 14,
+        "size": 10,
+        "rang": 18,
+        "loy": 4,
+        "acu": 20
+      },
+      "imageUrl": "/images/bronze_noor-de-vries_d4b8796d012bdf34aff0397efd7585030815bc048613e7d60f800406cad249c3.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_nora-van-der-wal_c13fa3a14f6b011f21e476a88db065ff6a8caa10da06ffdcbb5c066929ebbc1e.png",
+      "id": "c13fa3a14f6b011f21e476a88db065ff6a8caa10da06ffdcbb5c066929ebbc1e",
+      "name": "Nora van der Wal",
+      "tier": "Bronze",
+      "overall": 10,
+      "stats": {
+        "pow": 3,
+        "ama": 17,
+        "size": 7,
+        "rang": 14,
+        "loy": 9,
+        "acu": 10
+      },
+      "imageUrl": "/images/bronze_nora-van-der-wal_c13fa3a14f6b011f21e476a88db065ff6a8caa10da06ffdcbb5c066929ebbc1e.png",
       "collectible": {
         "templateId": "image19.png"
       }
@@ -1320,6 +1700,82 @@
       }
     },
     {
+      "filename": "bronze_quinn-romano_7a4a4798a3ec10772fe9662e41e9cf22547c385938633cd0cd95eb80fd8546f9.png",
+      "id": "7a4a4798a3ec10772fe9662e41e9cf22547c385938633cd0cd95eb80fd8546f9",
+      "name": "Quinn Romano",
+      "tier": "Bronze",
+      "overall": 17,
+      "stats": {
+        "pow": 17,
+        "ama": 22,
+        "size": 22,
+        "rang": 20,
+        "loy": 10,
+        "acu": 11
+      },
+      "imageUrl": "/images/bronze_quinn-romano_7a4a4798a3ec10772fe9662e41e9cf22547c385938633cd0cd95eb80fd8546f9.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_rafael-prins_71f237ac39c7d93400313054b2f75d1b85b0e1d5e89cffe0a7edf1eeb5272b47.png",
+      "id": "71f237ac39c7d93400313054b2f75d1b85b0e1d5e89cffe0a7edf1eeb5272b47",
+      "name": "Rafael Prins",
+      "tier": "Bronze",
+      "overall": 12,
+      "stats": {
+        "pow": 12,
+        "ama": 1,
+        "size": 16,
+        "rang": 17,
+        "loy": 13,
+        "acu": 13
+      },
+      "imageUrl": "/images/bronze_rafael-prins_71f237ac39c7d93400313054b2f75d1b85b0e1d5e89cffe0a7edf1eeb5272b47.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_rafael-visser_cb01bf5377b858abd199a05330f7b23989a3305d0cae34b2e835d43e17c4b4ef.png",
+      "id": "cb01bf5377b858abd199a05330f7b23989a3305d0cae34b2e835d43e17c4b4ef",
+      "name": "Rafael Visser",
+      "tier": "Bronze",
+      "overall": 9,
+      "stats": {
+        "pow": 1,
+        "ama": 3,
+        "size": 16,
+        "rang": 17,
+        "loy": 12,
+        "acu": 5
+      },
+      "imageUrl": "/images/bronze_rafael-visser_cb01bf5377b858abd199a05330f7b23989a3305d0cae34b2e835d43e17c4b4ef.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_ruben-de-vries_5c66a39b0ea32188ee73165325f8cf5ace06879751ad2f4f7e81516622980ca8.png",
+      "id": "5c66a39b0ea32188ee73165325f8cf5ace06879751ad2f4f7e81516622980ca8",
+      "name": "Ruben de Vries",
+      "tier": "Bronze",
+      "overall": 12,
+      "stats": {
+        "pow": 6,
+        "ama": 10,
+        "size": 6,
+        "rang": 28,
+        "loy": 11,
+        "acu": 11
+      },
+      "imageUrl": "/images/bronze_ruben-de-vries_5c66a39b0ea32188ee73165325f8cf5ace06879751ad2f4f7e81516622980ca8.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
       "filename": "bronze_sanne-van-den-berg_fdf90d7fb44eb78911c13fcb3b5e1507221297a030ba91e3014490ad830e5632.png",
       "id": "fdf90d7fb44eb78911c13fcb3b5e1507221297a030ba91e3014490ad830e5632",
       "name": "Sanne van den Berg",
@@ -1334,6 +1790,25 @@
         "acu": 14
       },
       "imageUrl": "/images/bronze_sanne-van-den-berg_fdf90d7fb44eb78911c13fcb3b5e1507221297a030ba91e3014490ad830e5632.png",
+      "collectible": {
+        "templateId": "image19.png"
+      }
+    },
+    {
+      "filename": "bronze_sophie-s-rensen_cc5639529bf48ccc3bfe2337d6121daf5cd50caa6f7e466a668ee2cebe5c844d.png",
+      "id": "cc5639529bf48ccc3bfe2337d6121daf5cd50caa6f7e466a668ee2cebe5c844d",
+      "name": "Sophie Sørensen",
+      "tier": "Bronze",
+      "overall": 2,
+      "stats": {
+        "pow": 2,
+        "ama": 1,
+        "size": 1,
+        "rang": 3,
+        "loy": 1,
+        "acu": 4
+      },
+      "imageUrl": "/images/bronze_sophie-s-rensen_cc5639529bf48ccc3bfe2337d6121daf5cd50caa6f7e466a668ee2cebe5c844d.png",
       "collectible": {
         "templateId": "image19.png"
       }
@@ -1415,6 +1890,25 @@
       }
     },
     {
+      "filename": "gold_adam-van-ginkel_dd7e355d1c35409a8d64c30640350c15d370a2e0faf92afc648a73fd2442cd45.png",
+      "id": "dd7e355d1c35409a8d64c30640350c15d370a2e0faf92afc648a73fd2442cd45",
+      "name": "Adam van Ginkel",
+      "tier": "Gold",
+      "overall": 55,
+      "stats": {
+        "pow": 56,
+        "ama": 53,
+        "size": 55,
+        "rang": 55,
+        "loy": 61,
+        "acu": 50
+      },
+      "imageUrl": "/images/gold_adam-van-ginkel_dd7e355d1c35409a8d64c30640350c15d370a2e0faf92afc648a73fd2442cd45.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
       "filename": "gold_amina-nguyen_2db5bbe72936d65bfc800581aee4810331ef1bdd69b508ab9fe3635aae40a8ce.png",
       "id": "2db5bbe72936d65bfc800581aee4810331ef1bdd69b508ab9fe3635aae40a8ce",
       "name": "Amina Nguyen",
@@ -1429,6 +1923,25 @@
         "acu": 45
       },
       "imageUrl": "/images/gold_amina-nguyen_2db5bbe72936d65bfc800581aee4810331ef1bdd69b508ab9fe3635aae40a8ce.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_amir-moreno_e22e7425aba0beb7bb68dd4ebd2b704827ab3962b31bf2de59cb4982250dc2ec.png",
+      "id": "e22e7425aba0beb7bb68dd4ebd2b704827ab3962b31bf2de59cb4982250dc2ec",
+      "name": "Amir Moreno",
+      "tier": "Gold",
+      "overall": 57,
+      "stats": {
+        "pow": 57,
+        "ama": 58,
+        "size": 49,
+        "rang": 57,
+        "loy": 61,
+        "acu": 60
+      },
+      "imageUrl": "/images/gold_amir-moreno_e22e7425aba0beb7bb68dd4ebd2b704827ab3962b31bf2de59cb4982250dc2ec.png",
       "collectible": {
         "templateId": "image18.jpeg"
       }
@@ -1491,6 +2004,25 @@
       }
     },
     {
+      "filename": "gold_billie-van-der-veen_74481e070e8bad6de375d31055e61ce62e1a8b241cef58563b8725caf6e207e2.png",
+      "id": "74481e070e8bad6de375d31055e61ce62e1a8b241cef58563b8725caf6e207e2",
+      "name": "Billie van der Veen",
+      "tier": "Gold",
+      "overall": 58,
+      "stats": {
+        "pow": 63,
+        "ama": 54,
+        "size": 52,
+        "rang": 53,
+        "loy": 58,
+        "acu": 68
+      },
+      "imageUrl": "/images/gold_billie-van-der-veen_74481e070e8bad6de375d31055e61ce62e1a8b241cef58563b8725caf6e207e2.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
       "filename": "gold_daan-van-leeuwen_4dccf93792b533847bd1e06e87cd1366713c8bf90a325f477eaa1105f541ed33.png",
       "id": "4dccf93792b533847bd1e06e87cd1366713c8bf90a325f477eaa1105f541ed33",
       "name": "Daan van Leeuwen",
@@ -1524,6 +2056,44 @@
         "acu": 60
       },
       "imageUrl": "/images/gold_elena-verstappen_c0aee2abab33f8f74ce24b83b01c8ba8469cce2ff696802214069f1846e1116e.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_ellis-de-graaf_55d78ab72a4da725b35d215663f9287aa4bd1f08ada3410e7aee5f9234ca0437.png",
+      "id": "55d78ab72a4da725b35d215663f9287aa4bd1f08ada3410e7aee5f9234ca0437",
+      "name": "Ellis de Graaf",
+      "tier": "Gold",
+      "overall": 52,
+      "stats": {
+        "pow": 51,
+        "ama": 60,
+        "size": 56,
+        "rang": 52,
+        "loy": 59,
+        "acu": 34
+      },
+      "imageUrl": "/images/gold_ellis-de-graaf_55d78ab72a4da725b35d215663f9287aa4bd1f08ada3410e7aee5f9234ca0437.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_ellis-prins_8863f02e91e232be96a4672d82545334990a5311e4bfc765832db4f1d0c2c6dd.png",
+      "id": "8863f02e91e232be96a4672d82545334990a5311e4bfc765832db4f1d0c2c6dd",
+      "name": "Ellis Prins",
+      "tier": "Gold",
+      "overall": 50,
+      "stats": {
+        "pow": 52,
+        "ama": 58,
+        "size": 49,
+        "rang": 35,
+        "loy": 54,
+        "acu": 52
+      },
+      "imageUrl": "/images/gold_ellis-prins_8863f02e91e232be96a4672d82545334990a5311e4bfc765832db4f1d0c2c6dd.png",
       "collectible": {
         "templateId": "image18.jpeg"
       }
@@ -1586,6 +2156,82 @@
       }
     },
     {
+      "filename": "gold_finn-van-veen_7b5b81d582d13986a9e3a503a867cd8503ca541aa12af0e6781d67f3e223e33e.png",
+      "id": "7b5b81d582d13986a9e3a503a867cd8503ca541aa12af0e6781d67f3e223e33e",
+      "name": "Finn van Veen",
+      "tier": "Gold",
+      "overall": 56,
+      "stats": {
+        "pow": 74,
+        "ama": 58,
+        "size": 44,
+        "rang": 48,
+        "loy": 55,
+        "acu": 57
+      },
+      "imageUrl": "/images/gold_finn-van-veen_7b5b81d582d13986a9e3a503a867cd8503ca541aa12af0e6781d67f3e223e33e.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_helena-de-graaf_9c88c49e3da2321ef3b1d83dd8d7c38997bdd923e767608246761d3b6743e8c0.png",
+      "id": "9c88c49e3da2321ef3b1d83dd8d7c38997bdd923e767608246761d3b6743e8c0",
+      "name": "Helena de Graaf",
+      "tier": "Gold",
+      "overall": 58,
+      "stats": {
+        "pow": 43,
+        "ama": 61,
+        "size": 61,
+        "rang": 57,
+        "loy": 59,
+        "acu": 67
+      },
+      "imageUrl": "/images/gold_helena-de-graaf_9c88c49e3da2321ef3b1d83dd8d7c38997bdd923e767608246761d3b6743e8c0.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_ilias-haan_fde7033c0115dedf74b744aa20547a655519f12a95cb457cced8fc5bebd124bc.png",
+      "id": "fde7033c0115dedf74b744aa20547a655519f12a95cb457cced8fc5bebd124bc",
+      "name": "Ilias Haan",
+      "tier": "Gold",
+      "overall": 50,
+      "stats": {
+        "pow": 47,
+        "ama": 56,
+        "size": 49,
+        "rang": 44,
+        "loy": 56,
+        "acu": 48
+      },
+      "imageUrl": "/images/gold_ilias-haan_fde7033c0115dedf74b744aa20547a655519f12a95cb457cced8fc5bebd124bc.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_ines-van-pelt_6aa0d74c7faefdd5328c29de7bc04cea9cb781ca0d61ecba98e68b397fed5b40.png",
+      "id": "6aa0d74c7faefdd5328c29de7bc04cea9cb781ca0d61ecba98e68b397fed5b40",
+      "name": "Inès van Pelt",
+      "tier": "Gold",
+      "overall": 51,
+      "stats": {
+        "pow": 49,
+        "ama": 57,
+        "size": 46,
+        "rang": 47,
+        "loy": 56,
+        "acu": 51
+      },
+      "imageUrl": "/images/gold_ines-van-pelt_6aa0d74c7faefdd5328c29de7bc04cea9cb781ca0d61ecba98e68b397fed5b40.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
       "filename": "gold_jesse-schouten_cc1b6bbbe6a44fb13aff3dc31b0b4489bde7988c4e91e161ef5f023024cde939.png",
       "id": "cc1b6bbbe6a44fb13aff3dc31b0b4489bde7988c4e91e161ef5f023024cde939",
       "name": "Jesse Schouten",
@@ -1643,6 +2289,158 @@
       }
     },
     {
+      "filename": "gold_julia-vega_63d1245ae1a8e0ed1fc293017114d824914ac0f0e18ae5302d29937d27a2e9be.png",
+      "id": "63d1245ae1a8e0ed1fc293017114d824914ac0f0e18ae5302d29937d27a2e9be",
+      "name": "Julia Vega",
+      "tier": "Gold",
+      "overall": 51,
+      "stats": {
+        "pow": 47,
+        "ama": 58,
+        "size": 50,
+        "rang": 48,
+        "loy": 52,
+        "acu": 51
+      },
+      "imageUrl": "/images/gold_julia-vega_63d1245ae1a8e0ed1fc293017114d824914ac0f0e18ae5302d29937d27a2e9be.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_lars-bernard_6706d36eff69f6ec36a2d0a5f73cc442c13ecabe5c1377d8981cc4dceab938e7.png",
+      "id": "6706d36eff69f6ec36a2d0a5f73cc442c13ecabe5c1377d8981cc4dceab938e7",
+      "name": "Lars Bernard",
+      "tier": "Gold",
+      "overall": 54,
+      "stats": {
+        "pow": 46,
+        "ama": 56,
+        "size": 66,
+        "rang": 49,
+        "loy": 55,
+        "acu": 52
+      },
+      "imageUrl": "/images/gold_lars-bernard_6706d36eff69f6ec36a2d0a5f73cc442c13ecabe5c1377d8981cc4dceab938e7.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_levi-bergman_3216c77f59903ebb1c3b648fdcdc896770ef7183975d585bbf161dff04932fcd.png",
+      "id": "3216c77f59903ebb1c3b648fdcdc896770ef7183975d585bbf161dff04932fcd",
+      "name": "Levi Bergman",
+      "tier": "Gold",
+      "overall": 58,
+      "stats": {
+        "pow": 50,
+        "ama": 51,
+        "size": 64,
+        "rang": 64,
+        "loy": 61,
+        "acu": 58
+      },
+      "imageUrl": "/images/gold_levi-bergman_3216c77f59903ebb1c3b648fdcdc896770ef7183975d585bbf161dff04932fcd.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_levi-laurent_27a034469d8b6aca97bed7fe4d48c94c36f5d2f8b8e0c5c1b4e140a4834da5c5.png",
+      "id": "27a034469d8b6aca97bed7fe4d48c94c36f5d2f8b8e0c5c1b4e140a4834da5c5",
+      "name": "Levi Laurent",
+      "tier": "Gold",
+      "overall": 53,
+      "stats": {
+        "pow": 51,
+        "ama": 56,
+        "size": 40,
+        "rang": 57,
+        "loy": 46,
+        "acu": 68
+      },
+      "imageUrl": "/images/gold_levi-laurent_27a034469d8b6aca97bed7fe4d48c94c36f5d2f8b8e0c5c1b4e140a4834da5c5.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_liam-koopman_6b62246b438d8cf89b8f553411add9b9a6dc55d6e73245571918cacafd478c12.png",
+      "id": "6b62246b438d8cf89b8f553411add9b9a6dc55d6e73245571918cacafd478c12",
+      "name": "Liam Koopman",
+      "tier": "Gold",
+      "overall": 50,
+      "stats": {
+        "pow": 51,
+        "ama": 46,
+        "size": 49,
+        "rang": 46,
+        "loy": 44,
+        "acu": 64
+      },
+      "imageUrl": "/images/gold_liam-koopman_6b62246b438d8cf89b8f553411add9b9a6dc55d6e73245571918cacafd478c12.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_lotte-khan_4b4c91db27a0a0bf143a801b7219470ff494e713648f81f5f9dc7929b688c463.png",
+      "id": "4b4c91db27a0a0bf143a801b7219470ff494e713648f81f5f9dc7929b688c463",
+      "name": "Lotte Khan",
+      "tier": "Gold",
+      "overall": 58,
+      "stats": {
+        "pow": 44,
+        "ama": 75,
+        "size": 43,
+        "rang": 67,
+        "loy": 62,
+        "acu": 57
+      },
+      "imageUrl": "/images/gold_lotte-khan_4b4c91db27a0a0bf143a801b7219470ff494e713648f81f5f9dc7929b688c463.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_lucas-kelly_f6dfc4bcc37b95703141130750712548a95645e38748d43052ed8c7623b9724d.png",
+      "id": "f6dfc4bcc37b95703141130750712548a95645e38748d43052ed8c7623b9724d",
+      "name": "Lucas Kelly",
+      "tier": "Gold",
+      "overall": 52,
+      "stats": {
+        "pow": 51,
+        "ama": 30,
+        "size": 53,
+        "rang": 56,
+        "loy": 67,
+        "acu": 55
+      },
+      "imageUrl": "/images/gold_lucas-kelly_f6dfc4bcc37b95703141130750712548a95645e38748d43052ed8c7623b9724d.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_lucas-vink_24350d3b49f46814557ba74f23d91687fab23e0af95524057fc502d8c27252f8.png",
+      "id": "24350d3b49f46814557ba74f23d91687fab23e0af95524057fc502d8c27252f8",
+      "name": "Lucas Vink",
+      "tier": "Gold",
+      "overall": 55,
+      "stats": {
+        "pow": 62,
+        "ama": 49,
+        "size": 58,
+        "rang": 50,
+        "loy": 57,
+        "acu": 54
+      },
+      "imageUrl": "/images/gold_lucas-vink_24350d3b49f46814557ba74f23d91687fab23e0af95524057fc502d8c27252f8.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
       "filename": "gold_luuk-jacobs_cfdc601d1426aca955019955d9e31af2aa5e4d27e76afe04e4e591150a73881c.png",
       "id": "cfdc601d1426aca955019955d9e31af2aa5e4d27e76afe04e4e591150a73881c",
       "name": "Luuk Jacobs",
@@ -1681,6 +2479,44 @@
       }
     },
     {
+      "filename": "gold_mees-van-doorn_351f3a9cb071f038ede129321ad5c9f76c2d52f80e213d87603ee5ca1a125530.png",
+      "id": "351f3a9cb071f038ede129321ad5c9f76c2d52f80e213d87603ee5ca1a125530",
+      "name": "Mees van Doorn",
+      "tier": "Gold",
+      "overall": 54,
+      "stats": {
+        "pow": 58,
+        "ama": 36,
+        "size": 57,
+        "rang": 60,
+        "loy": 55,
+        "acu": 58
+      },
+      "imageUrl": "/images/gold_mees-van-doorn_351f3a9cb071f038ede129321ad5c9f76c2d52f80e213d87603ee5ca1a125530.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_mia-van-den-broek_6b33b06d4f361b76735b4db04c6b93a1b50ff9f0f0622c1b13130d9ee3d998dd.png",
+      "id": "6b33b06d4f361b76735b4db04c6b93a1b50ff9f0f0622c1b13130d9ee3d998dd",
+      "name": "Mia van den Broek",
+      "tier": "Gold",
+      "overall": 59,
+      "stats": {
+        "pow": 66,
+        "ama": 44,
+        "size": 59,
+        "rang": 58,
+        "loy": 66,
+        "acu": 61
+      },
+      "imageUrl": "/images/gold_mia-van-den-broek_6b33b06d4f361b76735b4db04c6b93a1b50ff9f0f0622c1b13130d9ee3d998dd.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
       "filename": "gold_mikkel-moreno_afd3499b78ee4b84310f022d6ded16dbfe44ae9e1843a5b7f498610344b324d3.png",
       "id": "afd3499b78ee4b84310f022d6ded16dbfe44ae9e1843a5b7f498610344b324d3",
       "name": "Mikkel Moreno",
@@ -1695,6 +2531,25 @@
         "acu": 67
       },
       "imageUrl": "/images/gold_mikkel-moreno_afd3499b78ee4b84310f022d6ded16dbfe44ae9e1843a5b7f498610344b324d3.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_noud-haan_7c60a57484edd83cefbd574aa1551efe101e28e282eab8cfeeedd1aea695912d.png",
+      "id": "7c60a57484edd83cefbd574aa1551efe101e28e282eab8cfeeedd1aea695912d",
+      "name": "Noud Haan",
+      "tier": "Gold",
+      "overall": 54,
+      "stats": {
+        "pow": 55,
+        "ama": 54,
+        "size": 53,
+        "rang": 57,
+        "loy": 66,
+        "acu": 39
+      },
+      "imageUrl": "/images/gold_noud-haan_7c60a57484edd83cefbd574aa1551efe101e28e282eab8cfeeedd1aea695912d.png",
       "collectible": {
         "templateId": "image18.jpeg"
       }
@@ -1738,6 +2593,25 @@
       }
     },
     {
+      "filename": "gold_puck-van-leeuwen_1ca6db7b3f1e398d4ea1d8c6481996a44478c762262c09ad8ba50d993f652e17.png",
+      "id": "1ca6db7b3f1e398d4ea1d8c6481996a44478c762262c09ad8ba50d993f652e17",
+      "name": "Puck van Leeuwen",
+      "tier": "Gold",
+      "overall": 54,
+      "stats": {
+        "pow": 62,
+        "ama": 53,
+        "size": 57,
+        "rang": 40,
+        "loy": 56,
+        "acu": 56
+      },
+      "imageUrl": "/images/gold_puck-van-leeuwen_1ca6db7b3f1e398d4ea1d8c6481996a44478c762262c09ad8ba50d993f652e17.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
       "filename": "gold_rafael-van-veen_c03909fd7d004eceeaea116ba5d703c856cd9a01e7c7b1c2eda6fe583632bc80.png",
       "id": "c03909fd7d004eceeaea116ba5d703c856cd9a01e7c7b1c2eda6fe583632bc80",
       "name": "Rafael van Veen",
@@ -1752,6 +2626,25 @@
         "acu": 51
       },
       "imageUrl": "/images/gold_rafael-van-veen_c03909fd7d004eceeaea116ba5d703c856cd9a01e7c7b1c2eda6fe583632bc80.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_remi-romano_ba30669896f63844cc1b10cf308e51fa2d8a5f14b62f85792b778105d3534c5b.png",
+      "id": "ba30669896f63844cc1b10cf308e51fa2d8a5f14b62f85792b778105d3534c5b",
+      "name": "Remi Romano",
+      "tier": "Gold",
+      "overall": 51,
+      "stats": {
+        "pow": 16,
+        "ama": 61,
+        "size": 61,
+        "rang": 65,
+        "loy": 61,
+        "acu": 42
+      },
+      "imageUrl": "/images/gold_remi-romano_ba30669896f63844cc1b10cf308e51fa2d8a5f14b62f85792b778105d3534c5b.png",
       "collectible": {
         "templateId": "image18.jpeg"
       }
@@ -1795,6 +2688,25 @@
       }
     },
     {
+      "filename": "gold_rosa-de-bruin_cd6fce68f6722bd8b923dc218a9d145e4d91c61ef56173115f60a1dc617d49bb.png",
+      "id": "cd6fce68f6722bd8b923dc218a9d145e4d91c61ef56173115f60a1dc617d49bb",
+      "name": "Rosa de Bruin",
+      "tier": "Gold",
+      "overall": 51,
+      "stats": {
+        "pow": 54,
+        "ama": 55,
+        "size": 57,
+        "rang": 34,
+        "loy": 58,
+        "acu": 48
+      },
+      "imageUrl": "/images/gold_rosa-de-bruin_cd6fce68f6722bd8b923dc218a9d145e4d91c61ef56173115f60a1dc617d49bb.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
       "filename": "gold_ruben-van-veen_36fc2e6153e7eb62b4d4bdf8ec68852a6d62d991e1ff3b39332e52a039491cb4.png",
       "id": "36fc2e6153e7eb62b4d4bdf8ec68852a6d62d991e1ff3b39332e52a039491cb4",
       "name": "Ruben van Veen",
@@ -1828,6 +2740,44 @@
         "acu": 58
       },
       "imageUrl": "/images/gold_salma-dubois_9d39535f8375d85aced719c9ec00e7ec320cad9e162f831af30bbebb77c288de.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_sven-dubois_085e0608be464c22c3570f453f717c09790e31eeb27c757e43dd1f3e88c14739.png",
+      "id": "085e0608be464c22c3570f453f717c09790e31eeb27c757e43dd1f3e88c14739",
+      "name": "Sven Dubois",
+      "tier": "Gold",
+      "overall": 56,
+      "stats": {
+        "pow": 69,
+        "ama": 48,
+        "size": 61,
+        "rang": 51,
+        "loy": 60,
+        "acu": 47
+      },
+      "imageUrl": "/images/gold_sven-dubois_085e0608be464c22c3570f453f717c09790e31eeb27c757e43dd1f3e88c14739.png",
+      "collectible": {
+        "templateId": "image18.jpeg"
+      }
+    },
+    {
+      "filename": "gold_tijn-van-loon_c209547e030187374bd222d857fa04a4da0a60612a6b651dae493408a8980c7b.png",
+      "id": "c209547e030187374bd222d857fa04a4da0a60612a6b651dae493408a8980c7b",
+      "name": "Tijn van Loon",
+      "tier": "Gold",
+      "overall": 51,
+      "stats": {
+        "pow": 62,
+        "ama": 50,
+        "size": 48,
+        "rang": 59,
+        "loy": 33,
+        "acu": 54
+      },
+      "imageUrl": "/images/gold_tijn-van-loon_c209547e030187374bd222d857fa04a4da0a60612a6b651dae493408a8980c7b.png",
       "collectible": {
         "templateId": "image18.jpeg"
       }
@@ -1890,6 +2840,101 @@
       }
     },
     {
+      "filename": "lightning_avery-post_26047c7ac790a13cf67044a53813038ff616f7b89055c60cf34ed1b250291868.png",
+      "id": "26047c7ac790a13cf67044a53813038ff616f7b89055c60cf34ed1b250291868",
+      "name": "Avery Post",
+      "tier": "Lightling",
+      "overall": 83,
+      "stats": {
+        "pow": 70,
+        "ama": 81,
+        "size": 79,
+        "rang": 82,
+        "loy": 89,
+        "acu": 97
+      },
+      "imageUrl": "/images/lightning_avery-post_26047c7ac790a13cf67044a53813038ff616f7b89055c60cf34ed1b250291868.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_bram-van-der-zwaan_fc142090f8d67982fdcf5df86d377ad27e44ce18f2aac649b6d1907b8ad3a6e1.png",
+      "id": "fc142090f8d67982fdcf5df86d377ad27e44ce18f2aac649b6d1907b8ad3a6e1",
+      "name": "Bram van der Zwaan",
+      "tier": "Lightling",
+      "overall": 79,
+      "stats": {
+        "pow": 77,
+        "ama": 79,
+        "size": 67,
+        "rang": 82,
+        "loy": 82,
+        "acu": 87
+      },
+      "imageUrl": "/images/lightning_bram-van-der-zwaan_fc142090f8d67982fdcf5df86d377ad27e44ce18f2aac649b6d1907b8ad3a6e1.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_clara-de-wit_93f6eb42511b9133998fcf32ad5c93066742693bf5bf78fdcacdbb97bac692eb.png",
+      "id": "93f6eb42511b9133998fcf32ad5c93066742693bf5bf78fdcacdbb97bac692eb",
+      "name": "Clara de Wit",
+      "tier": "Lightling",
+      "overall": 81,
+      "stats": {
+        "pow": 64,
+        "ama": 84,
+        "size": 89,
+        "rang": 81,
+        "loy": 87,
+        "acu": 81
+      },
+      "imageUrl": "/images/lightning_clara-de-wit_93f6eb42511b9133998fcf32ad5c93066742693bf5bf78fdcacdbb97bac692eb.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_dani-van-eijk_7200afd508cfae83a287b32c90210fc160ad79c48fc5684f887adbb615f3d6fd.png",
+      "id": "7200afd508cfae83a287b32c90210fc160ad79c48fc5684f887adbb615f3d6fd",
+      "name": "Dani van Eijk",
+      "tier": "Lightling",
+      "overall": 78,
+      "stats": {
+        "pow": 71,
+        "ama": 99,
+        "size": 75,
+        "rang": 61,
+        "loy": 79,
+        "acu": 83
+      },
+      "imageUrl": "/images/lightning_dani-van-eijk_7200afd508cfae83a287b32c90210fc160ad79c48fc5684f887adbb615f3d6fd.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_elena-marie-dekker_764038fe67aaaaf60c56ee7ccf75518d6654ddb5b377fc4910c266f9685e165c.png",
+      "id": "764038fe67aaaaf60c56ee7ccf75518d6654ddb5b377fc4910c266f9685e165c",
+      "name": "Elena-Marie Dekker",
+      "tier": "Lightling",
+      "overall": 83,
+      "stats": {
+        "pow": 79,
+        "ama": 86,
+        "size": 76,
+        "rang": 97,
+        "loy": 78,
+        "acu": 82
+      },
+      "imageUrl": "/images/lightning_elena-marie-dekker_764038fe67aaaaf60c56ee7ccf75518d6654ddb5b377fc4910c266f9685e165c.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
       "filename": "lightning_elena-marie-van-der-velden_3d9a698e78591018c18cf296045f410226b16262b3c91404aa5b412197eea9a1.png",
       "id": "3d9a698e78591018c18cf296045f410226b16262b3c91404aa5b412197eea9a1",
       "name": "Elena-Marie van der Velden",
@@ -1909,6 +2954,44 @@
       }
     },
     {
+      "filename": "lightning_emil-kowalski_8f6a2d1822e29d8acb7b12fcca0b104cde2d3eaee8bed45db37cbe76117ea3a9.png",
+      "id": "8f6a2d1822e29d8acb7b12fcca0b104cde2d3eaee8bed45db37cbe76117ea3a9",
+      "name": "Emil Kowalski",
+      "tier": "Lightling",
+      "overall": 81,
+      "stats": {
+        "pow": 85,
+        "ama": 68,
+        "size": 89,
+        "rang": 77,
+        "loy": 68,
+        "acu": 99
+      },
+      "imageUrl": "/images/lightning_emil-kowalski_8f6a2d1822e29d8acb7b12fcca0b104cde2d3eaee8bed45db37cbe76117ea3a9.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_emma-van-veen_454894bd9c5e7d6c3e9bc42d069c7fb43b3701d54b4c85535249985b393c8d2f.png",
+      "id": "454894bd9c5e7d6c3e9bc42d069c7fb43b3701d54b4c85535249985b393c8d2f",
+      "name": "Emma van Veen",
+      "tier": "Lightling",
+      "overall": 81,
+      "stats": {
+        "pow": 75,
+        "ama": 79,
+        "size": 76,
+        "rang": 77,
+        "loy": 99,
+        "acu": 80
+      },
+      "imageUrl": "/images/lightning_emma-van-veen_454894bd9c5e7d6c3e9bc42d069c7fb43b3701d54b4c85535249985b393c8d2f.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
       "filename": "lightning_femke-koster_e79296a69877d0f64148baf8e01def21d5eb3b714ffda70248e51b558e500b5c.png",
       "id": "e79296a69877d0f64148baf8e01def21d5eb3b714ffda70248e51b558e500b5c",
       "name": "Femke Koster",
@@ -1923,6 +3006,25 @@
         "acu": 80
       },
       "imageUrl": "/images/lightning_femke-koster_e79296a69877d0f64148baf8e01def21d5eb3b714ffda70248e51b558e500b5c.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_fien-hansen_b630904f64d79e86167a39db43e272e3fbbadbb7ce149fea4ceb44f787ddcc45.png",
+      "id": "b630904f64d79e86167a39db43e272e3fbbadbb7ce149fea4ceb44f787ddcc45",
+      "name": "Fien Hansen",
+      "tier": "Lightling",
+      "overall": 85,
+      "stats": {
+        "pow": 96,
+        "ama": 44,
+        "size": 99,
+        "rang": 96,
+        "loy": 89,
+        "acu": 86
+      },
+      "imageUrl": "/images/lightning_fien-hansen_b630904f64d79e86167a39db43e272e3fbbadbb7ce149fea4ceb44f787ddcc45.png",
       "collectible": {
         "templateId": "image1.png"
       }
@@ -1966,6 +3068,44 @@
       }
     },
     {
+      "filename": "lightning_imani-laurent_02c5240340620ddc194c4c9080a031a58457124019e544df3c326de9cfe0f72b.png",
+      "id": "02c5240340620ddc194c4c9080a031a58457124019e544df3c326de9cfe0f72b",
+      "name": "Imani Laurent",
+      "tier": "Lightling",
+      "overall": 82,
+      "stats": {
+        "pow": 84,
+        "ama": 86,
+        "size": 83,
+        "rang": 82,
+        "loy": 73,
+        "acu": 84
+      },
+      "imageUrl": "/images/lightning_imani-laurent_02c5240340620ddc194c4c9080a031a58457124019e544df3c326de9cfe0f72b.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_imani-van-beek_7be59f6acc87b2c6d4f1bfdcc10987be0e2f6727f15535ca9f3191bb0c91506a.png",
+      "id": "7be59f6acc87b2c6d4f1bfdcc10987be0e2f6727f15535ca9f3191bb0c91506a",
+      "name": "Imani van Beek",
+      "tier": "Lightling",
+      "overall": 87,
+      "stats": {
+        "pow": 84,
+        "ama": 78,
+        "size": 95,
+        "rang": 90,
+        "loy": 88,
+        "acu": 87
+      },
+      "imageUrl": "/images/lightning_imani-van-beek_7be59f6acc87b2c6d4f1bfdcc10987be0e2f6727f15535ca9f3191bb0c91506a.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
       "filename": "lightning_ines-walker_932a4786e16162b01f80cc959c33a9999009ab4784bfb36ff851a01ceb494756.png",
       "id": "932a4786e16162b01f80cc959c33a9999009ab4784bfb36ff851a01ceb494756",
       "name": "Inès Walker",
@@ -1980,6 +3120,101 @@
         "acu": 88
       },
       "imageUrl": "/images/lightning_ines-walker_932a4786e16162b01f80cc959c33a9999009ab4784bfb36ff851a01ceb494756.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_iris-de-haas_994e18d38306415f5bb959a0c50c2549ea9eac343cf0d4c9566be5bf31b6fe47.png",
+      "id": "994e18d38306415f5bb959a0c50c2549ea9eac343cf0d4c9566be5bf31b6fe47",
+      "name": "Iris de Haas",
+      "tier": "Lightling",
+      "overall": 82,
+      "stats": {
+        "pow": 87,
+        "ama": 59,
+        "size": 87,
+        "rang": 88,
+        "loy": 87,
+        "acu": 84
+      },
+      "imageUrl": "/images/lightning_iris-de-haas_994e18d38306415f5bb959a0c50c2549ea9eac343cf0d4c9566be5bf31b6fe47.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_isa-van-der-baan_64d0dbaf5f9194c86e454cfe459303b9c78e9a4ba878e5e7e6877a892f2597c0.png",
+      "id": "64d0dbaf5f9194c86e454cfe459303b9c78e9a4ba878e5e7e6877a892f2597c0",
+      "name": "Isa van der Baan",
+      "tier": "Lightling",
+      "overall": 87,
+      "stats": {
+        "pow": 83,
+        "ama": 84,
+        "size": 87,
+        "rang": 85,
+        "loy": 87,
+        "acu": 96
+      },
+      "imageUrl": "/images/lightning_isa-van-der-baan_64d0dbaf5f9194c86e454cfe459303b9c78e9a4ba878e5e7e6877a892f2597c0.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_isa-van-dongen_61517b00ff373d1c33f79fe8359b10d967a244072be650b776720c334f7877f1.png",
+      "id": "61517b00ff373d1c33f79fe8359b10d967a244072be650b776720c334f7877f1",
+      "name": "Isa van Dongen",
+      "tier": "Lightling",
+      "overall": 78,
+      "stats": {
+        "pow": 73,
+        "ama": 99,
+        "size": 76,
+        "rang": 70,
+        "loy": 85,
+        "acu": 65
+      },
+      "imageUrl": "/images/lightning_isa-van-dongen_61517b00ff373d1c33f79fe8359b10d967a244072be650b776720c334f7877f1.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_lars-van-dongen_d18eb32805de424f7529aa76b0195e3c564699b55ff0bb2e0a4efa742eebcad4.png",
+      "id": "d18eb32805de424f7529aa76b0195e3c564699b55ff0bb2e0a4efa742eebcad4",
+      "name": "Lars van Dongen",
+      "tier": "Lightling",
+      "overall": 88,
+      "stats": {
+        "pow": 81,
+        "ama": 96,
+        "size": 95,
+        "rang": 88,
+        "loy": 85,
+        "acu": 83
+      },
+      "imageUrl": "/images/lightning_lars-van-dongen_d18eb32805de424f7529aa76b0195e3c564699b55ff0bb2e0a4efa742eebcad4.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_levi-fischer_43fcd4418ff542dc904329829b43984b734df75b6d710ef82318fd2dc57301d7.png",
+      "id": "43fcd4418ff542dc904329829b43984b734df75b6d710ef82318fd2dc57301d7",
+      "name": "Levi Fischer",
+      "tier": "Lightling",
+      "overall": 79,
+      "stats": {
+        "pow": 76,
+        "ama": 84,
+        "size": 81,
+        "rang": 77,
+        "loy": 77,
+        "acu": 79
+      },
+      "imageUrl": "/images/lightning_levi-fischer_43fcd4418ff542dc904329829b43984b734df75b6d710ef82318fd2dc57301d7.png",
       "collectible": {
         "templateId": "image1.png"
       }
@@ -2004,6 +3239,63 @@
       }
     },
     {
+      "filename": "lightning_maud-koopman_7823923990a0899cecb9de0df24720cb7d043eb2200db9e1d9d50c18bf37296f.png",
+      "id": "7823923990a0899cecb9de0df24720cb7d043eb2200db9e1d9d50c18bf37296f",
+      "name": "Maud Koopman",
+      "tier": "Lightling",
+      "overall": 88,
+      "stats": {
+        "pow": 82,
+        "ama": 97,
+        "size": 78,
+        "rang": 88,
+        "loy": 84,
+        "acu": 99
+      },
+      "imageUrl": "/images/lightning_maud-koopman_7823923990a0899cecb9de0df24720cb7d043eb2200db9e1d9d50c18bf37296f.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_max-kramer_5ca62a83f111cd221a4e32667f09041dc5ea5ac5ec2d357aff4c5d8d12a0c928.png",
+      "id": "5ca62a83f111cd221a4e32667f09041dc5ea5ac5ec2d357aff4c5d8d12a0c928",
+      "name": "Max Kramer",
+      "tier": "Lightling",
+      "overall": 88,
+      "stats": {
+        "pow": 85,
+        "ama": 88,
+        "size": 91,
+        "rang": 78,
+        "loy": 91,
+        "acu": 95
+      },
+      "imageUrl": "/images/lightning_max-kramer_5ca62a83f111cd221a4e32667f09041dc5ea5ac5ec2d357aff4c5d8d12a0c928.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_mia-koster_68158137d602a88c42c2ce4355555a27a1caa2d6ec3ceca60b6aec4fe2838c6b.png",
+      "id": "68158137d602a88c42c2ce4355555a27a1caa2d6ec3ceca60b6aec4fe2838c6b",
+      "name": "Mia Koster",
+      "tier": "Lightling",
+      "overall": 82,
+      "stats": {
+        "pow": 88,
+        "ama": 77,
+        "size": 79,
+        "rang": 90,
+        "loy": 76,
+        "acu": 82
+      },
+      "imageUrl": "/images/lightning_mia-koster_68158137d602a88c42c2ce4355555a27a1caa2d6ec3ceca60b6aec4fe2838c6b.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
       "filename": "lightning_mia-smit_5d79b4b84f43c319d74a3d8ab4af99575e0b1d42a1ab9d63b6240c60c330d7b8.png",
       "id": "5d79b4b84f43c319d74a3d8ab4af99575e0b1d42a1ab9d63b6240c60c330d7b8",
       "name": "Mia Smit",
@@ -2018,6 +3310,44 @@
         "acu": 81
       },
       "imageUrl": "/images/lightning_mia-smit_5d79b4b84f43c319d74a3d8ab4af99575e0b1d42a1ab9d63b6240c60c330d7b8.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_mika-tan_f2c0a357c932b122012faf06e0b2aa4c10d60d3863791ee15b0c213237fa1fc4.png",
+      "id": "f2c0a357c932b122012faf06e0b2aa4c10d60d3863791ee15b0c213237fa1fc4",
+      "name": "Mika Tan",
+      "tier": "Lightling",
+      "overall": 86,
+      "stats": {
+        "pow": 90,
+        "ama": 93,
+        "size": 99,
+        "rang": 86,
+        "loy": 83,
+        "acu": 65
+      },
+      "imageUrl": "/images/lightning_mika-tan_f2c0a357c932b122012faf06e0b2aa4c10d60d3863791ee15b0c213237fa1fc4.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_nika-smit_fe2ed5ac056ecd5070e3915bc98b3f618be866666eeee30bd04bdf60a969ac16.png",
+      "id": "fe2ed5ac056ecd5070e3915bc98b3f618be866666eeee30bd04bdf60a969ac16",
+      "name": "Nika Smit",
+      "tier": "Lightling",
+      "overall": 82,
+      "stats": {
+        "pow": 89,
+        "ama": 87,
+        "size": 78,
+        "rang": 76,
+        "loy": 83,
+        "acu": 79
+      },
+      "imageUrl": "/images/lightning_nika-smit_fe2ed5ac056ecd5070e3915bc98b3f618be866666eeee30bd04bdf60a969ac16.png",
       "collectible": {
         "templateId": "image1.png"
       }
@@ -2042,6 +3372,25 @@
       }
     },
     {
+      "filename": "lightning_nora-willems_f12b769312deffeefdc694c10aa6714a910557a92bfb15972189af38eff25d84.png",
+      "id": "f12b769312deffeefdc694c10aa6714a910557a92bfb15972189af38eff25d84",
+      "name": "Nora Willems",
+      "tier": "Lightling",
+      "overall": 88,
+      "stats": {
+        "pow": 99,
+        "ama": 87,
+        "size": 94,
+        "rang": 80,
+        "loy": 88,
+        "acu": 80
+      },
+      "imageUrl": "/images/lightning_nora-willems_f12b769312deffeefdc694c10aa6714a910557a92bfb15972189af38eff25d84.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
       "filename": "lightning_noud-de-graaf_6cdf5d2e4c0479a0ed6d6f1cf0bbd825394e73d43bf4d3bec162f6c2d746d9ac.png",
       "id": "6cdf5d2e4c0479a0ed6d6f1cf0bbd825394e73d43bf4d3bec162f6c2d746d9ac",
       "name": "Noud de Graaf",
@@ -2061,6 +3410,25 @@
       }
     },
     {
+      "filename": "lightning_noud-van-der-linden_3fc0a41c2a6fec8061e4a740b4e7102fd60689092c54244f1eaa090e7dacdaa8.png",
+      "id": "3fc0a41c2a6fec8061e4a740b4e7102fd60689092c54244f1eaa090e7dacdaa8",
+      "name": "Noud van der Linden",
+      "tier": "Lightling",
+      "overall": 83,
+      "stats": {
+        "pow": 91,
+        "ama": 99,
+        "size": 87,
+        "rang": 63,
+        "loy": 83,
+        "acu": 75
+      },
+      "imageUrl": "/images/lightning_noud-van-der-linden_3fc0a41c2a6fec8061e4a740b4e7102fd60689092c54244f1eaa090e7dacdaa8.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
       "filename": "lightning_robin-lefevre_2bad63c54f092bf9c16f2d3b12e46574458c5321137a2901d3b5fbc31a9dd716.png",
       "id": "2bad63c54f092bf9c16f2d3b12e46574458c5321137a2901d3b5fbc31a9dd716",
       "name": "Robin Lefèvre",
@@ -2075,6 +3443,25 @@
         "acu": 92
       },
       "imageUrl": "/images/lightning_robin-lefevre_2bad63c54f092bf9c16f2d3b12e46574458c5321137a2901d3b5fbc31a9dd716.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_robin-vermeer_3f15b1ac89b339c8e22e7987b1f83ed3aefc0fc5e5ab5cad2263a1a3e3679bab.png",
+      "id": "3f15b1ac89b339c8e22e7987b1f83ed3aefc0fc5e5ab5cad2263a1a3e3679bab",
+      "name": "Robin Vermeer",
+      "tier": "Lightling",
+      "overall": 88,
+      "stats": {
+        "pow": 92,
+        "ama": 94,
+        "size": 92,
+        "rang": 94,
+        "loy": 68,
+        "acu": 88
+      },
+      "imageUrl": "/images/lightning_robin-vermeer_3f15b1ac89b339c8e22e7987b1f83ed3aefc0fc5e5ab5cad2263a1a3e3679bab.png",
       "collectible": {
         "templateId": "image1.png"
       }
@@ -2118,6 +3505,44 @@
       }
     },
     {
+      "filename": "lightning_sven-de-bruin_175bcd43f615d51233a0409ae65bc8348e990f66e80b60eeac1c1e04063319fc.png",
+      "id": "175bcd43f615d51233a0409ae65bc8348e990f66e80b60eeac1c1e04063319fc",
+      "name": "Sven de Bruin",
+      "tier": "Lightling",
+      "overall": 80,
+      "stats": {
+        "pow": 69,
+        "ama": 90,
+        "size": 72,
+        "rang": 74,
+        "loy": 99,
+        "acu": 76
+      },
+      "imageUrl": "/images/lightning_sven-de-bruin_175bcd43f615d51233a0409ae65bc8348e990f66e80b60eeac1c1e04063319fc.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
+      "filename": "lightning_vera-dijkstra_2823f9db7baa923827746959f5a221b507fcca18e9d96fa215cf929223a93dce.png",
+      "id": "2823f9db7baa923827746959f5a221b507fcca18e9d96fa215cf929223a93dce",
+      "name": "Vera Dijkstra",
+      "tier": "Lightling",
+      "overall": 80,
+      "stats": {
+        "pow": 87,
+        "ama": 82,
+        "size": 53,
+        "rang": 88,
+        "loy": 98,
+        "acu": 72
+      },
+      "imageUrl": "/images/lightning_vera-dijkstra_2823f9db7baa923827746959f5a221b507fcca18e9d96fa215cf929223a93dce.png",
+      "collectible": {
+        "templateId": "image1.png"
+      }
+    },
+    {
       "filename": "lightning_zoe-van-der-heijden_e32cdb1cad493bbf146c4a15c3601dc3aaf76d1a0a70e18ca8b0b28be49bd89f.png",
       "id": "e32cdb1cad493bbf146c4a15c3601dc3aaf76d1a0a70e18ca8b0b28be49bd89f",
       "name": "Zoë van der Heijden",
@@ -2137,6 +3562,44 @@
       }
     },
     {
+      "filename": "platinum_alice-rahman_adc4a87b7104cb6c88340e7a26e6f294730b0bab9658a5ccf74528abc96cfe14.png",
+      "id": "adc4a87b7104cb6c88340e7a26e6f294730b0bab9658a5ccf74528abc96cfe14",
+      "name": "Alice Rahman",
+      "tier": "Platinum",
+      "overall": 66,
+      "stats": {
+        "pow": 72,
+        "ama": 66,
+        "size": 71,
+        "rang": 65,
+        "loy": 64,
+        "acu": 58
+      },
+      "imageUrl": "/images/platinum_alice-rahman_adc4a87b7104cb6c88340e7a26e6f294730b0bab9658a5ccf74528abc96cfe14.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_charlie-meijer_14759572af636e25ef1f6dde1f509b5a80f6b334e59679912a0f080d402114ae.png",
+      "id": "14759572af636e25ef1f6dde1f509b5a80f6b334e59679912a0f080d402114ae",
+      "name": "Charlie Meijer",
+      "tier": "Platinum",
+      "overall": 67,
+      "stats": {
+        "pow": 83,
+        "ama": 62,
+        "size": 63,
+        "rang": 73,
+        "loy": 67,
+        "acu": 54
+      },
+      "imageUrl": "/images/platinum_charlie-meijer_14759572af636e25ef1f6dde1f509b5a80f6b334e59679912a0f080d402114ae.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_clara-van-wijk_31f0d4a9c7ae84baf033add8b6337ba3829787fe1e96b9049ddfde97330c1820.png",
       "id": "31f0d4a9c7ae84baf033add8b6337ba3829787fe1e96b9049ddfde97330c1820",
       "name": "Clara van Wijk",
@@ -2151,6 +3614,25 @@
         "acu": 78
       },
       "imageUrl": "/images/platinum_clara-van-wijk_31f0d4a9c7ae84baf033add8b6337ba3829787fe1e96b9049ddfde97330c1820.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_eden-van-rijn_7c20c4bfff3f7c852a111b06683fbe3c43a6c0687c2ad2de24d0c0cfaf7cde26.png",
+      "id": "7c20c4bfff3f7c852a111b06683fbe3c43a6c0687c2ad2de24d0c0cfaf7cde26",
+      "name": "Eden van Rijn",
+      "tier": "Platinum",
+      "overall": 67,
+      "stats": {
+        "pow": 62,
+        "ama": 48,
+        "size": 75,
+        "rang": 67,
+        "loy": 69,
+        "acu": 81
+      },
+      "imageUrl": "/images/platinum_eden-van-rijn_7c20c4bfff3f7c852a111b06683fbe3c43a6c0687c2ad2de24d0c0cfaf7cde26.png",
       "collectible": {
         "templateId": "image7.png"
       }
@@ -2175,6 +3657,25 @@
       }
     },
     {
+      "filename": "platinum_ellis-van-ginkel_62bba42dbc49cfbd13a541751a93fbb890ef2fb7a2c66314b713ed026354e613.png",
+      "id": "62bba42dbc49cfbd13a541751a93fbb890ef2fb7a2c66314b713ed026354e613",
+      "name": "Ellis van Ginkel",
+      "tier": "Platinum",
+      "overall": 66,
+      "stats": {
+        "pow": 66,
+        "ama": 61,
+        "size": 73,
+        "rang": 70,
+        "loy": 63,
+        "acu": 63
+      },
+      "imageUrl": "/images/platinum_ellis-van-ginkel_62bba42dbc49cfbd13a541751a93fbb890ef2fb7a2c66314b713ed026354e613.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_emil-ortega_01e092ec2aaa0c6330fbcab44be7f4bd229775b04ba59dfc3c5f7c44bb8b3837.png",
       "id": "01e092ec2aaa0c6330fbcab44be7f4bd229775b04ba59dfc3c5f7c44bb8b3837",
       "name": "Emil Ortega",
@@ -2189,6 +3690,25 @@
         "acu": 68
       },
       "imageUrl": "/images/platinum_emil-ortega_01e092ec2aaa0c6330fbcab44be7f4bd229775b04ba59dfc3c5f7c44bb8b3837.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_emilia-van-veen_5f06c1042087313847b1fcfe60988e1e75b355e21e96bffd0dd2c783ed9fb848.png",
+      "id": "5f06c1042087313847b1fcfe60988e1e75b355e21e96bffd0dd2c783ed9fb848",
+      "name": "Emilia van Veen",
+      "tier": "Platinum",
+      "overall": 71,
+      "stats": {
+        "pow": 86,
+        "ama": 72,
+        "size": 62,
+        "rang": 75,
+        "loy": 71,
+        "acu": 60
+      },
+      "imageUrl": "/images/platinum_emilia-van-veen_5f06c1042087313847b1fcfe60988e1e75b355e21e96bffd0dd2c783ed9fb848.png",
       "collectible": {
         "templateId": "image7.png"
       }
@@ -2251,6 +3771,25 @@
       }
     },
     {
+      "filename": "platinum_gijs-kuiper_26fdd3a64a8ed497d7ff68431b85815bdafabc5d665a7a9f39421df0055ae796.png",
+      "id": "26fdd3a64a8ed497d7ff68431b85815bdafabc5d665a7a9f39421df0055ae796",
+      "name": "Gijs Kuiper",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 56,
+        "ama": 79,
+        "size": 74,
+        "rang": 75,
+        "loy": 81,
+        "acu": 67
+      },
+      "imageUrl": "/images/platinum_gijs-kuiper_26fdd3a64a8ed497d7ff68431b85815bdafabc5d665a7a9f39421df0055ae796.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_hannah-bergman_c815ddb5575f6eaa1666b79005f8345735c16c67b4f6d618d7822aa925441274.png",
       "id": "c815ddb5575f6eaa1666b79005f8345735c16c67b4f6d618d7822aa925441274",
       "name": "Hannah Bergman",
@@ -2308,6 +3847,25 @@
       }
     },
     {
+      "filename": "platinum_hugo-vermeer_8470ee4817794e958aa2a115261a6597b6560a929d4cedde81fa2aba5f2be56b.png",
+      "id": "8470ee4817794e958aa2a115261a6597b6560a929d4cedde81fa2aba5f2be56b",
+      "name": "Hugo Vermeer",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 68,
+        "ama": 71,
+        "size": 82,
+        "rang": 69,
+        "loy": 77,
+        "acu": 65
+      },
+      "imageUrl": "/images/platinum_hugo-vermeer_8470ee4817794e958aa2a115261a6597b6560a929d4cedde81fa2aba5f2be56b.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_imani-haddad_b425c93f46a750efb34155da77a0d10232fd340f2652a46f7b6c5f196db0b50f.png",
       "id": "b425c93f46a750efb34155da77a0d10232fd340f2652a46f7b6c5f196db0b50f",
       "name": "Imani Haddad",
@@ -2327,6 +3885,44 @@
       }
     },
     {
+      "filename": "platinum_iris-van-vliet_2ffea3089e2bf174bed8142d47ef10cbd8a2500060d0650e16fdd3df233d33bf.png",
+      "id": "2ffea3089e2bf174bed8142d47ef10cbd8a2500060d0650e16fdd3df233d33bf",
+      "name": "Iris van Vliet",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 68,
+        "ama": 97,
+        "size": 73,
+        "rang": 81,
+        "loy": 56,
+        "acu": 57
+      },
+      "imageUrl": "/images/platinum_iris-van-vliet_2ffea3089e2bf174bed8142d47ef10cbd8a2500060d0650e16fdd3df233d33bf.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_joep-van-der-horst_a618a05e8be72e40a54591a9ebec6750859a7b9adc0e6ac368dba154e0350c2b.png",
+      "id": "a618a05e8be72e40a54591a9ebec6750859a7b9adc0e6ac368dba154e0350c2b",
+      "name": "Joep van der Horst",
+      "tier": "Platinum",
+      "overall": 66,
+      "stats": {
+        "pow": 71,
+        "ama": 57,
+        "size": 49,
+        "rang": 78,
+        "loy": 74,
+        "acu": 67
+      },
+      "imageUrl": "/images/platinum_joep-van-der-horst_a618a05e8be72e40a54591a9ebec6750859a7b9adc0e6ac368dba154e0350c2b.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_julia-costa_15a51799a74aaf4707e510fc812f8dbcc004a45313d6cd4fef9249e999e99d8f.png",
       "id": "15a51799a74aaf4707e510fc812f8dbcc004a45313d6cd4fef9249e999e99d8f",
       "name": "Julia Costa",
@@ -2341,6 +3937,63 @@
         "acu": 71
       },
       "imageUrl": "/images/platinum_julia-costa_15a51799a74aaf4707e510fc812f8dbcc004a45313d6cd4fef9249e999e99d8f.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_julian-berg_5e315e69eeadc54ef8280127fad4b9136e016a419363355052bd685e4287a2c2.png",
+      "id": "5e315e69eeadc54ef8280127fad4b9136e016a419363355052bd685e4287a2c2",
+      "name": "Julian Berg",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 70,
+        "ama": 71,
+        "size": 72,
+        "rang": 55,
+        "loy": 67,
+        "acu": 97
+      },
+      "imageUrl": "/images/platinum_julian-berg_5e315e69eeadc54ef8280127fad4b9136e016a419363355052bd685e4287a2c2.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_julian-willems_871a94d56de5b975c632131c35968f7220a2f55ab3aad8a819efa49a5b1cc9c2.png",
+      "id": "871a94d56de5b975c632131c35968f7220a2f55ab3aad8a819efa49a5b1cc9c2",
+      "name": "Julian Willems",
+      "tier": "Platinum",
+      "overall": 69,
+      "stats": {
+        "pow": 66,
+        "ama": 79,
+        "size": 68,
+        "rang": 69,
+        "loy": 66,
+        "acu": 66
+      },
+      "imageUrl": "/images/platinum_julian-willems_871a94d56de5b975c632131c35968f7220a2f55ab3aad8a819efa49a5b1cc9c2.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_liv-vos_ead5cfa893f59cc42d5f71a61c7b5b83a2c22c9593d4050fd126134dd570ca55.png",
+      "id": "ead5cfa893f59cc42d5f71a61c7b5b83a2c22c9593d4050fd126134dd570ca55",
+      "name": "Liv Vos",
+      "tier": "Platinum",
+      "overall": 67,
+      "stats": {
+        "pow": 59,
+        "ama": 68,
+        "size": 71,
+        "rang": 64,
+        "loy": 73,
+        "acu": 67
+      },
+      "imageUrl": "/images/platinum_liv-vos_ead5cfa893f59cc42d5f71a61c7b5b83a2c22c9593d4050fd126134dd570ca55.png",
       "collectible": {
         "templateId": "image7.png"
       }
@@ -2384,6 +4037,25 @@
       }
     },
     {
+      "filename": "platinum_mats-willems_0f946a8fb06a5b4b0c544d7435dc8444123431c0ed783b95359a3cdfe15618b9.png",
+      "id": "0f946a8fb06a5b4b0c544d7435dc8444123431c0ed783b95359a3cdfe15618b9",
+      "name": "Mats Willems",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 69,
+        "ama": 67,
+        "size": 70,
+        "rang": 55,
+        "loy": 99,
+        "acu": 72
+      },
+      "imageUrl": "/images/platinum_mats-willems_0f946a8fb06a5b4b0c544d7435dc8444123431c0ed783b95359a3cdfe15618b9.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_matteo-de-graaf_d28af0a282d2ed6b3425e559598aa1bd7a63d0619715340f9cf957611c82813a.png",
       "id": "d28af0a282d2ed6b3425e559598aa1bd7a63d0619715340f9cf957611c82813a",
       "name": "Matteo de Graaf",
@@ -2398,6 +4070,44 @@
         "acu": 66
       },
       "imageUrl": "/images/platinum_matteo-de-graaf_d28af0a282d2ed6b3425e559598aa1bd7a63d0619715340f9cf957611c82813a.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_mees-rossi_03af22984cc389da54b334717f8b40409345aa5dbafb0cb9b4ab2055ce968dc8.png",
+      "id": "03af22984cc389da54b334717f8b40409345aa5dbafb0cb9b4ab2055ce968dc8",
+      "name": "Mees Rossi",
+      "tier": "Platinum",
+      "overall": 73,
+      "stats": {
+        "pow": 75,
+        "ama": 72,
+        "size": 70,
+        "rang": 73,
+        "loy": 79,
+        "acu": 69
+      },
+      "imageUrl": "/images/platinum_mees-rossi_03af22984cc389da54b334717f8b40409345aa5dbafb0cb9b4ab2055ce968dc8.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_milan-kramer_938927b2c7eba145c95e149a42624185d024fb91299ae0418fb88e1e7851e6e8.png",
+      "id": "938927b2c7eba145c95e149a42624185d024fb91299ae0418fb88e1e7851e6e8",
+      "name": "Milan Kramer",
+      "tier": "Platinum",
+      "overall": 74,
+      "stats": {
+        "pow": 70,
+        "ama": 88,
+        "size": 78,
+        "rang": 73,
+        "loy": 71,
+        "acu": 64
+      },
+      "imageUrl": "/images/platinum_milan-kramer_938927b2c7eba145c95e149a42624185d024fb91299ae0418fb88e1e7851e6e8.png",
       "collectible": {
         "templateId": "image7.png"
       }
@@ -2422,6 +4132,25 @@
       }
     },
     {
+      "filename": "platinum_nathan-van-der-wal_bdb5de4940dd2fb00a214c4ed019fa492e879f848635f420f88a4b0bbc04484a.png",
+      "id": "bdb5de4940dd2fb00a214c4ed019fa492e879f848635f420f88a4b0bbc04484a",
+      "name": "Nathan van der Wal",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 82,
+        "ama": 73,
+        "size": 78,
+        "rang": 53,
+        "loy": 80,
+        "acu": 66
+      },
+      "imageUrl": "/images/platinum_nathan-van-der-wal_bdb5de4940dd2fb00a214c4ed019fa492e879f848635f420f88a4b0bbc04484a.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_noah-moreau_4663dd2ba97131c9fa933e8a9919471a296fd60426a5369a84c59816e2d21297.png",
       "id": "4663dd2ba97131c9fa933e8a9919471a296fd60426a5369a84c59816e2d21297",
       "name": "Noah Moreau",
@@ -2441,6 +4170,25 @@
       }
     },
     {
+      "filename": "platinum_olivier-schouten_d86758212ec6f547ae52f32d3630716c2d764e98febadd38a254d8613adec3bc.png",
+      "id": "d86758212ec6f547ae52f32d3630716c2d764e98febadd38a254d8613adec3bc",
+      "name": "Olivier Schouten",
+      "tier": "Platinum",
+      "overall": 74,
+      "stats": {
+        "pow": 76,
+        "ama": 56,
+        "size": 71,
+        "rang": 74,
+        "loy": 68,
+        "acu": 99
+      },
+      "imageUrl": "/images/platinum_olivier-schouten_d86758212ec6f547ae52f32d3630716c2d764e98febadd38a254d8613adec3bc.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_quinn-hendriks_f9270de65a798b12418d02df89ddbbbba308aa1a853eeb5adb6a3b51d9188630.png",
       "id": "f9270de65a798b12418d02df89ddbbbba308aa1a853eeb5adb6a3b51d9188630",
       "name": "Quinn Hendriks",
@@ -2455,6 +4203,25 @@
         "acu": 76
       },
       "imageUrl": "/images/platinum_quinn-hendriks_f9270de65a798b12418d02df89ddbbbba308aa1a853eeb5adb6a3b51d9188630.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_remy-bennett_9c6cd327ebdd2ba4c9b8899d32bec058144ab94c87f1bcb51c90098b490fe876.png",
+      "id": "9c6cd327ebdd2ba4c9b8899d32bec058144ab94c87f1bcb51c90098b490fe876",
+      "name": "Remy Bennett",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 70,
+        "ama": 71,
+        "size": 68,
+        "rang": 87,
+        "loy": 67,
+        "acu": 69
+      },
+      "imageUrl": "/images/platinum_remy-bennett_9c6cd327ebdd2ba4c9b8899d32bec058144ab94c87f1bcb51c90098b490fe876.png",
       "collectible": {
         "templateId": "image7.png"
       }
@@ -2517,6 +4284,25 @@
       }
     },
     {
+      "filename": "platinum_salma-s-rensen_bc873528bf6400acdef4da8eb9c359d7753ba508cb3fc6da3b7767871399fa06.png",
+      "id": "bc873528bf6400acdef4da8eb9c359d7753ba508cb3fc6da3b7767871399fa06",
+      "name": "Salma Sørensen",
+      "tier": "Platinum",
+      "overall": 72,
+      "stats": {
+        "pow": 76,
+        "ama": 72,
+        "size": 70,
+        "rang": 72,
+        "loy": 79,
+        "acu": 63
+      },
+      "imageUrl": "/images/platinum_salma-s-rensen_bc873528bf6400acdef4da8eb9c359d7753ba508cb3fc6da3b7767871399fa06.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_sam-mensah_adefa41ce67b6a6ca5dbb26e497f8ef0d6983f16ef0c68b454a64c1136b02fbc.png",
       "id": "adefa41ce67b6a6ca5dbb26e497f8ef0d6983f16ef0c68b454a64c1136b02fbc",
       "name": "Sam Mensah",
@@ -2531,6 +4317,44 @@
         "acu": 74
       },
       "imageUrl": "/images/platinum_sam-mensah_adefa41ce67b6a6ca5dbb26e497f8ef0d6983f16ef0c68b454a64c1136b02fbc.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_tess-van-rijn_78dcf478c5d6447d9ca7dea57576bf6b0597651cb0bdd65cb08c0667c5de1a04.png",
+      "id": "78dcf478c5d6447d9ca7dea57576bf6b0597651cb0bdd65cb08c0667c5de1a04",
+      "name": "Tess van Rijn",
+      "tier": "Platinum",
+      "overall": 67,
+      "stats": {
+        "pow": 66,
+        "ama": 75,
+        "size": 58,
+        "rang": 63,
+        "loy": 67,
+        "acu": 73
+      },
+      "imageUrl": "/images/platinum_tess-van-rijn_78dcf478c5d6447d9ca7dea57576bf6b0597651cb0bdd65cb08c0667c5de1a04.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_tobias-klein_48a4860007508e240cd4eded0770ca4efacbda17adde8abfc9741856de23e532.png",
+      "id": "48a4860007508e240cd4eded0770ca4efacbda17adde8abfc9741856de23e532",
+      "name": "Tobias Klein",
+      "tier": "Platinum",
+      "overall": 70,
+      "stats": {
+        "pow": 72,
+        "ama": 75,
+        "size": 72,
+        "rang": 57,
+        "loy": 73,
+        "acu": 71
+      },
+      "imageUrl": "/images/platinum_tobias-klein_48a4860007508e240cd4eded0770ca4efacbda17adde8abfc9741856de23e532.png",
       "collectible": {
         "templateId": "image7.png"
       }
@@ -2555,6 +4379,44 @@
       }
     },
     {
+      "filename": "platinum_viktor-bakker_dcd0e9a9ab68c081108aa3b10328d4ed670f3b0051dfe8a79eeadc7793e68617.png",
+      "id": "dcd0e9a9ab68c081108aa3b10328d4ed670f3b0051dfe8a79eeadc7793e68617",
+      "name": "Viktor Bakker",
+      "tier": "Platinum",
+      "overall": 68,
+      "stats": {
+        "pow": 74,
+        "ama": 69,
+        "size": 71,
+        "rang": 66,
+        "loy": 75,
+        "acu": 53
+      },
+      "imageUrl": "/images/platinum_viktor-bakker_dcd0e9a9ab68c081108aa3b10328d4ed670f3b0051dfe8a79eeadc7793e68617.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_viktor-lund_e4839b059f1425a0c4d5c75ea96e2d7d23a21dbb0ea5034dcb22728ccce7ca6a.png",
+      "id": "e4839b059f1425a0c4d5c75ea96e2d7d23a21dbb0ea5034dcb22728ccce7ca6a",
+      "name": "Viktor Lund",
+      "tier": "Platinum",
+      "overall": 73,
+      "stats": {
+        "pow": 73,
+        "ama": 77,
+        "size": 73,
+        "rang": 66,
+        "loy": 80,
+        "acu": 69
+      },
+      "imageUrl": "/images/platinum_viktor-lund_e4839b059f1425a0c4d5c75ea96e2d7d23a21dbb0ea5034dcb22728ccce7ca6a.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
       "filename": "platinum_viktor-van-gelder_19b1d057be061c2ad282862c74eb9566814f864e23d4956fe1cc6c0cbb99f06a.png",
       "id": "19b1d057be061c2ad282862c74eb9566814f864e23d4956fe1cc6c0cbb99f06a",
       "name": "Viktor van Gelder",
@@ -2569,6 +4431,25 @@
         "acu": 69
       },
       "imageUrl": "/images/platinum_viktor-van-gelder_19b1d057be061c2ad282862c74eb9566814f864e23d4956fe1cc6c0cbb99f06a.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_wout-nouri_94a501ad57192217ee9cc5e3cc9b60d3f98643d80ff7c5f5a1448408422b70e2.png",
+      "id": "94a501ad57192217ee9cc5e3cc9b60d3f98643d80ff7c5f5a1448408422b70e2",
+      "name": "Wout Nouri",
+      "tier": "Platinum",
+      "overall": 69,
+      "stats": {
+        "pow": 65,
+        "ama": 65,
+        "size": 65,
+        "rang": 81,
+        "loy": 70,
+        "acu": 68
+      },
+      "imageUrl": "/images/platinum_wout-nouri_94a501ad57192217ee9cc5e3cc9b60d3f98643d80ff7c5f5a1448408422b70e2.png",
       "collectible": {
         "templateId": "image7.png"
       }
@@ -2590,6 +4471,44 @@
       "imageUrl": "/images/platinum_zoe-van-den-berg_a24a6d567441a37ce79da9e30a23085b1725065c997317f77d7fbad606469f0c.png",
       "collectible": {
         "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "platinum_zora-van-loon_6d3e2e632e7341e754ca0b5ea93eda1d456e134e74c2928faf4629e6be08c443.png",
+      "id": "6d3e2e632e7341e754ca0b5ea93eda1d456e134e74c2928faf4629e6be08c443",
+      "name": "Zora van Loon",
+      "tier": "Platinum",
+      "overall": 73,
+      "stats": {
+        "pow": 86,
+        "ama": 91,
+        "size": 68,
+        "rang": 48,
+        "loy": 69,
+        "acu": 76
+      },
+      "imageUrl": "/images/platinum_zora-van-loon_6d3e2e632e7341e754ca0b5ea93eda1d456e134e74c2928faf4629e6be08c443.png",
+      "collectible": {
+        "templateId": "image7.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_amir-vermeer_0b2eabda8cdb30b73759354d9a039b2c197c225116ce398763fc4e66f0259a77.png",
+      "id": "0b2eabda8cdb30b73759354d9a039b2c197c225116ce398763fc4e66f0259a77",
+      "name": "Amir Vermeer",
+      "tier": "Rare Bronze",
+      "overall": 24,
+      "stats": {
+        "pow": 18,
+        "ama": 29,
+        "size": 30,
+        "rang": 25,
+        "loy": 23,
+        "acu": 19
+      },
+      "imageUrl": "/images/rare-bronze_amir-vermeer_0b2eabda8cdb30b73759354d9a039b2c197c225116ce398763fc4e66f0259a77.png",
+      "collectible": {
+        "templateId": "image12.png"
       }
     },
     {
@@ -2626,6 +4545,25 @@
         "acu": 29
       },
       "imageUrl": "/images/rare-bronze_anton-van-dongen_be966f53e1611384f0c373bc9ca9c40745e9d204f92ae7eb84eb00e4c8f029df.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_benjamin-de-bruin_f93b14caf515ca0599eb74106174f244316aa15c89534b2d7493d3b2216a9429.png",
+      "id": "f93b14caf515ca0599eb74106174f244316aa15c89534b2d7493d3b2216a9429",
+      "name": "Benjamin de Bruin",
+      "tier": "Rare Bronze",
+      "overall": 34,
+      "stats": {
+        "pow": 25,
+        "ama": 46,
+        "size": 33,
+        "rang": 34,
+        "loy": 36,
+        "acu": 30
+      },
+      "imageUrl": "/images/rare-bronze_benjamin-de-bruin_f93b14caf515ca0599eb74106174f244316aa15c89534b2d7493d3b2216a9429.png",
       "collectible": {
         "templateId": "image12.png"
       }
@@ -2669,6 +4607,44 @@
       }
     },
     {
+      "filename": "rare-bronze_dani-romano_6a4c9b088ead8a533dee494ffc54c324567bbabf401b6b76a580278bb8589462.png",
+      "id": "6a4c9b088ead8a533dee494ffc54c324567bbabf401b6b76a580278bb8589462",
+      "name": "Dani Romano",
+      "tier": "Rare Bronze",
+      "overall": 28,
+      "stats": {
+        "pow": 29,
+        "ama": 26,
+        "size": 22,
+        "rang": 26,
+        "loy": 23,
+        "acu": 42
+      },
+      "imageUrl": "/images/rare-bronze_dani-romano_6a4c9b088ead8a533dee494ffc54c324567bbabf401b6b76a580278bb8589462.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_eden-hansen_0d93aac2d4311e7a636be4ad73500cc6b934004ae3b0ac75cbcbadd96b682733.png",
+      "id": "0d93aac2d4311e7a636be4ad73500cc6b934004ae3b0ac75cbcbadd96b682733",
+      "name": "Eden Hansen",
+      "tier": "Rare Bronze",
+      "overall": 30,
+      "stats": {
+        "pow": 37,
+        "ama": 31,
+        "size": 25,
+        "rang": 29,
+        "loy": 29,
+        "acu": 29
+      },
+      "imageUrl": "/images/rare-bronze_eden-hansen_0d93aac2d4311e7a636be4ad73500cc6b934004ae3b0ac75cbcbadd96b682733.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
       "filename": "rare-bronze_eden-van-nieuwenhuizen_0ee4b324a256800bc539480650629255c656c907f402852bdf216cf1949c4fbd.png",
       "id": "0ee4b324a256800bc539480650629255c656c907f402852bdf216cf1949c4fbd",
       "name": "Eden van Nieuwenhuizen",
@@ -2702,6 +4678,101 @@
         "acu": 26
       },
       "imageUrl": "/images/rare-bronze_emma-wouters_80c80c657c2aa61929f208aca1921da53ca61f3aa0d3168a7e7210ecc650f6c3.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_eva-prins_2f65df389be5baf7434b6508dabdf7dc1abb394d804f2c3f3d72448189a63fb3.png",
+      "id": "2f65df389be5baf7434b6508dabdf7dc1abb394d804f2c3f3d72448189a63fb3",
+      "name": "Eva Prins",
+      "tier": "Rare Bronze",
+      "overall": 27,
+      "stats": {
+        "pow": 37,
+        "ama": 10,
+        "size": 28,
+        "rang": 9,
+        "loy": 63,
+        "acu": 15
+      },
+      "imageUrl": "/images/rare-bronze_eva-prins_2f65df389be5baf7434b6508dabdf7dc1abb394d804f2c3f3d72448189a63fb3.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_evi-brouwer_256aceb83ef4452276e66176d3365dda53f85aa97e3c651da5e4cb4028bb10ed.png",
+      "id": "256aceb83ef4452276e66176d3365dda53f85aa97e3c651da5e4cb4028bb10ed",
+      "name": "Evi Brouwer",
+      "tier": "Rare Bronze",
+      "overall": 26,
+      "stats": {
+        "pow": 25,
+        "ama": 29,
+        "size": 35,
+        "rang": 25,
+        "loy": 18,
+        "acu": 24
+      },
+      "imageUrl": "/images/rare-bronze_evi-brouwer_256aceb83ef4452276e66176d3365dda53f85aa97e3c651da5e4cb4028bb10ed.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_fien-bernard_0bb71d30d3d8ab86d7e9e00ecc7eed713589b401ecd65d5528bbf7fe5dc218d1.png",
+      "id": "0bb71d30d3d8ab86d7e9e00ecc7eed713589b401ecd65d5528bbf7fe5dc218d1",
+      "name": "Fien Bernard",
+      "tier": "Rare Bronze",
+      "overall": 34,
+      "stats": {
+        "pow": 41,
+        "ama": 31,
+        "size": 34,
+        "rang": 29,
+        "loy": 35,
+        "acu": 34
+      },
+      "imageUrl": "/images/rare-bronze_fien-bernard_0bb71d30d3d8ab86d7e9e00ecc7eed713589b401ecd65d5528bbf7fe5dc218d1.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_fien-horvat_4c792fb6ff92dcab86bf84dbee388aac4b10452986ad94143259f4a83c1de28a.png",
+      "id": "4c792fb6ff92dcab86bf84dbee388aac4b10452986ad94143259f4a83c1de28a",
+      "name": "Fien Horvat",
+      "tier": "Rare Bronze",
+      "overall": 32,
+      "stats": {
+        "pow": 26,
+        "ama": 39,
+        "size": 26,
+        "rang": 32,
+        "loy": 35,
+        "acu": 34
+      },
+      "imageUrl": "/images/rare-bronze_fien-horvat_4c792fb6ff92dcab86bf84dbee388aac4b10452986ad94143259f4a83c1de28a.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_fleur-okafor_9bb55725b4f3170f72b516d98a30f009f4a66c4ac6f042873cbeb98de1895680.png",
+      "id": "9bb55725b4f3170f72b516d98a30f009f4a66c4ac6f042873cbeb98de1895680",
+      "name": "Fleur Okafor",
+      "tier": "Rare Bronze",
+      "overall": 22,
+      "stats": {
+        "pow": 24,
+        "ama": 23,
+        "size": 28,
+        "rang": 18,
+        "loy": 21,
+        "acu": 18
+      },
+      "imageUrl": "/images/rare-bronze_fleur-okafor_9bb55725b4f3170f72b516d98a30f009f4a66c4ac6f042873cbeb98de1895680.png",
       "collectible": {
         "templateId": "image12.png"
       }
@@ -2745,6 +4816,25 @@
       }
     },
     {
+      "filename": "rare-bronze_freya-kowalski_e902e7076d13d5a09726ce1050d0001f0593b062bcd5f3da32c9af04c2d660f9.png",
+      "id": "e902e7076d13d5a09726ce1050d0001f0593b062bcd5f3da32c9af04c2d660f9",
+      "name": "Freya Kowalski",
+      "tier": "Rare Bronze",
+      "overall": 34,
+      "stats": {
+        "pow": 33,
+        "ama": 15,
+        "size": 43,
+        "rang": 30,
+        "loy": 42,
+        "acu": 41
+      },
+      "imageUrl": "/images/rare-bronze_freya-kowalski_e902e7076d13d5a09726ce1050d0001f0593b062bcd5f3da32c9af04c2d660f9.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
       "filename": "rare-bronze_helena-roos_e68c57ff3bc0b244487a18992eb2d052f1b4a2f120939381be2f7171c27ad286.png",
       "id": "e68c57ff3bc0b244487a18992eb2d052f1b4a2f120939381be2f7171c27ad286",
       "name": "Helena Roos",
@@ -2759,6 +4849,25 @@
         "acu": 13
       },
       "imageUrl": "/images/rare-bronze_helena-roos_e68c57ff3bc0b244487a18992eb2d052f1b4a2f120939381be2f7171c27ad286.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_hugo-van-es_5a5a7c221878385ca6479f114d9e04af34900d60bd74d73fa2a7ffb4c6a645ad.png",
+      "id": "5a5a7c221878385ca6479f114d9e04af34900d60bd74d73fa2a7ffb4c6a645ad",
+      "name": "Hugo van Es",
+      "tier": "Rare Bronze",
+      "overall": 26,
+      "stats": {
+        "pow": 24,
+        "ama": 30,
+        "size": 34,
+        "rang": 20,
+        "loy": 27,
+        "acu": 21
+      },
+      "imageUrl": "/images/rare-bronze_hugo-van-es_5a5a7c221878385ca6479f114d9e04af34900d60bd74d73fa2a7ffb4c6a645ad.png",
       "collectible": {
         "templateId": "image12.png"
       }
@@ -2821,6 +4930,63 @@
       }
     },
     {
+      "filename": "rare-bronze_jamie-kok_abfab29de3b110397e92287bb613ace2f080fc7354075ea6205442379db6ce6b.png",
+      "id": "abfab29de3b110397e92287bb613ace2f080fc7354075ea6205442379db6ce6b",
+      "name": "Jamie Kok",
+      "tier": "Rare Bronze",
+      "overall": 26,
+      "stats": {
+        "pow": 23,
+        "ama": 31,
+        "size": 26,
+        "rang": 23,
+        "loy": 29,
+        "acu": 24
+      },
+      "imageUrl": "/images/rare-bronze_jamie-kok_abfab29de3b110397e92287bb613ace2f080fc7354075ea6205442379db6ce6b.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_jesse-van-ginkel_7d661c40d9089c714f629462d0ac3729b6346e2ca7617812ce12667efeacacac.png",
+      "id": "7d661c40d9089c714f629462d0ac3729b6346e2ca7617812ce12667efeacacac",
+      "name": "Jesse van Ginkel",
+      "tier": "Rare Bronze",
+      "overall": 30,
+      "stats": {
+        "pow": 41,
+        "ama": 29,
+        "size": 31,
+        "rang": 16,
+        "loy": 34,
+        "acu": 29
+      },
+      "imageUrl": "/images/rare-bronze_jesse-van-ginkel_7d661c40d9089c714f629462d0ac3729b6346e2ca7617812ce12667efeacacac.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_lara-van-der-velden_b02c3ae99ebf8767f54dbbd4542b559eb1bc5a8a42ca2f06403dbad41848dbb4.png",
+      "id": "b02c3ae99ebf8767f54dbbd4542b559eb1bc5a8a42ca2f06403dbad41848dbb4",
+      "name": "Lara van der Velden",
+      "tier": "Rare Bronze",
+      "overall": 32,
+      "stats": {
+        "pow": 51,
+        "ama": 29,
+        "size": 31,
+        "rang": 23,
+        "loy": 26,
+        "acu": 32
+      },
+      "imageUrl": "/images/rare-bronze_lara-van-der-velden_b02c3ae99ebf8767f54dbbd4542b559eb1bc5a8a42ca2f06403dbad41848dbb4.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
       "filename": "rare-bronze_lieke-jacobs_3a63875c095f059c2d7cf7c1ffe167b58233d063ea582b5003ff1bd89d26d9a4.png",
       "id": "3a63875c095f059c2d7cf7c1ffe167b58233d063ea582b5003ff1bd89d26d9a4",
       "name": "Lieke Jacobs",
@@ -2835,6 +5001,25 @@
         "acu": 38
       },
       "imageUrl": "/images/rare-bronze_lieke-jacobs_3a63875c095f059c2d7cf7c1ffe167b58233d063ea582b5003ff1bd89d26d9a4.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_lieke-ortega_a92a24f3793e53c54943fa9999b4aa61e5bd4349e70ac638e32cd14937e0061d.png",
+      "id": "a92a24f3793e53c54943fa9999b4aa61e5bd4349e70ac638e32cd14937e0061d",
+      "name": "Lieke Ortega",
+      "tier": "Rare Bronze",
+      "overall": 24,
+      "stats": {
+        "pow": 22,
+        "ama": 12,
+        "size": 30,
+        "rang": 32,
+        "loy": 24,
+        "acu": 24
+      },
+      "imageUrl": "/images/rare-bronze_lieke-ortega_a92a24f3793e53c54943fa9999b4aa61e5bd4349e70ac638e32cd14937e0061d.png",
       "collectible": {
         "templateId": "image12.png"
       }
@@ -2878,6 +5063,25 @@
       }
     },
     {
+      "filename": "rare-bronze_maud-verstappen_ac0617a4f61ba5e0c43cdc2396be2382e1b58d07161dbd68e6994f8b38334e8a.png",
+      "id": "ac0617a4f61ba5e0c43cdc2396be2382e1b58d07161dbd68e6994f8b38334e8a",
+      "name": "Maud Verstappen",
+      "tier": "Rare Bronze",
+      "overall": 26,
+      "stats": {
+        "pow": 24,
+        "ama": 28,
+        "size": 39,
+        "rang": 37,
+        "loy": 20,
+        "acu": 8
+      },
+      "imageUrl": "/images/rare-bronze_maud-verstappen_ac0617a4f61ba5e0c43cdc2396be2382e1b58d07161dbd68e6994f8b38334e8a.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
       "filename": "rare-bronze_max-van-dongen_38f1d25d213132c6df0962a555167fc8a08511da4b4e034dcda44b2e4f78c234.png",
       "id": "38f1d25d213132c6df0962a555167fc8a08511da4b4e034dcda44b2e4f78c234",
       "name": "Max van Dongen",
@@ -2897,6 +5101,82 @@
       }
     },
     {
+      "filename": "rare-bronze_mikkel-s-rensen_1f1f81da3679ddc044d60dbe295daebc27e7c2f20d082a421a82672d1a6c3265.png",
+      "id": "1f1f81da3679ddc044d60dbe295daebc27e7c2f20d082a421a82672d1a6c3265",
+      "name": "Mikkel Sørensen",
+      "tier": "Rare Bronze",
+      "overall": 30,
+      "stats": {
+        "pow": 33,
+        "ama": 21,
+        "size": 39,
+        "rang": 25,
+        "loy": 28,
+        "acu": 34
+      },
+      "imageUrl": "/images/rare-bronze_mikkel-s-rensen_1f1f81da3679ddc044d60dbe295daebc27e7c2f20d082a421a82672d1a6c3265.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_mila-van-gelder_876f145582448671d4e7a5dbf2e237a77517b909b2f482dc8fb03d3df14ddbf2.png",
+      "id": "876f145582448671d4e7a5dbf2e237a77517b909b2f482dc8fb03d3df14ddbf2",
+      "name": "Mila van Gelder",
+      "tier": "Rare Bronze",
+      "overall": 27,
+      "stats": {
+        "pow": 22,
+        "ama": 28,
+        "size": 28,
+        "rang": 25,
+        "loy": 29,
+        "acu": 30
+      },
+      "imageUrl": "/images/rare-bronze_mila-van-gelder_876f145582448671d4e7a5dbf2e237a77517b909b2f482dc8fb03d3df14ddbf2.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_milan-smits_fcd501cf0bf61708e3cf437c58d1b392b92964acacc6b858548d97119d8c9aa4.png",
+      "id": "fcd501cf0bf61708e3cf437c58d1b392b92964acacc6b858548d97119d8c9aa4",
+      "name": "Milan Smits",
+      "tier": "Rare Bronze",
+      "overall": 21,
+      "stats": {
+        "pow": 26,
+        "ama": 38,
+        "size": 23,
+        "rang": 1,
+        "loy": 20,
+        "acu": 18
+      },
+      "imageUrl": "/images/rare-bronze_milan-smits_fcd501cf0bf61708e3cf437c58d1b392b92964acacc6b858548d97119d8c9aa4.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_morgan-vink_3b712fe11926e71c0a3b04bf6a9c2c578b908ff3abee7301198ea5fe1daf4c83.png",
+      "id": "3b712fe11926e71c0a3b04bf6a9c2c578b908ff3abee7301198ea5fe1daf4c83",
+      "name": "Morgan Vink",
+      "tier": "Rare Bronze",
+      "overall": 20,
+      "stats": {
+        "pow": 32,
+        "ama": 16,
+        "size": 12,
+        "rang": 20,
+        "loy": 22,
+        "acu": 18
+      },
+      "imageUrl": "/images/rare-bronze_morgan-vink_3b712fe11926e71c0a3b04bf6a9c2c578b908ff3abee7301198ea5fe1daf4c83.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
       "filename": "rare-bronze_nathan-dubois_8aff52eca03b7785190226fbd1f270ed531dac6bd2aabcea7bae65d665c8a500.png",
       "id": "8aff52eca03b7785190226fbd1f270ed531dac6bd2aabcea7bae65d665c8a500",
       "name": "Nathan Dubois",
@@ -2911,6 +5191,25 @@
         "acu": 24
       },
       "imageUrl": "/images/rare-bronze_nathan-dubois_8aff52eca03b7785190226fbd1f270ed531dac6bd2aabcea7bae65d665c8a500.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_nina-van-der-werf_097aceb85361d039a7f824e1a80df5347fc8f242968b248d3658625293883dcf.png",
+      "id": "097aceb85361d039a7f824e1a80df5347fc8f242968b248d3658625293883dcf",
+      "name": "Nina van der Werf",
+      "tier": "Rare Bronze",
+      "overall": 23,
+      "stats": {
+        "pow": 41,
+        "ama": 19,
+        "size": 23,
+        "rang": 18,
+        "loy": 25,
+        "acu": 12
+      },
+      "imageUrl": "/images/rare-bronze_nina-van-der-werf_097aceb85361d039a7f824e1a80df5347fc8f242968b248d3658625293883dcf.png",
       "collectible": {
         "templateId": "image12.png"
       }
@@ -2992,6 +5291,44 @@
       }
     },
     {
+      "filename": "rare-bronze_rafael-van-wijk_0dd2d6fe2508aaf7babf4eb48e6ccab4de2fb07b8e499bd7cadaadaf26964b22.png",
+      "id": "0dd2d6fe2508aaf7babf4eb48e6ccab4de2fb07b8e499bd7cadaadaf26964b22",
+      "name": "Rafael van Wijk",
+      "tier": "Rare Bronze",
+      "overall": 30,
+      "stats": {
+        "pow": 31,
+        "ama": 32,
+        "size": 30,
+        "rang": 38,
+        "loy": 33,
+        "acu": 16
+      },
+      "imageUrl": "/images/rare-bronze_rafael-van-wijk_0dd2d6fe2508aaf7babf4eb48e6ccab4de2fb07b8e499bd7cadaadaf26964b22.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_sander-fischer_588bbd87358a995115bcdb764a67f3c9d6bd7d78fd5a85aeb4c075be33e4dd64.png",
+      "id": "588bbd87358a995115bcdb764a67f3c9d6bd7d78fd5a85aeb4c075be33e4dd64",
+      "name": "Sander Fischer",
+      "tier": "Rare Bronze",
+      "overall": 33,
+      "stats": {
+        "pow": 28,
+        "ama": 27,
+        "size": 41,
+        "rang": 30,
+        "loy": 39,
+        "acu": 33
+      },
+      "imageUrl": "/images/rare-bronze_sander-fischer_588bbd87358a995115bcdb764a67f3c9d6bd7d78fd5a85aeb4c075be33e4dd64.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
       "filename": "rare-bronze_sofia-verbeek_73aeb8871ea4d3342ace56f2a350b826044c88b444c23899fb6352986c17b0ac.png",
       "id": "73aeb8871ea4d3342ace56f2a350b826044c88b444c23899fb6352986c17b0ac",
       "name": "Sofia Verbeek",
@@ -3027,6 +5364,101 @@
       "imageUrl": "/images/rare-bronze_sofia-visser_76f393e9d566104e650bc05d7cd2715d59519ebfde6bd6fea3569e5bc8fa0203.png",
       "collectible": {
         "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_thomas-van-zanten_b277ff3153dba05c35f2f461f8a662e580dcb21270f44ce3c003eecd57265318.png",
+      "id": "b277ff3153dba05c35f2f461f8a662e580dcb21270f44ce3c003eecd57265318",
+      "name": "Thomas van Zanten",
+      "tier": "Rare Bronze",
+      "overall": 28,
+      "stats": {
+        "pow": 23,
+        "ama": 50,
+        "size": 28,
+        "rang": 16,
+        "loy": 35,
+        "acu": 16
+      },
+      "imageUrl": "/images/rare-bronze_thomas-van-zanten_b277ff3153dba05c35f2f461f8a662e580dcb21270f44ce3c003eecd57265318.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-bronze_vera-jansen_1fe0b7628673ba474009c5d4d2cadaa1d66cc58405d9cd2e3545d8133b0be83c.png",
+      "id": "1fe0b7628673ba474009c5d4d2cadaa1d66cc58405d9cd2e3545d8133b0be83c",
+      "name": "Vera Jansen",
+      "tier": "Rare Bronze",
+      "overall": 20,
+      "stats": {
+        "pow": 20,
+        "ama": 12,
+        "size": 27,
+        "rang": 21,
+        "loy": 23,
+        "acu": 17
+      },
+      "imageUrl": "/images/rare-bronze_vera-jansen_1fe0b7628673ba474009c5d4d2cadaa1d66cc58405d9cd2e3545d8133b0be83c.png",
+      "collectible": {
+        "templateId": "image12.png"
+      }
+    },
+    {
+      "filename": "rare-gold_alex-dubois_0a0bfe870f5b91d9a2f5d75a0c788d78e1c8f17e140e5e7b4d0429372ae1ac51.png",
+      "id": "0a0bfe870f5b91d9a2f5d75a0c788d78e1c8f17e140e5e7b4d0429372ae1ac51",
+      "name": "Alex Dubois",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 59,
+        "ama": 61,
+        "size": 72,
+        "rang": 64,
+        "loy": 65,
+        "acu": 63
+      },
+      "imageUrl": "/images/rare-gold_alex-dubois_0a0bfe870f5b91d9a2f5d75a0c788d78e1c8f17e140e5e7b4d0429372ae1ac51.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_anouk-rahman_431cd815f8c66c991e6a0371b1c5baca5c0545d6b74214dc092500dabcc7bf3d.png",
+      "id": "431cd815f8c66c991e6a0371b1c5baca5c0545d6b74214dc092500dabcc7bf3d",
+      "name": "Anouk Rahman",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 62,
+        "ama": 68,
+        "size": 70,
+        "rang": 69,
+        "loy": 49,
+        "acu": 66
+      },
+      "imageUrl": "/images/rare-gold_anouk-rahman_431cd815f8c66c991e6a0371b1c5baca5c0545d6b74214dc092500dabcc7bf3d.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_anton-van-den-bosch_93fa0add91541abd22ea426eb4d38bcccaa2f05d51198e20623f4413f9153af5.png",
+      "id": "93fa0add91541abd22ea426eb4d38bcccaa2f05d51198e20623f4413f9153af5",
+      "name": "Anton van den Bosch",
+      "tier": "Rare Gold",
+      "overall": 63,
+      "stats": {
+        "pow": 56,
+        "ama": 73,
+        "size": 65,
+        "rang": 63,
+        "loy": 68,
+        "acu": 53
+      },
+      "imageUrl": "/images/rare-gold_anton-van-den-bosch_93fa0add91541abd22ea426eb4d38bcccaa2f05d51198e20623f4413f9153af5.png",
+      "collectible": {
+        "templateId": "image17.png"
       }
     },
     {
@@ -3068,6 +5500,63 @@
       }
     },
     {
+      "filename": "rare-gold_elena-bakker_4d509644a3be019fb33dae3a8c1c3a258569e1c9e11c7621dc891f130acee489.png",
+      "id": "4d509644a3be019fb33dae3a8c1c3a258569e1c9e11c7621dc891f130acee489",
+      "name": "Elena Bakker",
+      "tier": "Rare Gold",
+      "overall": 61,
+      "stats": {
+        "pow": 72,
+        "ama": 73,
+        "size": 61,
+        "rang": 55,
+        "loy": 37,
+        "acu": 68
+      },
+      "imageUrl": "/images/rare-gold_elena-bakker_4d509644a3be019fb33dae3a8c1c3a258569e1c9e11c7621dc891f130acee489.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_elias-smits_77fdb11335100cb91813171a485774a9c8818301ea57a647c64d1931cbe0394d.png",
+      "id": "77fdb11335100cb91813171a485774a9c8818301ea57a647c64d1931cbe0394d",
+      "name": "Elias Smits",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 64,
+        "ama": 55,
+        "size": 67,
+        "rang": 72,
+        "loy": 60,
+        "acu": 66
+      },
+      "imageUrl": "/images/rare-gold_elias-smits_77fdb11335100cb91813171a485774a9c8818301ea57a647c64d1931cbe0394d.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_emil-peters_4014997853dd01b474fbc679baecdd386b12eaec33e159114e606fd846ab8471.png",
+      "id": "4014997853dd01b474fbc679baecdd386b12eaec33e159114e606fd846ab8471",
+      "name": "Emil Peters",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 63,
+        "ama": 57,
+        "size": 70,
+        "rang": 67,
+        "loy": 64,
+        "acu": 63
+      },
+      "imageUrl": "/images/rare-gold_emil-peters_4014997853dd01b474fbc679baecdd386b12eaec33e159114e606fd846ab8471.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-gold_emma-kuiper_eb26b8a31d392e0934689648a41c4e6207197b6e7a85ef6b4bd9fa6cf2679bbd.png",
       "id": "eb26b8a31d392e0934689648a41c4e6207197b6e7a85ef6b4bd9fa6cf2679bbd",
       "name": "Emma Kuiper",
@@ -3082,6 +5571,25 @@
         "acu": 62
       },
       "imageUrl": "/images/rare-gold_emma-kuiper_eb26b8a31d392e0934689648a41c4e6207197b6e7a85ef6b4bd9fa6cf2679bbd.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_emma-van-leeuwen_dcf4a00ad7ddc6e0a17c09feb49eb1daf3364bff98884a14d595d1b83a839eb1.png",
+      "id": "dcf4a00ad7ddc6e0a17c09feb49eb1daf3364bff98884a14d595d1b83a839eb1",
+      "name": "Emma van Leeuwen",
+      "tier": "Rare Gold",
+      "overall": 62,
+      "stats": {
+        "pow": 69,
+        "ama": 56,
+        "size": 54,
+        "rang": 66,
+        "loy": 62,
+        "acu": 65
+      },
+      "imageUrl": "/images/rare-gold_emma-van-leeuwen_dcf4a00ad7ddc6e0a17c09feb49eb1daf3364bff98884a14d595d1b83a839eb1.png",
       "collectible": {
         "templateId": "image17.png"
       }
@@ -3201,6 +5709,44 @@
       }
     },
     {
+      "filename": "rare-gold_ilias-navarro_42ac188d0f6cccbab7a3315926fab9b0e448db4585cf05bada78353d677f163f.png",
+      "id": "42ac188d0f6cccbab7a3315926fab9b0e448db4585cf05bada78353d677f163f",
+      "name": "Ilias Navarro",
+      "tier": "Rare Gold",
+      "overall": 63,
+      "stats": {
+        "pow": 59,
+        "ama": 65,
+        "size": 58,
+        "rang": 64,
+        "loy": 55,
+        "acu": 77
+      },
+      "imageUrl": "/images/rare-gold_ilias-navarro_42ac188d0f6cccbab7a3315926fab9b0e448db4585cf05bada78353d677f163f.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_ines-dijkstra_0b71effd7d5e17c15a6d4e2225f235134b8df0281579b8bbd5d13df4ea2696df.png",
+      "id": "0b71effd7d5e17c15a6d4e2225f235134b8df0281579b8bbd5d13df4ea2696df",
+      "name": "Inès Dijkstra",
+      "tier": "Rare Gold",
+      "overall": 63,
+      "stats": {
+        "pow": 59,
+        "ama": 58,
+        "size": 61,
+        "rang": 79,
+        "loy": 59,
+        "acu": 62
+      },
+      "imageUrl": "/images/rare-gold_ines-dijkstra_0b71effd7d5e17c15a6d4e2225f235134b8df0281579b8bbd5d13df4ea2696df.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-gold_jens-van-leeuwen_435215e41dc03b187b2e7914e20556a36d69db5a49254e56960277848f35dca6.png",
       "id": "435215e41dc03b187b2e7914e20556a36d69db5a49254e56960277848f35dca6",
       "name": "Jens van Leeuwen",
@@ -3277,6 +5823,25 @@
       }
     },
     {
+      "filename": "rare-gold_leo-okafor_566d8f026ca95dda65c9ba3c06c9eace9e3fc230018d582d0ddb75264258b845.png",
+      "id": "566d8f026ca95dda65c9ba3c06c9eace9e3fc230018d582d0ddb75264258b845",
+      "name": "Leo Okafor",
+      "tier": "Rare Gold",
+      "overall": 61,
+      "stats": {
+        "pow": 84,
+        "ama": 64,
+        "size": 60,
+        "rang": 62,
+        "loy": 50,
+        "acu": 46
+      },
+      "imageUrl": "/images/rare-gold_leo-okafor_566d8f026ca95dda65c9ba3c06c9eace9e3fc230018d582d0ddb75264258b845.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-gold_liam-van-den-bosch_218004d47e83084ff477643fa574521c35993259c50c789300cf6d93cc75ab68.png",
       "id": "218004d47e83084ff477643fa574521c35993259c50c789300cf6d93cc75ab68",
       "name": "Liam van den Bosch",
@@ -3291,6 +5856,44 @@
         "acu": 67
       },
       "imageUrl": "/images/rare-gold_liam-van-den-bosch_218004d47e83084ff477643fa574521c35993259c50c789300cf6d93cc75ab68.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_lieke-santos_1a0c4065a784dd5dfea1834db3523a16d7fb6a380eee15de6f3f34d28322e03c.png",
+      "id": "1a0c4065a784dd5dfea1834db3523a16d7fb6a380eee15de6f3f34d28322e03c",
+      "name": "Lieke Santos",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 57,
+        "ama": 58,
+        "size": 69,
+        "rang": 53,
+        "loy": 82,
+        "acu": 65
+      },
+      "imageUrl": "/images/rare-gold_lieke-santos_1a0c4065a784dd5dfea1834db3523a16d7fb6a380eee15de6f3f34d28322e03c.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_louise-van-der-horst_44e33cb42f8c1bbbfb3d0994d05314c8317964263558893b7e22d49a414201eb.png",
+      "id": "44e33cb42f8c1bbbfb3d0994d05314c8317964263558893b7e22d49a414201eb",
+      "name": "Louise van der Horst",
+      "tier": "Rare Gold",
+      "overall": 61,
+      "stats": {
+        "pow": 65,
+        "ama": 60,
+        "size": 61,
+        "rang": 65,
+        "loy": 47,
+        "acu": 68
+      },
+      "imageUrl": "/images/rare-gold_louise-van-der-horst_44e33cb42f8c1bbbfb3d0994d05314c8317964263558893b7e22d49a414201eb.png",
       "collectible": {
         "templateId": "image17.png"
       }
@@ -3353,6 +5956,25 @@
       }
     },
     {
+      "filename": "rare-gold_luuk-hermans_c5abf953a30cb406163a50ba6bc735a31f6caee429eeb10898ee86e8d6fe7295.png",
+      "id": "c5abf953a30cb406163a50ba6bc735a31f6caee429eeb10898ee86e8d6fe7295",
+      "name": "Luuk Hermans",
+      "tier": "Rare Gold",
+      "overall": 62,
+      "stats": {
+        "pow": 61,
+        "ama": 51,
+        "size": 60,
+        "rang": 63,
+        "loy": 69,
+        "acu": 68
+      },
+      "imageUrl": "/images/rare-gold_luuk-hermans_c5abf953a30cb406163a50ba6bc735a31f6caee429eeb10898ee86e8d6fe7295.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-gold_marie-deller_11aec72a13020358d204596c1b0b23ba6ca6a91cee85a2415be371caa77341a3.png",
       "id": "11aec72a13020358d204596c1b0b23ba6ca6a91cee85a2415be371caa77341a3",
       "name": "Marie Deller",
@@ -3391,6 +6013,44 @@
       }
     },
     {
+      "filename": "rare-gold_max-de-wit_36ba63d41c05aa04e2584a65ee6f1b9e0f698a5f61110292f88dcc49af7d3502.png",
+      "id": "36ba63d41c05aa04e2584a65ee6f1b9e0f698a5f61110292f88dcc49af7d3502",
+      "name": "Max de Wit",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 62,
+        "ama": 60,
+        "size": 55,
+        "rang": 88,
+        "loy": 61,
+        "acu": 58
+      },
+      "imageUrl": "/images/rare-gold_max-de-wit_36ba63d41c05aa04e2584a65ee6f1b9e0f698a5f61110292f88dcc49af7d3502.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_max-navarro_fa5f9308d5b4372c7cc240ad9a99b21b1b834fea3f8af54ff088240cda51656c.png",
+      "id": "fa5f9308d5b4372c7cc240ad9a99b21b1b834fea3f8af54ff088240cda51656c",
+      "name": "Max Navarro",
+      "tier": "Rare Gold",
+      "overall": 61,
+      "stats": {
+        "pow": 64,
+        "ama": 64,
+        "size": 65,
+        "rang": 61,
+        "loy": 54,
+        "acu": 58
+      },
+      "imageUrl": "/images/rare-gold_max-navarro_fa5f9308d5b4372c7cc240ad9a99b21b1b834fea3f8af54ff088240cda51656c.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-gold_maya-novak_58b0a4653cdbd6e418ccabe29978bf9161de7b901f93d37d41be9d66c950bcfb.png",
       "id": "58b0a4653cdbd6e418ccabe29978bf9161de7b901f93d37d41be9d66c950bcfb",
       "name": "Maya Novák",
@@ -3405,6 +6065,25 @@
         "acu": 62
       },
       "imageUrl": "/images/rare-gold_maya-novak_58b0a4653cdbd6e418ccabe29978bf9161de7b901f93d37d41be9d66c950bcfb.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_mees-kramer_dea080606d69d6e316b8b3f98abf3798a19beba3c2583b6a008d843fe15a0051.png",
+      "id": "dea080606d69d6e316b8b3f98abf3798a19beba3c2583b6a008d843fe15a0051",
+      "name": "Mees Kramer",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 65,
+        "ama": 57,
+        "size": 64,
+        "rang": 69,
+        "loy": 66,
+        "acu": 63
+      },
+      "imageUrl": "/images/rare-gold_mees-kramer_dea080606d69d6e316b8b3f98abf3798a19beba3c2583b6a008d843fe15a0051.png",
       "collectible": {
         "templateId": "image17.png"
       }
@@ -3486,6 +6165,101 @@
       }
     },
     {
+      "filename": "rare-gold_nathan-mensah_2ddc7ef9d656ad43c984230e7b4751ba9a5a2569ca4a11977d538b5f0e2cab91.png",
+      "id": "2ddc7ef9d656ad43c984230e7b4751ba9a5a2569ca4a11977d538b5f0e2cab91",
+      "name": "Nathan Mensah",
+      "tier": "Rare Gold",
+      "overall": 61,
+      "stats": {
+        "pow": 64,
+        "ama": 66,
+        "size": 46,
+        "rang": 63,
+        "loy": 55,
+        "acu": 72
+      },
+      "imageUrl": "/images/rare-gold_nathan-mensah_2ddc7ef9d656ad43c984230e7b4751ba9a5a2569ca4a11977d538b5f0e2cab91.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_noah-haan_b9cb863df65ac22bd799512fab9eb6fc93f13ad7f4daae86fa54d5490dc104ae.png",
+      "id": "b9cb863df65ac22bd799512fab9eb6fc93f13ad7f4daae86fa54d5490dc104ae",
+      "name": "Noah Haan",
+      "tier": "Rare Gold",
+      "overall": 60,
+      "stats": {
+        "pow": 58,
+        "ama": 48,
+        "size": 59,
+        "rang": 75,
+        "loy": 56,
+        "acu": 64
+      },
+      "imageUrl": "/images/rare-gold_noah-haan_b9cb863df65ac22bd799512fab9eb6fc93f13ad7f4daae86fa54d5490dc104ae.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_noor-dijkstra_3c2da83b1178c030192e2eacf3e8c6281d7f62a732dde2cb36b247ef43b25b2c.png",
+      "id": "3c2da83b1178c030192e2eacf3e8c6281d7f62a732dde2cb36b247ef43b25b2c",
+      "name": "Noor Dijkstra",
+      "tier": "Rare Gold",
+      "overall": 62,
+      "stats": {
+        "pow": 62,
+        "ama": 61,
+        "size": 79,
+        "rang": 52,
+        "loy": 58,
+        "acu": 60
+      },
+      "imageUrl": "/images/rare-gold_noor-dijkstra_3c2da83b1178c030192e2eacf3e8c6281d7f62a732dde2cb36b247ef43b25b2c.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_nora-haddad_553b61652366ff9dc9c9b6b569edaa2e07ad0a281a9730c28be894f0bedbfb49.png",
+      "id": "553b61652366ff9dc9c9b6b569edaa2e07ad0a281a9730c28be894f0bedbfb49",
+      "name": "Nora Haddad",
+      "tier": "Rare Gold",
+      "overall": 62,
+      "stats": {
+        "pow": 63,
+        "ama": 60,
+        "size": 57,
+        "rang": 64,
+        "loy": 67,
+        "acu": 61
+      },
+      "imageUrl": "/images/rare-gold_nora-haddad_553b61652366ff9dc9c9b6b569edaa2e07ad0a281a9730c28be894f0bedbfb49.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_olivier-van-der-laan_8c5edc70079c7cd7ba56af6d5387c6245b1c17202c60405c9037cb5b2d9695a3.png",
+      "id": "8c5edc70079c7cd7ba56af6d5387c6245b1c17202c60405c9037cb5b2d9695a3",
+      "name": "Olivier van der Laan",
+      "tier": "Rare Gold",
+      "overall": 64,
+      "stats": {
+        "pow": 59,
+        "ama": 61,
+        "size": 65,
+        "rang": 71,
+        "loy": 64,
+        "acu": 64
+      },
+      "imageUrl": "/images/rare-gold_olivier-van-der-laan_8c5edc70079c7cd7ba56af6d5387c6245b1c17202c60405c9037cb5b2d9695a3.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-gold_remi-rahman_00918d51c22d00a9c666eec7cf7119c0d9c2973ba9e755c87efe0fbd4d3e664e.png",
       "id": "00918d51c22d00a9c666eec7cf7119c0d9c2973ba9e755c87efe0fbd4d3e664e",
       "name": "Remi Rahman",
@@ -3543,6 +6317,25 @@
       }
     },
     {
+      "filename": "rare-gold_saar-vermeer_d7f278a9dd1d194ac5c964b80471748781effd0452545c376c2ee9f419975518.png",
+      "id": "d7f278a9dd1d194ac5c964b80471748781effd0452545c376c2ee9f419975518",
+      "name": "Saar Vermeer",
+      "tier": "Rare Gold",
+      "overall": 60,
+      "stats": {
+        "pow": 55,
+        "ama": 63,
+        "size": 65,
+        "rang": 54,
+        "loy": 59,
+        "acu": 64
+      },
+      "imageUrl": "/images/rare-gold_saar-vermeer_d7f278a9dd1d194ac5c964b80471748781effd0452545c376c2ee9f419975518.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-gold_sasha-van-wijk_327e9261b75fbacd4c7f6f85a8d2a3e426b2bf490016c80a985d68e74930fdba.png",
       "id": "327e9261b75fbacd4c7f6f85a8d2a3e426b2bf490016c80a985d68e74930fdba",
       "name": "Sasha van Wijk",
@@ -3562,6 +6355,63 @@
       }
     },
     {
+      "filename": "rare-gold_sem-van-eijk_a1696a45274293ae63843136c698b05b83a24edce9f4a656130ba7407eec7883.png",
+      "id": "a1696a45274293ae63843136c698b05b83a24edce9f4a656130ba7407eec7883",
+      "name": "Sem van Eijk",
+      "tier": "Rare Gold",
+      "overall": 61,
+      "stats": {
+        "pow": 80,
+        "ama": 56,
+        "size": 55,
+        "rang": 58,
+        "loy": 61,
+        "acu": 56
+      },
+      "imageUrl": "/images/rare-gold_sem-van-eijk_a1696a45274293ae63843136c698b05b83a24edce9f4a656130ba7407eec7883.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_yusuf-nguyen_50cf6d359927020f972e2784370093a71c505bb94b81b28a0d9ac659e952bed9.png",
+      "id": "50cf6d359927020f972e2784370093a71c505bb94b81b28a0d9ac659e952bed9",
+      "name": "Yusuf Nguyen",
+      "tier": "Rare Gold",
+      "overall": 60,
+      "stats": {
+        "pow": 57,
+        "ama": 55,
+        "size": 71,
+        "rang": 56,
+        "loy": 60,
+        "acu": 61
+      },
+      "imageUrl": "/images/rare-gold_yusuf-nguyen_50cf6d359927020f972e2784370093a71c505bb94b81b28a0d9ac659e952bed9.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
+      "filename": "rare-gold_yusuf-van-es_5d69c7b3e25fa38e93f8d029a62d66ac95895145db01ab9e34e92f6226ea8b47.png",
+      "id": "5d69c7b3e25fa38e93f8d029a62d66ac95895145db01ab9e34e92f6226ea8b47",
+      "name": "Yusuf van Es",
+      "tier": "Rare Gold",
+      "overall": 60,
+      "stats": {
+        "pow": 45,
+        "ama": 57,
+        "size": 65,
+        "rang": 66,
+        "loy": 60,
+        "acu": 67
+      },
+      "imageUrl": "/images/rare-gold_yusuf-van-es_5d69c7b3e25fa38e93f8d029a62d66ac95895145db01ab9e34e92f6226ea8b47.png",
+      "collectible": {
+        "templateId": "image17.png"
+      }
+    },
+    {
       "filename": "rare-silver_adam-van-dam_016b899839506eeb709509d6a34f2e82112ffe89a788ab1631982f9195a2fb7f.png",
       "id": "016b899839506eeb709509d6a34f2e82112ffe89a788ab1631982f9195a2fb7f",
       "name": "Adam van Dam",
@@ -3576,6 +6426,25 @@
         "acu": 44
       },
       "imageUrl": "/images/rare-silver_adam-van-dam_016b899839506eeb709509d6a34f2e82112ffe89a788ab1631982f9195a2fb7f.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_amelie-van-dijk_51db802ae3114e5c558d5a8f33352126753c7e6b2fccf4af53a407fe403785e5.png",
+      "id": "51db802ae3114e5c558d5a8f33352126753c7e6b2fccf4af53a407fe403785e5",
+      "name": "Amélie van Dijk",
+      "tier": "Rare Silver",
+      "overall": 42,
+      "stats": {
+        "pow": 48,
+        "ama": 45,
+        "size": 35,
+        "rang": 37,
+        "loy": 42,
+        "acu": 45
+      },
+      "imageUrl": "/images/rare-silver_amelie-van-dijk_51db802ae3114e5c558d5a8f33352126753c7e6b2fccf4af53a407fe403785e5.png",
       "collectible": {
         "templateId": "image22.jpeg"
       }
@@ -3638,6 +6507,82 @@
       }
     },
     {
+      "filename": "rare-silver_avery-van-es_19c3480216c9eb9af8a1de323d237a6599abc59e0c87a8ad7af6fbb0bd770887.png",
+      "id": "19c3480216c9eb9af8a1de323d237a6599abc59e0c87a8ad7af6fbb0bd770887",
+      "name": "Avery van Es",
+      "tier": "Rare Silver",
+      "overall": 42,
+      "stats": {
+        "pow": 20,
+        "ama": 26,
+        "size": 48,
+        "rang": 45,
+        "loy": 40,
+        "acu": 73
+      },
+      "imageUrl": "/images/rare-silver_avery-van-es_19c3480216c9eb9af8a1de323d237a6599abc59e0c87a8ad7af6fbb0bd770887.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_benjamin-lindstrom_59995afd8412ab7b5129ae8fcf884fd49445d3177f06dab6724dddde47fb6988.png",
+      "id": "59995afd8412ab7b5129ae8fcf884fd49445d3177f06dab6724dddde47fb6988",
+      "name": "Benjamin Lindström",
+      "tier": "Rare Silver",
+      "overall": 41,
+      "stats": {
+        "pow": 33,
+        "ama": 44,
+        "size": 45,
+        "rang": 43,
+        "loy": 44,
+        "acu": 37
+      },
+      "imageUrl": "/images/rare-silver_benjamin-lindstrom_59995afd8412ab7b5129ae8fcf884fd49445d3177f06dab6724dddde47fb6988.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_cato-brouwer_994c345f9e70c0e4b8aa56dd7a30e6e4910e2f23705b829d3e2baf426ea61fe6.png",
+      "id": "994c345f9e70c0e4b8aa56dd7a30e6e4910e2f23705b829d3e2baf426ea61fe6",
+      "name": "Cato Brouwer",
+      "tier": "Rare Silver",
+      "overall": 44,
+      "stats": {
+        "pow": 28,
+        "ama": 33,
+        "size": 40,
+        "rang": 48,
+        "loy": 39,
+        "acu": 76
+      },
+      "imageUrl": "/images/rare-silver_cato-brouwer_994c345f9e70c0e4b8aa56dd7a30e6e4910e2f23705b829d3e2baf426ea61fe6.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_daan-van-dam_76bb4cc2869668435e6c62d5eb4319cdf086eb19ac862afc335ad6b01414aa51.png",
+      "id": "76bb4cc2869668435e6c62d5eb4319cdf086eb19ac862afc335ad6b01414aa51",
+      "name": "Daan van Dam",
+      "tier": "Rare Silver",
+      "overall": 47,
+      "stats": {
+        "pow": 69,
+        "ama": 64,
+        "size": 45,
+        "rang": 38,
+        "loy": 17,
+        "acu": 49
+      },
+      "imageUrl": "/images/rare-silver_daan-van-dam_76bb4cc2869668435e6c62d5eb4319cdf086eb19ac862afc335ad6b01414aa51.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_dani-o-connor_3c0db2c50655a285b6feaad22a931bfed2a60e4eb148134787a864a93d9b2472.png",
       "id": "3c0db2c50655a285b6feaad22a931bfed2a60e4eb148134787a864a93d9b2472",
       "name": "Dani O'Connor",
@@ -3652,6 +6597,63 @@
         "acu": 33
       },
       "imageUrl": "/images/rare-silver_dani-o-connor_3c0db2c50655a285b6feaad22a931bfed2a60e4eb148134787a864a93d9b2472.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_diego-van-dijk_3d8f49bb3b5937e4e6f0409cd8db65682f81c9803f5825d034a9ea426137f3cf.png",
+      "id": "3d8f49bb3b5937e4e6f0409cd8db65682f81c9803f5825d034a9ea426137f3cf",
+      "name": "Diego van Dijk",
+      "tier": "Rare Silver",
+      "overall": 48,
+      "stats": {
+        "pow": 43,
+        "ama": 50,
+        "size": 53,
+        "rang": 56,
+        "loy": 46,
+        "acu": 40
+      },
+      "imageUrl": "/images/rare-silver_diego-van-dijk_3d8f49bb3b5937e4e6f0409cd8db65682f81c9803f5825d034a9ea426137f3cf.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_eden-van-doorn_0719e643768cf3d1f9633e13121ea883f7c3e71e3b1d67b677de88ddbd716426.png",
+      "id": "0719e643768cf3d1f9633e13121ea883f7c3e71e3b1d67b677de88ddbd716426",
+      "name": "Eden van Doorn",
+      "tier": "Rare Silver",
+      "overall": 47,
+      "stats": {
+        "pow": 48,
+        "ama": 49,
+        "size": 47,
+        "rang": 45,
+        "loy": 53,
+        "acu": 40
+      },
+      "imageUrl": "/images/rare-silver_eden-van-doorn_0719e643768cf3d1f9633e13121ea883f7c3e71e3b1d67b677de88ddbd716426.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_elena-marie-novak_fe7c3729839d84442d3fc4e34272aec7ce8066860957b36199092f1e1523e68f.png",
+      "id": "fe7c3729839d84442d3fc4e34272aec7ce8066860957b36199092f1e1523e68f",
+      "name": "Elena-Marie Novák",
+      "tier": "Rare Silver",
+      "overall": 44,
+      "stats": {
+        "pow": 45,
+        "ama": 45,
+        "size": 41,
+        "rang": 47,
+        "loy": 42,
+        "acu": 44
+      },
+      "imageUrl": "/images/rare-silver_elena-marie-novak_fe7c3729839d84442d3fc4e34272aec7ce8066860957b36199092f1e1523e68f.png",
       "collectible": {
         "templateId": "image22.jpeg"
       }
@@ -3676,6 +6678,44 @@
       }
     },
     {
+      "filename": "rare-silver_evi-van-ginkel_001007db4bf3415a5a44236ddd81dec6a1f60aa38f819597bdd8804bde329f27.png",
+      "id": "001007db4bf3415a5a44236ddd81dec6a1f60aa38f819597bdd8804bde329f27",
+      "name": "Evi van Ginkel",
+      "tier": "Rare Silver",
+      "overall": 42,
+      "stats": {
+        "pow": 48,
+        "ama": 38,
+        "size": 35,
+        "rang": 41,
+        "loy": 51,
+        "acu": 39
+      },
+      "imageUrl": "/images/rare-silver_evi-van-ginkel_001007db4bf3415a5a44236ddd81dec6a1f60aa38f819597bdd8804bde329f27.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_felix-tan_8527d595c85294526535c122c6eedba75c0d737461f1580436f5c968cab9ee08.png",
+      "id": "8527d595c85294526535c122c6eedba75c0d737461f1580436f5c968cab9ee08",
+      "name": "Felix Tan",
+      "tier": "Rare Silver",
+      "overall": 42,
+      "stats": {
+        "pow": 41,
+        "ama": 41,
+        "size": 28,
+        "rang": 49,
+        "loy": 42,
+        "acu": 51
+      },
+      "imageUrl": "/images/rare-silver_felix-tan_8527d595c85294526535c122c6eedba75c0d737461f1580436f5c968cab9ee08.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_felix-van-nieuwenhuizen_1ea7c6dbbe9536797ef4618b71f51cb0fa1c576f06be893019aa2bd31c66e15d.png",
       "id": "1ea7c6dbbe9536797ef4618b71f51cb0fa1c576f06be893019aa2bd31c66e15d",
       "name": "Felix van Nieuwenhuizen",
@@ -3690,6 +6730,25 @@
         "acu": 46
       },
       "imageUrl": "/images/rare-silver_felix-van-nieuwenhuizen_1ea7c6dbbe9536797ef4618b71f51cb0fa1c576f06be893019aa2bd31c66e15d.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_freya-van-den-heuvel_787f205aa46f34163881e75251329bf11a922f273e44b2410c51ddc084d52162.png",
+      "id": "787f205aa46f34163881e75251329bf11a922f273e44b2410c51ddc084d52162",
+      "name": "Freya van den Heuvel",
+      "tier": "Rare Silver",
+      "overall": 42,
+      "stats": {
+        "pow": 38,
+        "ama": 43,
+        "size": 49,
+        "rang": 41,
+        "loy": 38,
+        "acu": 43
+      },
+      "imageUrl": "/images/rare-silver_freya-van-den-heuvel_787f205aa46f34163881e75251329bf11a922f273e44b2410c51ddc084d52162.png",
       "collectible": {
         "templateId": "image22.jpeg"
       }
@@ -3714,6 +6773,25 @@
       }
     },
     {
+      "filename": "rare-silver_ines-roos_acd7c41cff8ccf3f6afd6d16199a5e73386d62e864a7edb94f9ec3356ce8c078.png",
+      "id": "acd7c41cff8ccf3f6afd6d16199a5e73386d62e864a7edb94f9ec3356ce8c078",
+      "name": "Inès Roos",
+      "tier": "Rare Silver",
+      "overall": 48,
+      "stats": {
+        "pow": 45,
+        "ama": 40,
+        "size": 62,
+        "rang": 47,
+        "loy": 48,
+        "acu": 46
+      },
+      "imageUrl": "/images/rare-silver_ines-roos_acd7c41cff8ccf3f6afd6d16199a5e73386d62e864a7edb94f9ec3356ce8c078.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_isa-van-pelt_eeb8403c9853d10f3c7496627c07e1d6dac55eaacd6e8fd557976188f57caa02.png",
       "id": "eeb8403c9853d10f3c7496627c07e1d6dac55eaacd6e8fd557976188f57caa02",
       "name": "Isa van Pelt",
@@ -3728,6 +6806,44 @@
         "acu": 35
       },
       "imageUrl": "/images/rare-silver_isa-van-pelt_eeb8403c9853d10f3c7496627c07e1d6dac55eaacd6e8fd557976188f57caa02.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_jamie-van-der-velden_624796c5d1947d2a3fcf4ccaf4c9a3e1a8e43124d2424476ec95dd57ebd8b7bc.png",
+      "id": "624796c5d1947d2a3fcf4ccaf4c9a3e1a8e43124d2424476ec95dd57ebd8b7bc",
+      "name": "Jamie van der Velden",
+      "tier": "Rare Silver",
+      "overall": 46,
+      "stats": {
+        "pow": 40,
+        "ama": 49,
+        "size": 52,
+        "rang": 40,
+        "loy": 56,
+        "acu": 39
+      },
+      "imageUrl": "/images/rare-silver_jamie-van-der-velden_624796c5d1947d2a3fcf4ccaf4c9a3e1a8e43124d2424476ec95dd57ebd8b7bc.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_lea-veldman_9dec4207945364b33065cf579cd1f7ee63f1c6aa2e0eed1e206087674cb79ded.png",
+      "id": "9dec4207945364b33065cf579cd1f7ee63f1c6aa2e0eed1e206087674cb79ded",
+      "name": "Lea Veldman",
+      "tier": "Rare Silver",
+      "overall": 44,
+      "stats": {
+        "pow": 47,
+        "ama": 43,
+        "size": 46,
+        "rang": 41,
+        "loy": 43,
+        "acu": 44
+      },
+      "imageUrl": "/images/rare-silver_lea-veldman_9dec4207945364b33065cf579cd1f7ee63f1c6aa2e0eed1e206087674cb79ded.png",
       "collectible": {
         "templateId": "image22.jpeg"
       }
@@ -3790,6 +6906,25 @@
       }
     },
     {
+      "filename": "rare-silver_liam-van-der-velden_c01fa8580f7bbcecb2c3008f7ffbe51fc876d928e5814554217ce9535f1537ee.png",
+      "id": "c01fa8580f7bbcecb2c3008f7ffbe51fc876d928e5814554217ce9535f1537ee",
+      "name": "Liam van der Velden",
+      "tier": "Rare Silver",
+      "overall": 47,
+      "stats": {
+        "pow": 50,
+        "ama": 52,
+        "size": 36,
+        "rang": 45,
+        "loy": 51,
+        "acu": 48
+      },
+      "imageUrl": "/images/rare-silver_liam-van-der-velden_c01fa8580f7bbcecb2c3008f7ffbe51fc876d928e5814554217ce9535f1537ee.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_liam-van-pelt_9d1b862e3a1c9f9b43a7b9e844acd7bce219ee29050bc088b7739f55cb83dc5c.png",
       "id": "9d1b862e3a1c9f9b43a7b9e844acd7bce219ee29050bc088b7739f55cb83dc5c",
       "name": "Liam van Pelt",
@@ -3809,6 +6944,25 @@
       }
     },
     {
+      "filename": "rare-silver_lieke-veldman_d71df472dbfc5e61c3b31905af41310f3fb9e4f979724c9e4eb64b07bafc2c4b.png",
+      "id": "d71df472dbfc5e61c3b31905af41310f3fb9e4f979724c9e4eb64b07bafc2c4b",
+      "name": "Lieke Veldman",
+      "tier": "Rare Silver",
+      "overall": 44,
+      "stats": {
+        "pow": 43,
+        "ama": 42,
+        "size": 49,
+        "rang": 45,
+        "loy": 43,
+        "acu": 42
+      },
+      "imageUrl": "/images/rare-silver_lieke-veldman_d71df472dbfc5e61c3b31905af41310f3fb9e4f979724c9e4eb64b07bafc2c4b.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_lieke-walker_e3e7972bd0aed18713430c0af1cc8ef13c5bfa73f4e421dfbd67ce352ea4dacc.png",
       "id": "e3e7972bd0aed18713430c0af1cc8ef13c5bfa73f4e421dfbd67ce352ea4dacc",
       "name": "Lieke Walker",
@@ -3823,6 +6977,25 @@
         "acu": 40
       },
       "imageUrl": "/images/rare-silver_lieke-walker_e3e7972bd0aed18713430c0af1cc8ef13c5bfa73f4e421dfbd67ce352ea4dacc.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_lucca-bianchi_ed234958fa45e7397f16ab19ec0ca08ad7777fcdfde18f4886c3547e6f0fe504.png",
+      "id": "ed234958fa45e7397f16ab19ec0ca08ad7777fcdfde18f4886c3547e6f0fe504",
+      "name": "Lucca Bianchi",
+      "tier": "Rare Silver",
+      "overall": 48,
+      "stats": {
+        "pow": 67,
+        "ama": 37,
+        "size": 52,
+        "rang": 52,
+        "loy": 48,
+        "acu": 32
+      },
+      "imageUrl": "/images/rare-silver_lucca-bianchi_ed234958fa45e7397f16ab19ec0ca08ad7777fcdfde18f4886c3547e6f0fe504.png",
       "collectible": {
         "templateId": "image22.jpeg"
       }
@@ -3885,6 +7058,25 @@
       }
     },
     {
+      "filename": "rare-silver_mees-mulder_72f07734b57c52c41eb3cb8b8532517e6bbe83780caf6a8a7ee54890890a2c07.png",
+      "id": "72f07734b57c52c41eb3cb8b8532517e6bbe83780caf6a8a7ee54890890a2c07",
+      "name": "Mees Mulder",
+      "tier": "Rare Silver",
+      "overall": 49,
+      "stats": {
+        "pow": 46,
+        "ama": 48,
+        "size": 47,
+        "rang": 45,
+        "loy": 48,
+        "acu": 60
+      },
+      "imageUrl": "/images/rare-silver_mees-mulder_72f07734b57c52c41eb3cb8b8532517e6bbe83780caf6a8a7ee54890890a2c07.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_nathan-popescu_46af7fedc0bfdeb5ca1ca74c51f162b5bf5976b0bb7bc5bd1227a28552db3a85.png",
       "id": "46af7fedc0bfdeb5ca1ca74c51f162b5bf5976b0bb7bc5bd1227a28552db3a85",
       "name": "Nathan Popescu",
@@ -3923,6 +7115,44 @@
       }
     },
     {
+      "filename": "rare-silver_nora-de-jong_cdc8d809f443946aeaaa0d035fc466c48e9ba8a1e9cef7f28cd503647a292f6f.png",
+      "id": "cdc8d809f443946aeaaa0d035fc466c48e9ba8a1e9cef7f28cd503647a292f6f",
+      "name": "Nora de Jong",
+      "tier": "Rare Silver",
+      "overall": 43,
+      "stats": {
+        "pow": 51,
+        "ama": 21,
+        "size": 47,
+        "rang": 67,
+        "loy": 29,
+        "acu": 43
+      },
+      "imageUrl": "/images/rare-silver_nora-de-jong_cdc8d809f443946aeaaa0d035fc466c48e9ba8a1e9cef7f28cd503647a292f6f.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_oscar-de-haas_30e27a76928b294d1cfbdcb7c176b57d19d88149a1ec21c38f23ad8fba766213.png",
+      "id": "30e27a76928b294d1cfbdcb7c176b57d19d88149a1ec21c38f23ad8fba766213",
+      "name": "Oscar de Haas",
+      "tier": "Rare Silver",
+      "overall": 40,
+      "stats": {
+        "pow": 37,
+        "ama": 30,
+        "size": 27,
+        "rang": 30,
+        "loy": 80,
+        "acu": 36
+      },
+      "imageUrl": "/images/rare-silver_oscar-de-haas_30e27a76928b294d1cfbdcb7c176b57d19d88149a1ec21c38f23ad8fba766213.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_quinn-van-dongen_f765b161a9cab848832c64585b93a9ff1aee125688098b9803521f92149a4681.png",
       "id": "f765b161a9cab848832c64585b93a9ff1aee125688098b9803521f92149a4681",
       "name": "Quinn van Dongen",
@@ -3937,6 +7167,25 @@
         "acu": 47
       },
       "imageUrl": "/images/rare-silver_quinn-van-dongen_f765b161a9cab848832c64585b93a9ff1aee125688098b9803521f92149a4681.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_remy-silva_e71eae4201fbc871904a7bb9b00aae3a78d612690fe2e6635d6e6c5cc8df808b.png",
+      "id": "e71eae4201fbc871904a7bb9b00aae3a78d612690fe2e6635d6e6c5cc8df808b",
+      "name": "Remy Silva",
+      "tier": "Rare Silver",
+      "overall": 45,
+      "stats": {
+        "pow": 42,
+        "ama": 38,
+        "size": 53,
+        "rang": 47,
+        "loy": 50,
+        "acu": 40
+      },
+      "imageUrl": "/images/rare-silver_remy-silva_e71eae4201fbc871904a7bb9b00aae3a78d612690fe2e6635d6e6c5cc8df808b.png",
       "collectible": {
         "templateId": "image22.jpeg"
       }
@@ -3980,6 +7229,44 @@
       }
     },
     {
+      "filename": "rare-silver_rowan-moreau_bfb760bee26845fe04c82236a1df805aec54f59067a2287fb4202bab214f02df.png",
+      "id": "bfb760bee26845fe04c82236a1df805aec54f59067a2287fb4202bab214f02df",
+      "name": "Rowan Moreau",
+      "tier": "Rare Silver",
+      "overall": 44,
+      "stats": {
+        "pow": 46,
+        "ama": 46,
+        "size": 33,
+        "rang": 49,
+        "loy": 45,
+        "acu": 45
+      },
+      "imageUrl": "/images/rare-silver_rowan-moreau_bfb760bee26845fe04c82236a1df805aec54f59067a2287fb4202bab214f02df.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_rowan-van-leeuwen_53a8bfea6ceedec6a8b5e2cba9af232c26923b52ef4b35396dd7879b4cbbc5cb.png",
+      "id": "53a8bfea6ceedec6a8b5e2cba9af232c26923b52ef4b35396dd7879b4cbbc5cb",
+      "name": "Rowan van Leeuwen",
+      "tier": "Rare Silver",
+      "overall": 49,
+      "stats": {
+        "pow": 42,
+        "ama": 38,
+        "size": 51,
+        "rang": 63,
+        "loy": 48,
+        "acu": 52
+      },
+      "imageUrl": "/images/rare-silver_rowan-van-leeuwen_53a8bfea6ceedec6a8b5e2cba9af232c26923b52ef4b35396dd7879b4cbbc5cb.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_sam-boom_47adba1262a815240954af4c1862d8a1683424e50da5cceeb11a4c961c5712fe.png",
       "id": "47adba1262a815240954af4c1862d8a1683424e50da5cceeb11a4c961c5712fe",
       "name": "Sam Boom",
@@ -3999,6 +7286,25 @@
       }
     },
     {
+      "filename": "rare-silver_sander-bianchi_b179e1a85bece2071073e657f86ef6a80704f55bd8e807f584b4f702fc32fbc8.png",
+      "id": "b179e1a85bece2071073e657f86ef6a80704f55bd8e807f584b4f702fc32fbc8",
+      "name": "Sander Bianchi",
+      "tier": "Rare Silver",
+      "overall": 45,
+      "stats": {
+        "pow": 35,
+        "ama": 36,
+        "size": 63,
+        "rang": 44,
+        "loy": 45,
+        "acu": 47
+      },
+      "imageUrl": "/images/rare-silver_sander-bianchi_b179e1a85bece2071073e657f86ef6a80704f55bd8e807f584b4f702fc32fbc8.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
       "filename": "rare-silver_sem-meijer_61451607384c3bd5c6c3d331eb781a08307ec595f42df830913be9867d9d39f6.png",
       "id": "61451607384c3bd5c6c3d331eb781a08307ec595f42df830913be9867d9d39f6",
       "name": "Sem Meijer",
@@ -4013,6 +7319,25 @@
         "acu": 47
       },
       "imageUrl": "/images/rare-silver_sem-meijer_61451607384c3bd5c6c3d331eb781a08307ec595f42df830913be9867d9d39f6.png",
+      "collectible": {
+        "templateId": "image22.jpeg"
+      }
+    },
+    {
+      "filename": "rare-silver_stijn-mensah_d269ed9b5405df6a1dd6394e0d6e9d1bd90db0ad4505a46bd19ac8c8f0d992a2.png",
+      "id": "d269ed9b5405df6a1dd6394e0d6e9d1bd90db0ad4505a46bd19ac8c8f0d992a2",
+      "name": "Stijn Mensah",
+      "tier": "Rare Silver",
+      "overall": 48,
+      "stats": {
+        "pow": 40,
+        "ama": 47,
+        "size": 47,
+        "rang": 52,
+        "loy": 54,
+        "acu": 48
+      },
+      "imageUrl": "/images/rare-silver_stijn-mensah_d269ed9b5405df6a1dd6394e0d6e9d1bd90db0ad4505a46bd19ac8c8f0d992a2.png",
       "collectible": {
         "templateId": "image22.jpeg"
       }
@@ -4132,6 +7457,25 @@
       }
     },
     {
+      "filename": "silver_bram-verhoeven_fe0e22d72bc9df543356d61c3af5813896c102e7fe440aa1cc137e2fecbe710f.png",
+      "id": "fe0e22d72bc9df543356d61c3af5813896c102e7fe440aa1cc137e2fecbe710f",
+      "name": "Bram Verhoeven",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 38,
+        "ama": 36,
+        "size": 37,
+        "rang": 43,
+        "loy": 44,
+        "acu": 24
+      },
+      "imageUrl": "/images/silver_bram-verhoeven_fe0e22d72bc9df543356d61c3af5813896c102e7fe440aa1cc137e2fecbe710f.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_cato-van-den-broek_8d8383e2426b3a8b122ea1ae3ff635ce64533d8e3f1a6f8f191f5c1404430dee.png",
       "id": "8d8383e2426b3a8b122ea1ae3ff635ce64533d8e3f1a6f8f191f5c1404430dee",
       "name": "Cato van den Broek",
@@ -4151,6 +7495,25 @@
       }
     },
     {
+      "filename": "silver_elena-marie-kelly_2827cff59ba375626e044138810e5cb4fcc08a1336c6ffa2088af0c8268eb6c5.png",
+      "id": "2827cff59ba375626e044138810e5cb4fcc08a1336c6ffa2088af0c8268eb6c5",
+      "name": "Elena-Marie Kelly",
+      "tier": "Silver",
+      "overall": 38,
+      "stats": {
+        "pow": 32,
+        "ama": 34,
+        "size": 47,
+        "rang": 38,
+        "loy": 44,
+        "acu": 33
+      },
+      "imageUrl": "/images/silver_elena-marie-kelly_2827cff59ba375626e044138810e5cb4fcc08a1336c6ffa2088af0c8268eb6c5.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_elias-de-groot_6ce5ff17ee1af79a4a35d070b4a1ce1eba09016b0c1bec689a9cca3b52266240.png",
       "id": "6ce5ff17ee1af79a4a35d070b4a1ce1eba09016b0c1bec689a9cca3b52266240",
       "name": "Elias de Groot",
@@ -4165,6 +7528,63 @@
         "acu": 53
       },
       "imageUrl": "/images/silver_elias-de-groot_6ce5ff17ee1af79a4a35d070b4a1ce1eba09016b0c1bec689a9cca3b52266240.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_elias-vink_4a51a27eb752ef9d1691a9d78b68c93d02692b7c26d5fa6872c64c140fb49395.png",
+      "id": "4a51a27eb752ef9d1691a9d78b68c93d02692b7c26d5fa6872c64c140fb49395",
+      "name": "Elias Vink",
+      "tier": "Silver",
+      "overall": 38,
+      "stats": {
+        "pow": 44,
+        "ama": 40,
+        "size": 32,
+        "rang": 44,
+        "loy": 35,
+        "acu": 33
+      },
+      "imageUrl": "/images/silver_elias-vink_4a51a27eb752ef9d1691a9d78b68c93d02692b7c26d5fa6872c64c140fb49395.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_eliasz-van-der-werf_76e7eac2de6c901ac43990df70fb4bacd8d004d7493d99c666690224517a21af.png",
+      "id": "76e7eac2de6c901ac43990df70fb4bacd8d004d7493d99c666690224517a21af",
+      "name": "Eliasz van der Werf",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 37,
+        "ama": 24,
+        "size": 36,
+        "rang": 33,
+        "loy": 56,
+        "acu": 36
+      },
+      "imageUrl": "/images/silver_eliasz-van-der-werf_76e7eac2de6c901ac43990df70fb4bacd8d004d7493d99c666690224517a21af.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_esmee-navarro_0b2b436c85ef7e2405639b5bdb49d24fd27281065f2027823ed6d59209f59b47.png",
+      "id": "0b2b436c85ef7e2405639b5bdb49d24fd27281065f2027823ed6d59209f59b47",
+      "name": "Esmée Navarro",
+      "tier": "Silver",
+      "overall": 38,
+      "stats": {
+        "pow": 38,
+        "ama": 46,
+        "size": 39,
+        "rang": 25,
+        "loy": 37,
+        "acu": 43
+      },
+      "imageUrl": "/images/silver_esmee-navarro_0b2b436c85ef7e2405639b5bdb49d24fd27281065f2027823ed6d59209f59b47.png",
       "collectible": {
         "templateId": "image20.png"
       }
@@ -4203,6 +7623,25 @@
         "acu": 39
       },
       "imageUrl": "/images/silver_floris-fischer_3c8a29e61950bde2fcc8ad953fc0cc6820268886fd4fd1326a241572173c4db4.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_freya-van-der-meer_c9e47e4c0b82b3731a0ca89d95fd1b56bb5dbf736f968e6a8e88e3986a35322d.png",
+      "id": "c9e47e4c0b82b3731a0ca89d95fd1b56bb5dbf736f968e6a8e88e3986a35322d",
+      "name": "Freya van der Meer",
+      "tier": "Silver",
+      "overall": 35,
+      "stats": {
+        "pow": 29,
+        "ama": 27,
+        "size": 10,
+        "rang": 46,
+        "loy": 48,
+        "acu": 50
+      },
+      "imageUrl": "/images/silver_freya-van-der-meer_c9e47e4c0b82b3731a0ca89d95fd1b56bb5dbf736f968e6a8e88e3986a35322d.png",
       "collectible": {
         "templateId": "image20.png"
       }
@@ -4265,6 +7704,101 @@
       }
     },
     {
+      "filename": "silver_ilias-kowalski_3e202882cc819a0c71aad8135b1ba79085d7880d1cf858bce3b8f52923e49af2.png",
+      "id": "3e202882cc819a0c71aad8135b1ba79085d7880d1cf858bce3b8f52923e49af2",
+      "name": "Ilias Kowalski",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 32,
+        "ama": 36,
+        "size": 58,
+        "rang": 42,
+        "loy": 23,
+        "acu": 31
+      },
+      "imageUrl": "/images/silver_ilias-kowalski_3e202882cc819a0c71aad8135b1ba79085d7880d1cf858bce3b8f52923e49af2.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_jens-horvat_b7dd699cea3e1fd72a24f20454863baf829eb83713e58945338bfac6e4048e15.png",
+      "id": "b7dd699cea3e1fd72a24f20454863baf829eb83713e58945338bfac6e4048e15",
+      "name": "Jens Horvat",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 47,
+        "ama": 44,
+        "size": 40,
+        "rang": 1,
+        "loy": 54,
+        "acu": 36
+      },
+      "imageUrl": "/images/silver_jens-horvat_b7dd699cea3e1fd72a24f20454863baf829eb83713e58945338bfac6e4048e15.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_jules-hassan_f4e9b7f63fc81225b85d28a21fa4ea275d50aa0da55388602d79d65a0b98e083.png",
+      "id": "f4e9b7f63fc81225b85d28a21fa4ea275d50aa0da55388602d79d65a0b98e083",
+      "name": "Jules Hassan",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 24,
+        "ama": 50,
+        "size": 37,
+        "rang": 10,
+        "loy": 63,
+        "acu": 38
+      },
+      "imageUrl": "/images/silver_jules-hassan_f4e9b7f63fc81225b85d28a21fa4ea275d50aa0da55388602d79d65a0b98e083.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_julia-van-dongen_2d65e06b3a7c4ee7b5a749071ab532cd2d39d2372d517ef7f8f8ae60d32d1552.png",
+      "id": "2d65e06b3a7c4ee7b5a749071ab532cd2d39d2372d517ef7f8f8ae60d32d1552",
+      "name": "Julia van Dongen",
+      "tier": "Silver",
+      "overall": 38,
+      "stats": {
+        "pow": 42,
+        "ama": 38,
+        "size": 27,
+        "rang": 38,
+        "loy": 37,
+        "acu": 46
+      },
+      "imageUrl": "/images/silver_julia-van-dongen_2d65e06b3a7c4ee7b5a749071ab532cd2d39d2372d517ef7f8f8ae60d32d1552.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_liam-van-den-broek_07bb31c830a49cd194fea15c2b3d27d5c44f8024855c1c240551d36cbbf24b48.png",
+      "id": "07bb31c830a49cd194fea15c2b3d27d5c44f8024855c1c240551d36cbbf24b48",
+      "name": "Liam van den Broek",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 59,
+        "ama": 21,
+        "size": 37,
+        "rang": 40,
+        "loy": 32,
+        "acu": 33
+      },
+      "imageUrl": "/images/silver_liam-van-den-broek_07bb31c830a49cd194fea15c2b3d27d5c44f8024855c1c240551d36cbbf24b48.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_louise-van-loon_64aaa8e6bb91cdc920485e1b02136717dd2dcd234dd1ba9e8c3252c2d95fffb1.png",
       "id": "64aaa8e6bb91cdc920485e1b02136717dd2dcd234dd1ba9e8c3252c2d95fffb1",
       "name": "Louise van Loon",
@@ -4322,6 +7856,44 @@
       }
     },
     {
+      "filename": "silver_lucca-muller_0e6308129d76b461c41fd7a81672a89c6eb51d5cc6c4462766c848a178e55721.png",
+      "id": "0e6308129d76b461c41fd7a81672a89c6eb51d5cc6c4462766c848a178e55721",
+      "name": "Lucca Müller",
+      "tier": "Silver",
+      "overall": 38,
+      "stats": {
+        "pow": 29,
+        "ama": 30,
+        "size": 39,
+        "rang": 49,
+        "loy": 44,
+        "acu": 37
+      },
+      "imageUrl": "/images/silver_lucca-muller_0e6308129d76b461c41fd7a81672a89c6eb51d5cc6c4462766c848a178e55721.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_luuk-scholten_072c7e83589c7037c4a45240011fe17a3b52144d08d43b3de87ea6fe3a39871c.png",
+      "id": "072c7e83589c7037c4a45240011fe17a3b52144d08d43b3de87ea6fe3a39871c",
+      "name": "Luuk Scholten",
+      "tier": "Silver",
+      "overall": 38,
+      "stats": {
+        "pow": 42,
+        "ama": 45,
+        "size": 35,
+        "rang": 38,
+        "loy": 33,
+        "acu": 35
+      },
+      "imageUrl": "/images/silver_luuk-scholten_072c7e83589c7037c4a45240011fe17a3b52144d08d43b3de87ea6fe3a39871c.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_mats-post_e037b97c1562dea2a23ac615c00e9716a8e1dce22d02d294aec7ee6a6565e7db.png",
       "id": "e037b97c1562dea2a23ac615c00e9716a8e1dce22d02d294aec7ee6a6565e7db",
       "name": "Mats Post",
@@ -4336,6 +7908,25 @@
         "acu": 43
       },
       "imageUrl": "/images/silver_mats-post_e037b97c1562dea2a23ac615c00e9716a8e1dce22d02d294aec7ee6a6565e7db.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_matteo-bernard_0e4a6bf0bda688e801e0947bb0edbd9c65f98d60aeb5005642a2d8f04de1124d.png",
+      "id": "0e4a6bf0bda688e801e0947bb0edbd9c65f98d60aeb5005642a2d8f04de1124d",
+      "name": "Matteo Bernard",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 34,
+        "ama": 41,
+        "size": 33,
+        "rang": 25,
+        "loy": 33,
+        "acu": 56
+      },
+      "imageUrl": "/images/silver_matteo-bernard_0e4a6bf0bda688e801e0947bb0edbd9c65f98d60aeb5005642a2d8f04de1124d.png",
       "collectible": {
         "templateId": "image20.png"
       }
@@ -4379,6 +7970,25 @@
       }
     },
     {
+      "filename": "silver_mees-patel_0412ad4b04fda668ab2bc79d91e2b8e226c5095737b5e45679876e2a5f8ecf8f.png",
+      "id": "0412ad4b04fda668ab2bc79d91e2b8e226c5095737b5e45679876e2a5f8ecf8f",
+      "name": "Mees Patel",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 28,
+        "ama": 54,
+        "size": 42,
+        "rang": 34,
+        "loy": 19,
+        "acu": 45
+      },
+      "imageUrl": "/images/silver_mees-patel_0412ad4b04fda668ab2bc79d91e2b8e226c5095737b5e45679876e2a5f8ecf8f.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_mia-schouten_54d39b87c5d9f93221fcd7760c8b1fc0ffaede80c2e38415105e984b9ffa42ce.png",
       "id": "54d39b87c5d9f93221fcd7760c8b1fc0ffaede80c2e38415105e984b9ffa42ce",
       "name": "Mia Schouten",
@@ -4417,6 +8027,63 @@
       }
     },
     {
+      "filename": "silver_nora-scholten_7feb9bb1a42eb1221085dd8bdddc5884c5987fcc476b03b165554ac037b0ea08.png",
+      "id": "7feb9bb1a42eb1221085dd8bdddc5884c5987fcc476b03b165554ac037b0ea08",
+      "name": "Nora Scholten",
+      "tier": "Silver",
+      "overall": 36,
+      "stats": {
+        "pow": 39,
+        "ama": 41,
+        "size": 37,
+        "rang": 40,
+        "loy": 24,
+        "acu": 35
+      },
+      "imageUrl": "/images/silver_nora-scholten_7feb9bb1a42eb1221085dd8bdddc5884c5987fcc476b03b165554ac037b0ea08.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_puck-koopman_2591d4c4c8cc90284053d2cbc2572a0448cf54593cdd8a9a46f2b212ed8c1841.png",
+      "id": "2591d4c4c8cc90284053d2cbc2572a0448cf54593cdd8a9a46f2b212ed8c1841",
+      "name": "Puck Koopman",
+      "tier": "Silver",
+      "overall": 36,
+      "stats": {
+        "pow": 32,
+        "ama": 11,
+        "size": 40,
+        "rang": 69,
+        "loy": 20,
+        "acu": 44
+      },
+      "imageUrl": "/images/silver_puck-koopman_2591d4c4c8cc90284053d2cbc2572a0448cf54593cdd8a9a46f2b212ed8c1841.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_puck-visser_dbed9d8891ceda6e16734b05b97665aefa5c9c41587d909cc3cc5d31437915fb.png",
+      "id": "dbed9d8891ceda6e16734b05b97665aefa5c9c41587d909cc3cc5d31437915fb",
+      "name": "Puck Visser",
+      "tier": "Silver",
+      "overall": 35,
+      "stats": {
+        "pow": 32,
+        "ama": 31,
+        "size": 39,
+        "rang": 40,
+        "loy": 32,
+        "acu": 36
+      },
+      "imageUrl": "/images/silver_puck-visser_dbed9d8891ceda6e16734b05b97665aefa5c9c41587d909cc3cc5d31437915fb.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_rafael-dubois_6063bf6c08cf0c8c514348c6808317e3b6512b248eb36d35a67b71ed7a757551.png",
       "id": "6063bf6c08cf0c8c514348c6808317e3b6512b248eb36d35a67b71ed7a757551",
       "name": "Rafael Dubois",
@@ -4436,6 +8103,25 @@
       }
     },
     {
+      "filename": "silver_rafael-moreno_e17452538e6fd4577d3bb229e67cd59154e98201713fdfed043f99428a6516d7.png",
+      "id": "e17452538e6fd4577d3bb229e67cd59154e98201713fdfed043f99428a6516d7",
+      "name": "Rafael Moreno",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 46,
+        "ama": 42,
+        "size": 35,
+        "rang": 27,
+        "loy": 42,
+        "acu": 30
+      },
+      "imageUrl": "/images/silver_rafael-moreno_e17452538e6fd4577d3bb229e67cd59154e98201713fdfed043f99428a6516d7.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_robin-hofman_f92b609207d819aaaa621fe6944c269ebdbd9b4ab383dbfdbc3d6c10d976e2ca.png",
       "id": "f92b609207d819aaaa621fe6944c269ebdbd9b4ab383dbfdbc3d6c10d976e2ca",
       "name": "Robin Hofman",
@@ -4450,6 +8136,25 @@
         "acu": 41
       },
       "imageUrl": "/images/silver_robin-hofman_f92b609207d819aaaa621fe6944c269ebdbd9b4ab383dbfdbc3d6c10d976e2ca.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_robin-klein_b4a670b105aa5d2042db838dda34fc6e408a8a54a8ca678826c7158666963d03.png",
+      "id": "b4a670b105aa5d2042db838dda34fc6e408a8a54a8ca678826c7158666963d03",
+      "name": "Robin Klein",
+      "tier": "Silver",
+      "overall": 38,
+      "stats": {
+        "pow": 34,
+        "ama": 37,
+        "size": 40,
+        "rang": 21,
+        "loy": 46,
+        "acu": 50
+      },
+      "imageUrl": "/images/silver_robin-klein_b4a670b105aa5d2042db838dda34fc6e408a8a54a8ca678826c7158666963d03.png",
       "collectible": {
         "templateId": "image20.png"
       }
@@ -4493,6 +8198,101 @@
       }
     },
     {
+      "filename": "silver_saar-boom_45abc3a758dfe409225743f31faf958cc611e66d1e6b017731deeb082e8438a7.png",
+      "id": "45abc3a758dfe409225743f31faf958cc611e66d1e6b017731deeb082e8438a7",
+      "name": "Saar Boom",
+      "tier": "Silver",
+      "overall": 39,
+      "stats": {
+        "pow": 41,
+        "ama": 38,
+        "size": 37,
+        "rang": 36,
+        "loy": 39,
+        "acu": 43
+      },
+      "imageUrl": "/images/silver_saar-boom_45abc3a758dfe409225743f31faf958cc611e66d1e6b017731deeb082e8438a7.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_saar-silva_cf13ffbca34c2db324641819e1e95f54a0d4173684482528c2037e7235dee7f0.png",
+      "id": "cf13ffbca34c2db324641819e1e95f54a0d4173684482528c2037e7235dee7f0",
+      "name": "Saar Silva",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 42,
+        "ama": 34,
+        "size": 31,
+        "rang": 41,
+        "loy": 35,
+        "acu": 39
+      },
+      "imageUrl": "/images/silver_saar-silva_cf13ffbca34c2db324641819e1e95f54a0d4173684482528c2037e7235dee7f0.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_sam-romano_0c22f01bb6f9d94632b6dea0248902a2cd593c55d3718b2cce30b0ac8015d05d.png",
+      "id": "0c22f01bb6f9d94632b6dea0248902a2cd593c55d3718b2cce30b0ac8015d05d",
+      "name": "Sam Romano",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 30,
+        "ama": 41,
+        "size": 33,
+        "rang": 32,
+        "loy": 37,
+        "acu": 49
+      },
+      "imageUrl": "/images/silver_sam-romano_0c22f01bb6f9d94632b6dea0248902a2cd593c55d3718b2cce30b0ac8015d05d.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_thijs-van-gelder_c8cd82a0949777b30585cfd1dde54758a4d5654c41f6f55d544e68ed7260d1fb.png",
+      "id": "c8cd82a0949777b30585cfd1dde54758a4d5654c41f6f55d544e68ed7260d1fb",
+      "name": "Thijs van Gelder",
+      "tier": "Silver",
+      "overall": 36,
+      "stats": {
+        "pow": 38,
+        "ama": 42,
+        "size": 38,
+        "rang": 33,
+        "loy": 35,
+        "acu": 30
+      },
+      "imageUrl": "/images/silver_thijs-van-gelder_c8cd82a0949777b30585cfd1dde54758a4d5654c41f6f55d544e68ed7260d1fb.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "silver_thomas-van-der-velden_cc339675e82190689e260e243502ed40dcadb31b2ca859fcdd3c83e64e8e832c.png",
+      "id": "cc339675e82190689e260e243502ed40dcadb31b2ca859fcdd3c83e64e8e832c",
+      "name": "Thomas van der Velden",
+      "tier": "Silver",
+      "overall": 37,
+      "stats": {
+        "pow": 36,
+        "ama": 31,
+        "size": 56,
+        "rang": 32,
+        "loy": 30,
+        "acu": 37
+      },
+      "imageUrl": "/images/silver_thomas-van-der-velden_cc339675e82190689e260e243502ed40dcadb31b2ca859fcdd3c83e64e8e832c.png",
+      "collectible": {
+        "templateId": "image20.png"
+      }
+    },
+    {
       "filename": "silver_zoe-moreau_a2993494b6233c696a9c0d6ed6d638f41b6e416af98a266efa78254e9685adca.png",
       "id": "a2993494b6233c696a9c0d6ed6d638f41b6e416af98a266efa78254e9685adca",
       "name": "Zoë Moreau",
@@ -4509,6 +8309,82 @@
       "imageUrl": "/images/silver_zoe-moreau_a2993494b6233c696a9c0d6ed6d638f41b6e416af98a266efa78254e9685adca.png",
       "collectible": {
         "templateId": "image20.png"
+      }
+    },
+    {
+      "filename": "ultra_amina-s-rensen_756f73d6f2712dd72d16ff20c7ee16ddc6190e0022d5877c01b33a58e7ca288a.png",
+      "id": "756f73d6f2712dd72d16ff20c7ee16ddc6190e0022d5877c01b33a58e7ca288a",
+      "name": "Amina Sørensen",
+      "tier": "Ultra",
+      "overall": 92,
+      "stats": {
+        "pow": 99,
+        "ama": 98,
+        "size": 91,
+        "rang": 82,
+        "loy": 85,
+        "acu": 97
+      },
+      "imageUrl": "/images/ultra_amina-s-rensen_756f73d6f2712dd72d16ff20c7ee16ddc6190e0022d5877c01b33a58e7ca288a.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_avery-khan_477bab0a9160e415e40540c2484d6cb3a9e63143c94817846d2feedd225f2abe.png",
+      "id": "477bab0a9160e415e40540c2484d6cb3a9e63143c94817846d2feedd225f2abe",
+      "name": "Avery Khan",
+      "tier": "Ultra",
+      "overall": 97,
+      "stats": {
+        "pow": 96,
+        "ama": 99,
+        "size": 97,
+        "rang": 96,
+        "loy": 98,
+        "acu": 96
+      },
+      "imageUrl": "/images/ultra_avery-khan_477bab0a9160e415e40540c2484d6cb3a9e63143c94817846d2feedd225f2abe.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_benjamin-hermans_1196cc09a4c389b138661dce4a93147bc402e31ab58d4ebf54156b7ffb804386.png",
+      "id": "1196cc09a4c389b138661dce4a93147bc402e31ab58d4ebf54156b7ffb804386",
+      "name": "Benjamin Hermans",
+      "tier": "Ultra",
+      "overall": 94,
+      "stats": {
+        "pow": 97,
+        "ama": 90,
+        "size": 99,
+        "rang": 97,
+        "loy": 93,
+        "acu": 88
+      },
+      "imageUrl": "/images/ultra_benjamin-hermans_1196cc09a4c389b138661dce4a93147bc402e31ab58d4ebf54156b7ffb804386.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_benjamin-rossi_46f759bf9eb1c1a4cdae9a07e4d21af97728ac5b387133a82691ba99b7f05410.png",
+      "id": "46f759bf9eb1c1a4cdae9a07e4d21af97728ac5b387133a82691ba99b7f05410",
+      "name": "Benjamin Rossi",
+      "tier": "Ultra",
+      "overall": 91,
+      "stats": {
+        "pow": 89,
+        "ama": 91,
+        "size": 94,
+        "rang": 86,
+        "loy": 98,
+        "acu": 88
+      },
+      "imageUrl": "/images/ultra_benjamin-rossi_46f759bf9eb1c1a4cdae9a07e4d21af97728ac5b387133a82691ba99b7f05410.png",
+      "collectible": {
+        "templateId": "image2.png"
       }
     },
     {
@@ -4569,6 +8445,63 @@
       }
     },
     {
+      "filename": "ultra_ellis-weber_e590af09c2310a532843d373b944eff9a16fbdb8fee8f7f5d17215e21803291f.png",
+      "id": "e590af09c2310a532843d373b944eff9a16fbdb8fee8f7f5d17215e21803291f",
+      "name": "Ellis Weber",
+      "tier": "Ultra",
+      "overall": 93,
+      "stats": {
+        "pow": 63,
+        "ama": 99,
+        "size": 99,
+        "rang": 99,
+        "loy": 99,
+        "acu": 99
+      },
+      "imageUrl": "/images/ultra_ellis-weber_e590af09c2310a532843d373b944eff9a16fbdb8fee8f7f5d17215e21803291f.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_emil-van-der-velden_8f4c283c58d11afd846e44cce5b8f14abac4ac67a4ca8f35bbd64a7a52f2a7b3.png",
+      "id": "8f4c283c58d11afd846e44cce5b8f14abac4ac67a4ca8f35bbd64a7a52f2a7b3",
+      "name": "Emil van der Velden",
+      "tier": "Ultra",
+      "overall": 91,
+      "stats": {
+        "pow": 88,
+        "ama": 86,
+        "size": 80,
+        "rang": 94,
+        "loy": 99,
+        "acu": 99
+      },
+      "imageUrl": "/images/ultra_emil-van-der-velden_8f4c283c58d11afd846e44cce5b8f14abac4ac67a4ca8f35bbd64a7a52f2a7b3.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_emilia-mensah_1daf81fa76eb6095e23bd9916608e83c5050245883ea75c4dacc925135a44331.png",
+      "id": "1daf81fa76eb6095e23bd9916608e83c5050245883ea75c4dacc925135a44331",
+      "name": "Emilia Mensah",
+      "tier": "Ultra",
+      "overall": 94,
+      "stats": {
+        "pow": 98,
+        "ama": 89,
+        "size": 90,
+        "rang": 95,
+        "loy": 93,
+        "acu": 99
+      },
+      "imageUrl": "/images/ultra_emilia-mensah_1daf81fa76eb6095e23bd9916608e83c5050245883ea75c4dacc925135a44331.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
       "filename": "ultra_erik-van-dijk_ed07ec04bbdac4894359e14b325d8e2e25276a44bb74c4b076bc38dea24a11ed.png",
       "id": "ed07ec04bbdac4894359e14b325d8e2e25276a44bb74c4b076bc38dea24a11ed",
       "name": "Erik van Dijk",
@@ -4583,6 +8516,82 @@
         "acu": 89
       },
       "imageUrl": "/images/ultra_erik-van-dijk_ed07ec04bbdac4894359e14b325d8e2e25276a44bb74c4b076bc38dea24a11ed.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_erik-van-houten_bea1fa9fe6bb802c96910b6c38afcc3a44f6cdc753c317f90c6736b7ed90ffda.png",
+      "id": "bea1fa9fe6bb802c96910b6c38afcc3a44f6cdc753c317f90c6736b7ed90ffda",
+      "name": "Erik van Houten",
+      "tier": "Ultra",
+      "overall": 94,
+      "stats": {
+        "pow": 99,
+        "ama": 98,
+        "size": 99,
+        "rang": 99,
+        "loy": 99,
+        "acu": 70
+      },
+      "imageUrl": "/images/ultra_erik-van-houten_bea1fa9fe6bb802c96910b6c38afcc3a44f6cdc753c317f90c6736b7ed90ffda.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_gabriel-koopman_32b16bd6c6b70f4bb8ec3586f32cab3e5d747897dabafb4d1d1bd08559414b60.png",
+      "id": "32b16bd6c6b70f4bb8ec3586f32cab3e5d747897dabafb4d1d1bd08559414b60",
+      "name": "Gabriel Koopman",
+      "tier": "Ultra",
+      "overall": 92,
+      "stats": {
+        "pow": 99,
+        "ama": 98,
+        "size": 99,
+        "rang": 98,
+        "loy": 98,
+        "acu": 60
+      },
+      "imageUrl": "/images/ultra_gabriel-koopman_32b16bd6c6b70f4bb8ec3586f32cab3e5d747897dabafb4d1d1bd08559414b60.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_julian-prins_7a5072b4e8699ad1d80fa4bd817bfc26faad5626a99aab75570628d6f5a461e0.png",
+      "id": "7a5072b4e8699ad1d80fa4bd817bfc26faad5626a99aab75570628d6f5a461e0",
+      "name": "Julian Prins",
+      "tier": "Ultra",
+      "overall": 90,
+      "stats": {
+        "pow": 96,
+        "ama": 82,
+        "size": 86,
+        "rang": 99,
+        "loy": 87,
+        "acu": 90
+      },
+      "imageUrl": "/images/ultra_julian-prins_7a5072b4e8699ad1d80fa4bd817bfc26faad5626a99aab75570628d6f5a461e0.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_lara-van-der-linden_27d21317a3a96f8b1e56d64b19cabc13ab2825ccdf462ba1a2f3d28b02268b0f.png",
+      "id": "27d21317a3a96f8b1e56d64b19cabc13ab2825ccdf462ba1a2f3d28b02268b0f",
+      "name": "Lara van der Linden",
+      "tier": "Ultra",
+      "overall": 93,
+      "stats": {
+        "pow": 68,
+        "ama": 99,
+        "size": 94,
+        "rang": 99,
+        "loy": 99,
+        "acu": 99
+      },
+      "imageUrl": "/images/ultra_lara-van-der-linden_27d21317a3a96f8b1e56d64b19cabc13ab2825ccdf462ba1a2f3d28b02268b0f.png",
       "collectible": {
         "templateId": "image2.png"
       }
@@ -4607,6 +8616,25 @@
       }
     },
     {
+      "filename": "ultra_levi-janssen_bcf489ebdd14bb30f8c4265c8b8da49f35bb7f407e02cd244026d98e2c27e1fb.png",
+      "id": "bcf489ebdd14bb30f8c4265c8b8da49f35bb7f407e02cd244026d98e2c27e1fb",
+      "name": "Levi Janssen",
+      "tier": "Ultra",
+      "overall": 90,
+      "stats": {
+        "pow": 81,
+        "ama": 87,
+        "size": 91,
+        "rang": 96,
+        "loy": 92,
+        "acu": 93
+      },
+      "imageUrl": "/images/ultra_levi-janssen_bcf489ebdd14bb30f8c4265c8b8da49f35bb7f407e02cd244026d98e2c27e1fb.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
       "filename": "ultra_lina-laurent_59baec6ed0993d3638fd80a80b7be174d2a922b2945f9677d3948211c9fae446.png",
       "id": "59baec6ed0993d3638fd80a80b7be174d2a922b2945f9677d3948211c9fae446",
       "name": "Lina Laurent",
@@ -4621,6 +8649,101 @@
         "acu": 99
       },
       "imageUrl": "/images/ultra_lina-laurent_59baec6ed0993d3638fd80a80b7be174d2a922b2945f9677d3948211c9fae446.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_lotte-bennett_b883f72f232b3fff94057ea0f5dc59cd4ef70d5d708ec6d51e4111e01aeac792.png",
+      "id": "b883f72f232b3fff94057ea0f5dc59cd4ef70d5d708ec6d51e4111e01aeac792",
+      "name": "Lotte Bennett",
+      "tier": "Ultra",
+      "overall": 96,
+      "stats": {
+        "pow": 99,
+        "ama": 98,
+        "size": 93,
+        "rang": 95,
+        "loy": 92,
+        "acu": 99
+      },
+      "imageUrl": "/images/ultra_lotte-bennett_b883f72f232b3fff94057ea0f5dc59cd4ef70d5d708ec6d51e4111e01aeac792.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_lotte-van-rijn_399b1b2b55f1c4b172efffdb838e35b6271f46ffe17c79f79add65696320c880.png",
+      "id": "399b1b2b55f1c4b172efffdb838e35b6271f46ffe17c79f79add65696320c880",
+      "name": "Lotte van Rijn",
+      "tier": "Ultra",
+      "overall": 96,
+      "stats": {
+        "pow": 95,
+        "ama": 99,
+        "size": 94,
+        "rang": 95,
+        "loy": 95,
+        "acu": 98
+      },
+      "imageUrl": "/images/ultra_lotte-van-rijn_399b1b2b55f1c4b172efffdb838e35b6271f46ffe17c79f79add65696320c880.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_lucca-prins_59b20d62e21c5adc44533aa882eba3f85932a0dafc4d229a5e0977b21b4d1a3d.png",
+      "id": "59b20d62e21c5adc44533aa882eba3f85932a0dafc4d229a5e0977b21b4d1a3d",
+      "name": "Lucca Prins",
+      "tier": "Ultra",
+      "overall": 97,
+      "stats": {
+        "pow": 97,
+        "ama": 94,
+        "size": 97,
+        "rang": 99,
+        "loy": 99,
+        "acu": 96
+      },
+      "imageUrl": "/images/ultra_lucca-prins_59b20d62e21c5adc44533aa882eba3f85932a0dafc4d229a5e0977b21b4d1a3d.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_luuk-smits_6eab805cdbf464c0cd7e687daeba5c705b1ec12f667b0f73ab471785d326f04c.png",
+      "id": "6eab805cdbf464c0cd7e687daeba5c705b1ec12f667b0f73ab471785d326f04c",
+      "name": "Luuk Smits",
+      "tier": "Ultra",
+      "overall": 96,
+      "stats": {
+        "pow": 91,
+        "ama": 99,
+        "size": 95,
+        "rang": 96,
+        "loy": 99,
+        "acu": 96
+      },
+      "imageUrl": "/images/ultra_luuk-smits_6eab805cdbf464c0cd7e687daeba5c705b1ec12f667b0f73ab471785d326f04c.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_mateo-nowak_85e09c41e8a03e5929e3e0843d40029c3da12e4153b9c2af97b0ccfbc4a6d0bf.png",
+      "id": "85e09c41e8a03e5929e3e0843d40029c3da12e4153b9c2af97b0ccfbc4a6d0bf",
+      "name": "Mateo Nowak",
+      "tier": "Ultra",
+      "overall": 93,
+      "stats": {
+        "pow": 92,
+        "ama": 96,
+        "size": 97,
+        "rang": 88,
+        "loy": 99,
+        "acu": 86
+      },
+      "imageUrl": "/images/ultra_mateo-nowak_85e09c41e8a03e5929e3e0843d40029c3da12e4153b9c2af97b0ccfbc4a6d0bf.png",
       "collectible": {
         "templateId": "image2.png"
       }
@@ -4664,6 +8787,63 @@
       }
     },
     {
+      "filename": "ultra_olivia-hassan_abf3f1c7ad1bfd826da7fcbff1bb2dfd6fbd623e47d03c8b11e2359d5348568a.png",
+      "id": "abf3f1c7ad1bfd826da7fcbff1bb2dfd6fbd623e47d03c8b11e2359d5348568a",
+      "name": "Olivia Hassan",
+      "tier": "Ultra",
+      "overall": 93,
+      "stats": {
+        "pow": 90,
+        "ama": 96,
+        "size": 88,
+        "rang": 98,
+        "loy": 99,
+        "acu": 87
+      },
+      "imageUrl": "/images/ultra_olivia-hassan_abf3f1c7ad1bfd826da7fcbff1bb2dfd6fbd623e47d03c8b11e2359d5348568a.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_oscar-hofman_74336a521d81daaf4d4284f01aeb30dac7d4f33710bca12f40b2570cd699d1ee.png",
+      "id": "74336a521d81daaf4d4284f01aeb30dac7d4f33710bca12f40b2570cd699d1ee",
+      "name": "Oscar Hofman",
+      "tier": "Ultra",
+      "overall": 91,
+      "stats": {
+        "pow": 88,
+        "ama": 93,
+        "size": 85,
+        "rang": 91,
+        "loy": 99,
+        "acu": 90
+      },
+      "imageUrl": "/images/ultra_oscar-hofman_74336a521d81daaf4d4284f01aeb30dac7d4f33710bca12f40b2570cd699d1ee.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_rafael-jacobs_531a4a176a70222b802cac9012037e0a81633c1dfd5e611a23825127ccbd6dc2.png",
+      "id": "531a4a176a70222b802cac9012037e0a81633c1dfd5e611a23825127ccbd6dc2",
+      "name": "Rafael Jacobs",
+      "tier": "Ultra",
+      "overall": 91,
+      "stats": {
+        "pow": 98,
+        "ama": 93,
+        "size": 90,
+        "rang": 86,
+        "loy": 94,
+        "acu": 85
+      },
+      "imageUrl": "/images/ultra_rafael-jacobs_531a4a176a70222b802cac9012037e0a81633c1dfd5e611a23825127ccbd6dc2.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
       "filename": "ultra_roos-van-der-baan_3b5ddd53cdb99be4e3209134f45b853c10b360b16159b2b83ee1980f65f19dc4.png",
       "id": "3b5ddd53cdb99be4e3209134f45b853c10b360b16159b2b83ee1980f65f19dc4",
       "name": "Roos van der Baan",
@@ -4683,6 +8863,44 @@
       }
     },
     {
+      "filename": "ultra_saar-van-der-meer_8b07f90806819e2d0d24111312763d3c831fe046d241bf0e40399622bc8b4c93.png",
+      "id": "8b07f90806819e2d0d24111312763d3c831fe046d241bf0e40399622bc8b4c93",
+      "name": "Saar van der Meer",
+      "tier": "Ultra",
+      "overall": 95,
+      "stats": {
+        "pow": 94,
+        "ama": 92,
+        "size": 99,
+        "rang": 98,
+        "loy": 92,
+        "acu": 95
+      },
+      "imageUrl": "/images/ultra_saar-van-der-meer_8b07f90806819e2d0d24111312763d3c831fe046d241bf0e40399622bc8b4c93.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_sasha-mulder_62caf89660a6de919ae97eb908814a37879ad690342d4401fee56b3fc1ee9b06.png",
+      "id": "62caf89660a6de919ae97eb908814a37879ad690342d4401fee56b3fc1ee9b06",
+      "name": "Sasha Mulder",
+      "tier": "Ultra",
+      "overall": 90,
+      "stats": {
+        "pow": 88,
+        "ama": 95,
+        "size": 94,
+        "rang": 95,
+        "loy": 76,
+        "acu": 92
+      },
+      "imageUrl": "/images/ultra_sasha-mulder_62caf89660a6de919ae97eb908814a37879ad690342d4401fee56b3fc1ee9b06.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
       "filename": "ultra_sofia-brouwer_c61e41ee74b95a3eb4db410a71c5a6f5bb310d5838500d0b9fa2f11c691153d4.png",
       "id": "c61e41ee74b95a3eb4db410a71c5a6f5bb310d5838500d0b9fa2f11c691153d4",
       "name": "Sofia Brouwer",
@@ -4697,6 +8915,63 @@
         "acu": 99
       },
       "imageUrl": "/images/ultra_sofia-brouwer_c61e41ee74b95a3eb4db410a71c5a6f5bb310d5838500d0b9fa2f11c691153d4.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_teun-bakker_eadd84337e01836beedd84f4dcfec3aaa61fedea54660b03208f9551accb426f.png",
+      "id": "eadd84337e01836beedd84f4dcfec3aaa61fedea54660b03208f9551accb426f",
+      "name": "Teun Bakker",
+      "tier": "Ultra",
+      "overall": 95,
+      "stats": {
+        "pow": 90,
+        "ama": 99,
+        "size": 98,
+        "rang": 95,
+        "loy": 89,
+        "acu": 99
+      },
+      "imageUrl": "/images/ultra_teun-bakker_eadd84337e01836beedd84f4dcfec3aaa61fedea54660b03208f9551accb426f.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_vera-verstappen_173fa13d542b677fc34adfc8889d5e5435fa5b2a9e1f04583393ad3cc2f28670.png",
+      "id": "173fa13d542b677fc34adfc8889d5e5435fa5b2a9e1f04583393ad3cc2f28670",
+      "name": "Vera Verstappen",
+      "tier": "Ultra",
+      "overall": 90,
+      "stats": {
+        "pow": 87,
+        "ama": 90,
+        "size": 99,
+        "rang": 87,
+        "loy": 84,
+        "acu": 93
+      },
+      "imageUrl": "/images/ultra_vera-verstappen_173fa13d542b677fc34adfc8889d5e5435fa5b2a9e1f04583393ad3cc2f28670.png",
+      "collectible": {
+        "templateId": "image2.png"
+      }
+    },
+    {
+      "filename": "ultra_yara-van-veen_77461980559e4ae78f93cf1f0220e232fbf0e66081cc33a2c93df2400c0de576.png",
+      "id": "77461980559e4ae78f93cf1f0220e232fbf0e66081cc33a2c93df2400c0de576",
+      "name": "Yara van Veen",
+      "tier": "Ultra",
+      "overall": 91,
+      "stats": {
+        "pow": 92,
+        "ama": 90,
+        "size": 89,
+        "rang": 95,
+        "loy": 92,
+        "acu": 88
+      },
+      "imageUrl": "/images/ultra_yara-van-veen_77461980559e4ae78f93cf1f0220e232fbf0e66081cc33a2c93df2400c0de576.png",
       "collectible": {
         "templateId": "image2.png"
       }
